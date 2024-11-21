@@ -1,5 +1,7 @@
-package com.internship_management.internship_management.registration;
+package com.internship_management.internship_management.Services;
 
+import com.internship_management.internship_management.Entities.User;
+import com.internship_management.internship_management.Repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

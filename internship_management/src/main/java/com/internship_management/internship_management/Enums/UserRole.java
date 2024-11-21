@@ -1,4 +1,4 @@
-package com.internship_management.internship_management.registration;
+package com.internship_management.internship_management.Enums;
 
 public enum UserRole {
     STUDENT,        // hands in internship applications

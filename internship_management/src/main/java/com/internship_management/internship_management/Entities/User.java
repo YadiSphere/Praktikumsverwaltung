@@ -1,5 +1,6 @@
-package com.internship_management.internship_management.registration;
+package com.internship_management.internship_management.Entities;
 
+import com.internship_management.internship_management.Enums.UserRole;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
