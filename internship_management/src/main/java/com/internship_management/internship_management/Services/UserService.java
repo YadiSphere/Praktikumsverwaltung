@@ -25,7 +25,7 @@ public class UserService {
     }
 
     // Convert User DTO to User
-    private User mapToEntitiy(UserDTO userDTO){
+    private User mapToEntity(UserDTO userDTO){
         return new User(userDTO.getId(), userDTO.getEmail(), userDTO.getPassword(), userDTO.getUserRole());
     }
 
@@ -37,7 +37,7 @@ public class UserService {
 
     // MUSS HIER etwas returned werden? Wie bestätige ich dem Frontend, dass der User erstellt wurde
     public void saveAppUser(UserDTO userDTO) {
-        User user = mapToEntitiy(userDTO);
+        User user = mapToEntity(userDTO);
         User savedUser = userRepository.save(user);
     }
 }

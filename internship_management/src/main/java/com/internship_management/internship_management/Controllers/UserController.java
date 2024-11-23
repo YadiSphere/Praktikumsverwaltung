@@ -26,6 +26,8 @@ public class UserController {
     The request's content gets automatically tranformed into a User object.
     This object is handed over to the JpaRepository and saved to the database.
      */
+
+    // DTO implementieren
     @PostMapping("/registration")   // ist POST here richtig, oder wäre das PUT?
     User newUser(@RequestBody User newUser){
         return userRepository.save(newUser);
