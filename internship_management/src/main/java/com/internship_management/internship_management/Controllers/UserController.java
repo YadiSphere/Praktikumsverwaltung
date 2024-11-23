@@ -14,19 +14,27 @@ import java.util.List;
 // Method handles HTTP POST requests for http://example.com/registration
 
 @RestController
-@PostMapping("/registration")
 public class UserController {
 
     private final UserRepository userRepository;
-
+    private UserService userService;
     /*
     Von hier: https://spring.io/guides/tutorials/rest
      */
+    /*
+    To save new users, POST requests for path /registration is called on.
+    The request's content gets automatically tranformed into a User object.
+    This object is handed over to the JpaRepository and saved to the database.
+     */
+    @PostMapping("/registration")   // ist POST here richtig, oder wäre das PUT?
     User newUser(@RequestBody User newUser){
         return userRepository.save(newUser);
     }
 
-    private UserService userService;
+    /*
+    SOLL ICH auch Get & Delete implementieren? Get wird erst für Login nötig.
+    Delete brauchen wir nicht, weil es für Konten keine Löschfunktion gibt laut unserer US.
+     */
 
     @Autowired
     public UserController(UserService userService, UserRepository userRepository) {
