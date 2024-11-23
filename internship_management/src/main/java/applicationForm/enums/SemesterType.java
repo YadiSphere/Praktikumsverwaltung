@@ -1,4 +1,4 @@
-package applicationForm;
+package applicationForm.enums;
 
 public enum SemesterType {
     SUMMER,
