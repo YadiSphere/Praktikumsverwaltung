@@ -36,8 +36,9 @@ public class UserService {
     };
 
     // MUSS HIER etwas returned werden? Wie bestätige ich dem Frontend, dass der User erstellt wurde
-    public void saveAppUser(UserDTO userDTO) {
+    public UserDTO saveUser(UserDTO userDTO) {
         User user = mapToEntity(userDTO);
         User savedUser = userRepository.save(user);
+        return mapToDTO(savedUser);
     }
 }
