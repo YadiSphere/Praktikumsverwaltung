@@ -21,12 +21,12 @@ public class UserService {
 
     // Convert User to User DTO
     private UserDTO mapToDTO(User user){
-        return new UserDTO(user.getId(), user.getEmail(), user.getPassword(), user.getUserRole());
+        return new UserDTO(user.getEmail(), user.getPassword(), user.getUserRole());
     }
 
     // Convert User DTO to User
     private User mapToEntity(UserDTO userDTO){
-        return new User(userDTO.getId(), userDTO.getEmail(), userDTO.getPassword(), userDTO.getUserRole());
+        return new User(userDTO.getEmail(), userDTO.getPassword(), userDTO.getUserRole());
     }
 
     public List<UserDTO> getALLAppUsers() {

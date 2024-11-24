@@ -28,17 +28,11 @@ public class UserController {
     The request's content gets automatically tranformed into a User object.
     This object is handed over to the JpaRepository and saved to the database.
      */
-
-    @PostMapping("/registration")   // ist POST here richtig, oder wäre das PUT?
+    @PostMapping("/registration")
     public ResponseEntity<UserDTO> createUser(@RequestBody UserDTO userDTO){
         UserDTO createdUser = userService.saveUser(userDTO);
         return ResponseEntity.ok(createdUser);
     }
-
-    /*
-    SOLL ICH auch Get & Delete implementieren? Get wird erst für Login nötig.
-    Delete brauchen wir nicht, weil es für Konten keine Löschfunktion gibt laut unserer US.
-     */
 
     @Autowired
     public UserController(UserService userService, UserRepository userRepository) {
@@ -48,5 +42,4 @@ public class UserController {
 
     @GetMapping
     public List<UserDTO> getUsers() {return userService.getALLAppUsers();}
-
 }
