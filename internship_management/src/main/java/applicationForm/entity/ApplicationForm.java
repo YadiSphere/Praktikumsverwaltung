@@ -1,10 +1,9 @@
 package applicationForm.entity;
 
+import applicationForm.enums.ApplicationStatus;
 import applicationForm.enums.SemesterType;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
@@ -60,6 +59,9 @@ public class ApplicationForm {
     private Long weeks = getWeeks();
     private String fieldOfApplication;
     private String scopeOfDuties;
+
+    @Enumerated(EnumType.STRING)
+    private ApplicationStatus applicationStatus;
 
     public ApplicationForm(String name,
                            String matriculationNumber,
@@ -121,7 +123,7 @@ public class ApplicationForm {
     public long getWeeks() {
         if (beginningOfInternshipDate != null && endOfInternshipDate != null) {
             long weeks = ChronoUnit.WEEKS.between(beginningOfInternshipDate, endOfInternshipDate);
-            // Überprüfen, ob es einen Rest gibt und ggf. aufrunden
+
             long daysRemainder = ChronoUnit.DAYS.between(beginningOfInternshipDate, endOfInternshipDate) % 7;
             if (daysRemainder > 0) {
                 weeks++;
@@ -130,39 +132,5 @@ public class ApplicationForm {
         } else {
             return 0;
         }
-    }
-
-    @Override
-    public String toString() {
-        return "ApplicationForm{" +
-                "id=" + id +
-                ", name='" + name + '\'' +
-                ", matriculationNumber='" + matriculationNumber + '\'' +
-                ", birthDate=" + birthDate +
-                ", addressStudent='" + addressStudent + '\'' +
-                ", postalCodeStudent='" + postalCodeStudent + '\'' +
-                ", cityStudent='" + cityStudent + '\'' +
-                ", phoneNumberStudent='" + phoneNumberStudent + '\'' +
-                ", emailStudent='" + emailStudent + '\'' +
-                ", internshipOfficer='" + internshipOfficer + '\'' +
-                ", semester=" + semester +
-                ", typeofSemester=" + typeOfSemester +
-                ", titleOfPracticalCourses='" + titleOfPracticalCourses + '\'' +
-                ", declarationOfCompletePerformanceRecords=" + declarationOfCompletePerformanceRecords +
-                ", missingPerformanceRecords='" + missingPerformanceRecords + '\'' +
-                ", applicationForExceptionalApproval=" + applicationForExceptionalApproval +
-                ", apprenticeship='" + internshipCompany + '\'' +
-                ", addressCompany='" + addressCompany + '\'' +
-                ", postalCodeCompany='" + postalCodeCompany + '\'' +
-                ", cityCompany='" + cityCompany + '\'' +
-                ", internshipOfficerCompany='" + internshipOfficerCompany + '\'' +
-                ", phoneNumberCompany='" + phoneNumberCompany + '\'' +
-                ", emailCompany='" + emailCompany + '\'' +
-                ", beginningOfInternshipDate=" + beginningOfInternshipDate +
-                ", endOfInternshipDate=" + endOfInternshipDate +
-                ", weeks= " + weeks +
-                ", fieldOfApplication='" + fieldOfApplication + '\'' +
-                ", scopeOfDuties='" + scopeOfDuties + '\'' +
-                '}';
     }
 }

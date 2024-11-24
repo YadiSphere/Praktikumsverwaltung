@@ -1,7 +1,7 @@
 package applicationForm.controller;
 
 import applicationForm.entity.ApplicationForm;
-import applicationForm.service.ApplicatonFormService;
+import applicationForm.service.ApplicationFormService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -13,15 +13,15 @@ import java.util.List;
 @RequestMapping(path="api/application-forms")
 public class ApplicationFormController {
 
-    private final ApplicatonFormService applicatonFormService;
+    private final ApplicationFormService applicationFormService;
 
     @Autowired
-    public ApplicationFormController(ApplicatonFormService applicatonFormService) {
-        this.applicatonFormService = applicatonFormService;
+    public ApplicationFormController(ApplicationFormService applicationFormService) {
+        this.applicationFormService = applicationFormService;
     }
 
     @GetMapping
     public List<ApplicationForm> getApplicationForms(){
-        return applicatonFormService.getApplicatonForms();
+        return applicationFormService.getApplicatonForms();
     }
 }

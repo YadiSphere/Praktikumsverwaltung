@@ -57,6 +57,9 @@ public class ApplicationFormDTO {
     @NotNull(message = "Das Feld 'Erklärung aller Leistungsnachweise' darf nicht leer sein.")
     private Boolean declarationOfCompletePerformanceRecords;
 
+    @NotNull(message = "Das Feld 'Erklärung aller Leistungsnachweise' darf nicht leer sein.")
+    private String missingPerformanceRecords;
+
     @NotNull(message = "Bitte geben Sie an, ob ein Antrag auf Ausnahmegenehmigung gestellt wird.")
     private Boolean applicationForExceptionalApproval;
 
@@ -96,13 +99,4 @@ public class ApplicationFormDTO {
     @NotNull(message = "Das Feld ’Tätigkeit der*des Praktikant*in’ darf nicht leer sein.")
     private String scopeOfDuties;
 
-    // Validierungsmethode Startdatum liegt vor Enddatum
-    @AssertTrue(message = "Das Enddatum muss nach dem Startdatum liegen.")
-    public boolean isEndDateAfterStartDate() {
-        if (beginningOfInternshipDate != null && endOfInternshipDate != null) {
-            return endOfInternshipDate.isAfter(beginningOfInternshipDate);
-        } else {
-            return false;
-        }
-    }
 }
