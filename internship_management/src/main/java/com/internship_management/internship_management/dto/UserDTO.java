@@ -3,14 +3,22 @@ package com.internship_management.internship_management.dto;
 import com.internship_management.internship_management.Enums.UserRole;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.Setter;
 
 @Getter
 @Setter
 public class UserDTO {
+    @NotBlank
+    @Email
     private String email;
+
+    @NotBlank
     private String password;
+
+    @Enumerated(EnumType.STRING)
     private UserRole userRole;
 
     public UserDTO(String email, String password, UserRole userRole) {

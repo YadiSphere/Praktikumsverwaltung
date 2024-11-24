@@ -3,6 +3,7 @@ package com.internship_management.internship_management.Controllers;
 import com.internship_management.internship_management.Repositories.UserRepository;
 import com.internship_management.internship_management.Services.UserService;
 import com.internship_management.internship_management.dto.UserDTO;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -29,7 +30,7 @@ public class UserController {
     This object is handed over to the JpaRepository and saved to the database.
      */
     @PostMapping("/registration")
-    public ResponseEntity<?> createUser(@RequestBody UserDTO userDTO){
+    public ResponseEntity<?> createUser(@Valid @RequestBody UserDTO userDTO){
         // If email address doesn't already exist in database, the new user will be assumed to be unregistered
         // until now and is added
         if(userAlreadyExists(userDTO.getEmail()) == false) {
