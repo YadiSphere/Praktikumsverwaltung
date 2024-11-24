@@ -58,6 +58,13 @@ public class UserController {
         this.userRepository = userRepository;
     }
 
+    // Method checks whether the users exist and then returns them
     @GetMapping
-    public List<UserDTO> getUsers() {return userService.getAllAppUsers();}
+    public ResponseEntity<List<UserDTO>> getUsers() {
+        List<UserDTO> users = userService.getAllAppUsers();
+        if(users.isEmpty()){
+            return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+        }
+        return ResponseEntity.status(HttpStatus.OK).body(users);
+    }
 }
