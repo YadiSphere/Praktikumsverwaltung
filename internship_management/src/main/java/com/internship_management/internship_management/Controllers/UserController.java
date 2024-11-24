@@ -47,6 +47,6 @@ public class UserController {
     }
 
     @GetMapping
-    public List<User> getUsers() {return userService.getAppUsers();}
+    public List<UserDTO> getUsers() {return userService.getALLAppUsers();}
 
 }
