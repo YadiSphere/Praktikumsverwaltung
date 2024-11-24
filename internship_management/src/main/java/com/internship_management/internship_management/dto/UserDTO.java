@@ -21,7 +21,7 @@ public class UserDTO {
     @Enumerated(EnumType.STRING)
     private UserRole userRole;
 
-    public UserDTO(String email, String password, UserRole userRole) {
+    public UserDTO(String email, String password) {
         this.email = email;
         this.password = password;
         this.userRole = determineUserRole(this.email);

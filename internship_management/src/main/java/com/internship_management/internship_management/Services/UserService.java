@@ -21,7 +21,7 @@ public class UserService {
 
     // Convert User to User DTO
     private UserDTO mapUserToDTO(User user){
-        return new UserDTO(user.getEmail(), user.getPassword(), user.getUserRole());
+        return new UserDTO(user.getEmail(), user.getPassword());
     }
 
     // Convert User DTO to User

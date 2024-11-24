@@ -3,6 +3,7 @@ package com.internship_management.internship_management.Entities;
 import com.internship_management.internship_management.Enums.UserRole;
 import jakarta.persistence.*;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.sql.PreparedStatement;
@@ -12,12 +13,10 @@ import java.sql.ResultSet;
 @Getter
 @Setter
 @Table
+@NoArgsConstructor
 public class User {
 
-    /*
-    Primary Key solution for now: ID gets allocated automatically
-    counting up from 1
-     */
+    //Primary Key solution: ID gets allocated automatically counting up from 1
     @Id
     @SequenceGenerator(
             name = "user_Id",
