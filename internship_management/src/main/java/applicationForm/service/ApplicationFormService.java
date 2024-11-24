@@ -46,5 +46,33 @@ public class ApplicationFormService {
                 applicationFormDTO.getScopeOfDuties());
     }
 
-
+    private ApplicationFormDTO EntityToDTO(ApplicationForm applicationForm) {
+        return new ApplicationFormDTO(
+                applicationForm.getName(),
+                applicationForm.getMatriculationNumber(),
+                applicationForm.getBirthDate(),
+                applicationForm.getAddressStudent(),
+                applicationForm.getPostalCodeStudent(),
+                applicationForm.getCityStudent(),
+                applicationForm.getPhoneNumberStudent(),
+                applicationForm.getEmailStudent(),
+                applicationForm.getInternshipOfficer(),
+                applicationForm.getSemester(),
+                applicationForm.getTypeOfSemester(),
+                applicationForm.getTitleOfPracticalCourses(),
+                applicationForm.getDeclarationOfCompletePerformanceRecords(),
+                applicationForm.getMissingPerformanceRecords(),
+                applicationForm.getApplicationForExceptionalApproval(),
+                applicationForm.getInternshipCompany(),
+                applicationForm.getAddressCompany(),
+                applicationForm.getPostalCodeCompany(),
+                applicationForm.getCityCompany(),
+                applicationForm.getInternshipOfficerCompany(),
+                applicationForm.getPhoneNumberCompany(),
+                applicationForm.getEmailCompany(),
+                applicationForm.getBeginningOfInternshipDate(),
+                applicationForm.getEndOfInternshipDate(),
+                applicationForm.getFieldOfApplication(),
+                applicationForm.getScopeOfDuties());
+    }
 }

@@ -2,6 +2,7 @@ package applicationForm.dto;
 
 import applicationForm.enums.SemesterType;
 import jakarta.validation.constraints.*;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 
@@ -10,6 +11,7 @@ import java.time.LocalDate;
 
 @Data
 @Builder
+@AllArgsConstructor
 public class ApplicationFormDTO {
 
     @NotNull(message = "Das Feld ’Name’ darf nicht leer sein.")
@@ -99,4 +101,5 @@ public class ApplicationFormDTO {
     @NotNull(message = "Das Feld ’Tätigkeit der*des Praktikant*in’ darf nicht leer sein.")
     private String scopeOfDuties;
 
+    //find out: how do I deliver status of application to service layer and controller?
 }
