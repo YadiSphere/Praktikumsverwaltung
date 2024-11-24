@@ -4,6 +4,7 @@ import com.internship_management.internship_management.Repositories.UserReposito
 import com.internship_management.internship_management.Services.UserService;
 import com.internship_management.internship_management.dto.UserDTO;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -28,15 +29,16 @@ public class UserController {
     This object is handed over to the JpaRepository and saved to the database.
      */
     @PostMapping("/registration")
-    public ResponseEntity<UserDTO> createUser(@RequestBody UserDTO userDTO){
+    public ResponseEntity<?> createUser(@RequestBody UserDTO userDTO){
         // If email address doesn't already exist in database, the new user will be assumed to be unregistered
         // until now and is added
         if(userAlreadyExists(userDTO.getEmail()) == false) {
             UserDTO createdUser = userService.saveUser(userDTO);
-            return ResponseEntity.ok(createdUser);
+            return ResponseEntity.status(HttpStatus.CREATED).body(createdUser);
         }
         else {
-            throw new IllegalArgumentException("User existiert  bereits. Bitte logge dich stattdessen ein, um auf deinen Account zuzugreifen.");
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body("User existiert  bereits. Bitte logge dich stattdessen ein, um auf deinen Account zuzugreifen.");
         }
     }
 
@@ -47,13 +49,7 @@ public class UserController {
         ––> Members, email
         CODE ROT, weil noch keine Verbindung zur DB */
 
-        PreparedStatement st = connection.prepareStatement("select * from Members where email = ?");
-        st.setString(1, email);
-        ResultSet r1 = st.executeQuery();
-        if(r1.next()) {
-            boolean userExists = true;
-        }
-        return false;
+        return userRepository.findByEmail(email).isPresent();
     }
 
     @Autowired
