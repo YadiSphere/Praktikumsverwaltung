@@ -2,6 +2,7 @@ package applicationForm.service;
 
 import applicationForm.dto.ApplicationFormDTO;
 import applicationForm.entity.ApplicationForm;
+import applicationForm.enums.ApplicationStatus;
 import applicationForm.repository.ApplicationFormRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -16,7 +17,15 @@ public class ApplicationFormService {
         this.applicationFormRepository = applicationFormRepository;
     }
 
-    private ApplicationForm MapDTOToEntity(ApplicationFormDTO applicationFormDTO) {
+    //status also has to be implemented in the appformDTO
+    public ApplicationFormDTO saveApplicationForm(ApplicationFormDTO applicationFormDTO){
+        ApplicationForm applicationForm = mapDTOToEntity(applicationFormDTO);
+        applicationForm.setApplicationStatus(ApplicationStatus.RECEIVED);
+        ApplicationForm savedApplicationForm = applicationFormRepository.save(applicationForm);
+        return entityToDTO(savedApplicationForm);
+    }
+    
+    private ApplicationForm mapDTOToEntity(ApplicationFormDTO applicationFormDTO) {
         return new ApplicationForm(
                 applicationFormDTO.getName(),
                 applicationFormDTO.getMatriculationNumber(),
@@ -46,7 +55,7 @@ public class ApplicationFormService {
                 applicationFormDTO.getScopeOfDuties());
     }
 
-    private ApplicationFormDTO EntityToDTO(ApplicationForm applicationForm) {
+    private ApplicationFormDTO entityToDTO(ApplicationForm applicationForm) {
         return new ApplicationFormDTO(
                 applicationForm.getName(),
                 applicationForm.getMatriculationNumber(),
