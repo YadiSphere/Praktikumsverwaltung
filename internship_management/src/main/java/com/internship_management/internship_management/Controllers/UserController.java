@@ -1,6 +1,5 @@
 package com.internship_management.internship_management.Controllers;
 
-import com.internship_management.internship_management.Entities.User;
 import com.internship_management.internship_management.Repositories.UserRepository;
 import com.internship_management.internship_management.Services.UserService;
 import com.internship_management.internship_management.dto.UserDTO;
@@ -11,6 +10,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.util.List;
 
 // Method handles HTTP POST requests for http://example.com/registration
@@ -20,9 +21,7 @@ public class UserController {
 
     private final UserRepository userRepository;
     private UserService userService;
-    /*
-    Von hier: https://spring.io/guides/tutorials/rest
-     */
+
     /*
     To save new users, POST requests for path /registration is called on.
     The request's content gets automatically tranformed into a User object.
@@ -30,8 +29,31 @@ public class UserController {
      */
     @PostMapping("/registration")
     public ResponseEntity<UserDTO> createUser(@RequestBody UserDTO userDTO){
-        UserDTO createdUser = userService.saveUser(userDTO);
-        return ResponseEntity.ok(createdUser);
+        // If email address doesn't already exist in database, the new user will be assumed to be unregistered
+        // until now and is added
+        if(userAlreadyExists(userDTO.getEmail()) == false) {
+            UserDTO createdUser = userService.saveUser(userDTO);
+            return ResponseEntity.ok(createdUser);
+        }
+        else {
+            throw new IllegalArgumentException("User existiert  bereits. Bitte logge dich stattdessen ein, um auf deinen Account zuzugreifen.");
+        }
+    }
+
+    // Check, whether the user already exists in the database by checking for duplicate
+    // email addresses before saving new user to the database
+    public boolean userAlreadyExists(String email) {
+        /* MIT KORREKTEN Werten/Bezeichnungen passend zur DB anpassen
+        ––> Members, email
+        CODE ROT, weil noch keine Verbindung zur DB */
+
+        PreparedStatement st = connection.prepareStatement("select * from Members where email = ?");
+        st.setString(1, email);
+        ResultSet r1 = st.executeQuery();
+        if(r1.next()) {
+            boolean userExists = true;
+        }
+        return false;
     }
 
     @Autowired
@@ -41,5 +63,5 @@ public class UserController {
     }
 
     @GetMapping
-    public List<UserDTO> getUsers() {return userService.getALLAppUsers();}
+    public List<UserDTO> getUsers() {return userService.getAllAppUsers();}
 }

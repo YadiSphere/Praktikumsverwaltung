@@ -20,25 +20,25 @@ public class UserService {
     }
 
     // Convert User to User DTO
-    private UserDTO mapToDTO(User user){
+    private UserDTO mapUserToDTO(User user){
         return new UserDTO(user.getEmail(), user.getPassword(), user.getUserRole());
     }
 
     // Convert User DTO to User
-    private User mapToEntity(UserDTO userDTO){
+    private User mapDtoToEntity(UserDTO userDTO){
         return new User(userDTO.getEmail(), userDTO.getPassword(), userDTO.getUserRole());
     }
 
-    public List<UserDTO> getALLAppUsers() {
+    public List<UserDTO> getAllAppUsers() {
         return userRepository.findAll().stream()
-                .map(this::mapToDTO)
+                .map(this::mapUserToDTO)
                 .collect(Collectors.toList());
     };
 
     // MUSS HIER etwas returned werden? Wie bestätige ich dem Frontend, dass der User erstellt wurde
     public UserDTO saveUser(UserDTO userDTO) {
-        User user = mapToEntity(userDTO);
+        User user = mapDtoToEntity(userDTO);
         User savedUser = userRepository.save(user);
-        return mapToDTO(savedUser);
+        return mapUserToDTO(savedUser);
     }
 }

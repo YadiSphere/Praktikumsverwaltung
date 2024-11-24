@@ -12,4 +12,3 @@ therefore using this interface in RegistrationService
 public interface UserRepository extends JpaRepository<User, Integer> {
 
 }
-
