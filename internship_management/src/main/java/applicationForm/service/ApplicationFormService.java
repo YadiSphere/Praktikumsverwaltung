@@ -16,8 +16,8 @@ public class ApplicationFormService {
         this.applicationFormRepository = applicationFormRepository;
     }
 
-    public ApplicationForm create(ApplicationFormDTO applicationFormDTO) {
-        ApplicationForm applicationForm = new ApplicationForm(
+    private ApplicationForm MapDTOToEntity(ApplicationFormDTO applicationFormDTO) {
+        return new ApplicationForm(
                 applicationFormDTO.getName(),
                 applicationFormDTO.getMatriculationNumber(),
                 applicationFormDTO.getBirthDate(),
@@ -44,10 +44,7 @@ public class ApplicationFormService {
                 applicationFormDTO.getEndOfInternshipDate(),
                 applicationFormDTO.getFieldOfApplication(),
                 applicationFormDTO.getScopeOfDuties());
-
-        return applicationFormRepository.save(applicationForm);
     }
-
 
 
 }
