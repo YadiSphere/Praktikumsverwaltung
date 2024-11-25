@@ -8,9 +8,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+
+import java.net.URI;
 
 @RestController
-@RequestMapping(path="/application-form")
+@RequestMapping(path="/application-forms")
 public class ApplicationFormController {
 
     private final ApplicationFormService applicationFormService;
@@ -22,12 +25,18 @@ public class ApplicationFormController {
         this.applicationFormRepository = applicationFormRepository;
     }
 
-   @PostMapping(path = "/application_form")
+   @PostMapping(path = "/application_forms")
    public ResponseEntity<ApplicationFormDTO> createApplicationForm(@Valid @RequestBody ApplicationFormDTO applicationFormDTO) {
-        //if(this.userRole == STUDENT && this.applicationForm.Id = null)
         ApplicationFormDTO createdApplicationFormDTO = applicationFormService.saveApplicationForm(applicationFormDTO);
+       URI location = ServletUriComponentsBuilder
+               .fromCurrentRequest()
+               .path("/{id}")
+               .buildAndExpand(createdApplicationFormDTO.getId())
+               .toUri();
+
+       // Return a ResponseEntity with HTTP status 201 (Created), set the Location header to the new resource's URI,
+       // and include the created ApplicationFormDTO in the response body
         return ResponseEntity.status(HttpStatus.CREATED).body(createdApplicationFormDTO);
 
-        //else return ResponseEntity.status(HttpStatus.CONFLICT).body("A current application already exists.")
    }
 }
