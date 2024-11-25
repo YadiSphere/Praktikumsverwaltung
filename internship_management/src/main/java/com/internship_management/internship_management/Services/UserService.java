@@ -9,6 +9,9 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/* This class represents the service layer of user management and handles the actual User entity objects. It is able to map a DTO to an entity and vice versa.
+It's wired into the data access layer because it needs to be able to store new users in the database via UserRepository.*/
+
 @Service
 public class UserService {
 
@@ -19,12 +22,12 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
-    // Convert User to User DTO
+    // Convert User to User DTO.
     private UserDTO mapUserToDTO(User user){
         return new UserDTO(user.getEmail(), user.getPassword());
     }
 
-    // Convert User DTO to User
+    // Convert User DTO to User.
     private User mapDtoToEntity(UserDTO userDTO){
         return new User(userDTO.getEmail(), userDTO.getPassword(), userDTO.getUserRole());
     }
@@ -35,7 +38,7 @@ public class UserService {
                 .collect(Collectors.toList());
     };
 
-    // MUSS HIER etwas returned werden? Wie bestätige ich dem Frontend, dass der User erstellt wurde
+    // Method saves a user object to the database and returns a DTO object to the controller layer.
     public UserDTO saveUser(UserDTO userDTO) {
         User user = mapDtoToEntity(userDTO);
         User savedUser = userRepository.save(user);

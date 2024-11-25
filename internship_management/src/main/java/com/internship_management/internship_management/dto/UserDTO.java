@@ -28,8 +28,8 @@ public class UserDTO {
     }
 
     public UserRole determineUserRole(String email) {
-        // Roles are automatically assigned based on email address. The system automatically does this to avoid users assigning themselves incorrectly.
-        // If email address has the HTW's student email format, the role student is assigned; otherwise, they become a supervisor.
+        /* Roles are automatically assigned based on email address. The system automatically does this to avoid users assigning themselves incorrectly.
+        If the email address has the HTW's student email format, the role STUDENT is assigned; otherwise, they become a SUPERVISOR.*/
         if (email.contains("student.htw-berlin")) {
             return UserRole.STUDENT;
         }
@@ -37,10 +37,8 @@ public class UserDTO {
             return UserRole.SUPERVISOR;
         }
         else {
-            // Usage of HTW address is enforced, because otherwise the roles can't be automatically assigned.
+            // Usage of HTW address is enforced, because without one the roles can't be automatically assigned.
             throw new IllegalArgumentException("Bitte gib eine gültige HTW-Mailadresse an.");
-
-            // BRAUCHE ICH hier eine HTTP Aktion
         }
     }
 }

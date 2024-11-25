@@ -6,9 +6,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-
 @Entity
 @Getter
 @Setter
@@ -16,7 +13,7 @@ import java.sql.ResultSet;
 @NoArgsConstructor
 public class User {
 
-    //Primary Key solution: ID gets allocated automatically counting up from 1
+    //Primary Key solution: ID gets allocated automatically counting up from 1.
     @Id
     @SequenceGenerator(
             name = "user_Id",
@@ -28,10 +25,6 @@ public class User {
             generator = "user_Id"
     )
 
-    /*
-    MIT MERCAN BESPRECHEN: WIE BENENNEN WIR DIESE FELDER (EINHEITLICH)?
-    damit sie im PostMapping (Controller dann korrekt erkannt werden)
-    */
     private long id;
     private String email;
     private String password;
@@ -44,7 +37,7 @@ public class User {
         this.userRole = userRole;
     }
 
-    // Constructor for mapping UserDTO to User in the service layer
+    // Constructor for mapping UserDTO to User in the service layer.
     public User(long id, String email, String password, UserRole userRole) {
         this.id = id;
         this.email = email;

@@ -12,11 +12,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.util.List;
 
-// Method handles HTTP POST requests for http://example.com/registration
+/* After new users complete the signup part in the frontend, the HTTP request as well as their information (email, password) come into the backend
+through this controller layer for the user management.*/
 
 @RestController
 public class UserController {
@@ -24,15 +23,14 @@ public class UserController {
     private final UserRepository userRepository;
     private UserService userService;
 
-    /*
-    To save new users, POST requests for path /registration is called on.
-    The request's content gets automatically tranformed into a User object.
-    This object is handed over to the JpaRepository and saved to the database.
-     */
+    /* This method handles HTTP POST requests for http://example.com/registration. To save new users, POST requests for path /registration is called on.
+    The request's content gets automatically tranformed into a UserDTO object. This object is handed over to the JpaRepository and saved to the database table
+    where we store the users.*/
     @PostMapping("/registration")
     public ResponseEntity<?> createUser(@Valid @RequestBody UserDTO userDTO){
-        // If email address doesn't already exist in database, the new user will be assumed to be unregistered
-        // until now and is added
+        /* If the user's email address doesn't already exist in database, the new user will be assumed to be unregistered up until now and their information
+        (email, password) will be saved to the database via the service layer by calling on that layer's saveUser() method and passing the DTO into it.
+        If the new user is added to the database, the backend informs the frontend by sending a CREATED HTTP response. Otherwise, it sends a CONFLICT response.*/
         if(userAlreadyExists(userDTO.getEmail()) == false) {
             UserDTO createdUser = userService.saveUser(userDTO);
             return ResponseEntity.status(HttpStatus.CREATED).body(createdUser);
@@ -43,13 +41,8 @@ public class UserController {
         }
     }
 
-    // Check, whether the user already exists in the database by checking for duplicate
-    // email addresses before saving new user to the database
+    // Check, whether the user already exists in the database by checking for duplicate email addresses before saving new user to the database.*/
     public boolean userAlreadyExists(String email) {
-        /* MIT KORREKTEN Werten/Bezeichnungen passend zur DB anpassen
-        ––> Members, email
-        CODE ROT, weil noch keine Verbindung zur DB */
-
         return userRepository.findByEmail(email).isPresent();
     }
 
@@ -59,7 +52,7 @@ public class UserController {
         this.userRepository = userRepository;
     }
 
-    // Method checks whether the users exist and then returns them
+    // Method checks returns the existing users.
     @GetMapping
     public ResponseEntity<List<UserDTO>> getUsers() {
         List<UserDTO> users = userService.getAllAppUsers();
