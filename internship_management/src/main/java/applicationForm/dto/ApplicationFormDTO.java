@@ -1,10 +1,13 @@
 package applicationForm.dto;
 
+import applicationForm.enums.ApplicationStatus;
 import applicationForm.enums.SemesterType;
+import jakarta.persistence.Enumerated;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 
@@ -12,6 +15,7 @@ import java.time.LocalDate;
 @Data
 @Builder
 @AllArgsConstructor
+@NoArgsConstructor
 public class ApplicationFormDTO {
 
     @NotNull(message = "Das Feld ’Name’ darf nicht leer sein.")
@@ -59,7 +63,7 @@ public class ApplicationFormDTO {
     @NotNull(message = "Das Feld 'Erklärung aller Leistungsnachweise' darf nicht leer sein.")
     private Boolean declarationOfCompletePerformanceRecords;
 
-    @NotNull(message = "Das Feld 'Erklärung aller Leistungsnachweise' darf nicht leer sein.")
+    @NotNull(message = "Das Feld 'Fehlende Leistungsnachweise darf nicht leer sein.")
     private String missingPerformanceRecords;
 
     @NotNull(message = "Bitte geben Sie an, ob ein Antrag auf Ausnahmegenehmigung gestellt wird.")
@@ -101,5 +105,6 @@ public class ApplicationFormDTO {
     @NotNull(message = "Das Feld ’Tätigkeit der*des Praktikant*in’ darf nicht leer sein.")
     private String scopeOfDuties;
 
-    //find out: how do I deliver status of application to service layer and controller?
+    @Enumerated
+    private ApplicationStatus applicationStatus;
 }

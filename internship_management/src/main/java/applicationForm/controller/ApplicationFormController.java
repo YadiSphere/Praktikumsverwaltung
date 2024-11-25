@@ -22,11 +22,12 @@ public class ApplicationFormController {
         this.applicationFormRepository = applicationFormRepository;
     }
 
-   @PostMapping
-   public ResponseEntity<?> createApplicationForm(@Valid @RequestBody ApplicationFormDTO applicationFormDTO) {
+   @PostMapping(path = "/application_form")
+   public ResponseEntity<ApplicationFormDTO> createApplicationForm(@Valid @RequestBody ApplicationFormDTO applicationFormDTO) {
+        //if(this.userRole == STUDENT && this.applicationForm.Id = null)
         ApplicationFormDTO createdApplicationFormDTO = applicationFormService.saveApplicationForm(applicationFormDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdApplicationFormDTO);
+
+        //else return ResponseEntity.status(HttpStatus.CONFLICT).body("A current application already exists.")
    }
-
-
 }

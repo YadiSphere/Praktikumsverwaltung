@@ -84,6 +84,7 @@ public class ApplicationFormService {
                 applicationForm.getBeginningOfInternshipDate(),
                 applicationForm.getEndOfInternshipDate(),
                 applicationForm.getFieldOfApplication(),
-                applicationForm.getScopeOfDuties());
+                applicationForm.getScopeOfDuties(),
+                applicationForm.getApplicationStatus());
     }
 }
