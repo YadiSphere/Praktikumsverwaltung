@@ -17,14 +17,16 @@ public class ApplicationFormService {
         this.applicationFormRepository = applicationFormRepository;
     }
 
-    //status also has to be implemented in the appformDTO
+    //status also has to be implemented in the applicationFormDTO
+    //in further implementations it’d be better to have a more profound method to set status. this...
+    //method can prob be reused for different functionalities like "edit"...
     public ApplicationFormDTO saveApplicationForm(ApplicationFormDTO applicationFormDTO){
         ApplicationForm applicationForm = mapDTOToEntity(applicationFormDTO);
         applicationForm.setApplicationStatus(ApplicationStatus.RECEIVED);
         ApplicationForm savedApplicationForm = applicationFormRepository.save(applicationForm);
         return entityToDTO(savedApplicationForm);
     }
-    
+
     private ApplicationForm mapDTOToEntity(ApplicationFormDTO applicationFormDTO) {
         return new ApplicationForm(
                 applicationFormDTO.getName(),

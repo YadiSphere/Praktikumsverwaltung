@@ -3,12 +3,14 @@ package applicationForm.controller;
 import applicationForm.dto.ApplicationFormDTO;
 import applicationForm.repository.ApplicationFormRepository;
 import applicationForm.service.ApplicationFormService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping(path="api/application-form")
+@RequestMapping(path="/application-form")
 public class ApplicationFormController {
 
     private final ApplicationFormService applicationFormService;
@@ -21,8 +23,9 @@ public class ApplicationFormController {
     }
 
    @PostMapping
-   public ResponseEntity<ApplicationFormDTO> createApplicationForm(@RequestBody ApplicationFormDTO applicationFormDTO) {
-        return ResponseEntity.ok(applicationFormDTO);
+   public ResponseEntity<?> createApplicationForm(@Valid @RequestBody ApplicationFormDTO applicationFormDTO) {
+        ApplicationFormDTO createdApplicationFormDTO = applicationFormService.saveApplicationForm(applicationFormDTO);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdApplicationFormDTO);
    }
 
 
