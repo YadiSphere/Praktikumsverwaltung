@@ -29,15 +29,15 @@ public class ApplicationForm {
 
     private Long id;
 
-    private String name;
+    private String firstName;
+    private String lastName;
     private String matriculationNumber;
     private LocalDate birthDate;
     private String addressStudent;
-    private String postalCodeStudent;
-    private String cityStudent;
+    private String postalCodeAndCityStudent;
     private String phoneNumberStudent;
     private String emailStudent;
-    private String internshipOfficer;
+    private String supervisor;
     private Integer semester;
 
     @Enumerated(EnumType.STRING)
@@ -49,13 +49,14 @@ public class ApplicationForm {
     private Boolean applicationForExceptionalApproval;
     private String internshipCompany;
     private String addressCompany;
-    private String postalCodeCompany;
-    private String cityCompany;
-    private String internshipOfficerCompany;
+    private String postalCodeAndCityCompany;
+    private String personOfContact;
     private String phoneNumberCompany;
     private String emailCompany;
     private LocalDate beginningOfInternshipDate;
     private LocalDate endOfInternshipDate;
+
+    @Transient
     private Long weeks = getWeeks();
     private String fieldOfApplication;
     private String scopeOfDuties;
@@ -63,15 +64,15 @@ public class ApplicationForm {
     @Enumerated(EnumType.STRING)
     private ApplicationStatus applicationStatus;
 
-    public ApplicationForm(String name,
+    public ApplicationForm(String firstName,
+                           String lastName,
                            String matriculationNumber,
                            LocalDate birthDate,
                            String addressStudent,
-                           String postalCodeStudent,
-                           String cityStudent,
+                           String postalCodeAndCityStudent,
                            String phoneNumberStudent,
                            String emailStudent,
-                           String internshipOfficer,
+                           String supervisor,
                            Integer semester,
                            SemesterType typeOfSemester,
                            String titleOfPracticalCourses,
@@ -80,9 +81,8 @@ public class ApplicationForm {
                            Boolean applicationForExceptionalApproval,
                            String internshipCompany,
                            String addressCompany,
-                           String postalCodeCompany,
-                           String cityCompany,
-                           String internshipOfficerCompany,
+                           String postalCodeAndCityCompany,
+                           String personOfContact,
                            String phoneNumberCompany,
                            String emailCompany,
                            LocalDate beginningOfInternshipDate,
@@ -90,15 +90,15 @@ public class ApplicationForm {
                            String fieldOfApplication,
                            String scopeOfDuties) {
 
-        this.name = name;
+        this.firstName = firstName;
+        this.lastName = lastName;
         this.matriculationNumber = matriculationNumber;
         this.birthDate = birthDate;
         this.addressStudent = addressStudent;
-        this.postalCodeStudent = postalCodeStudent;
-        this.cityStudent = cityStudent;
+        this.postalCodeAndCityStudent = postalCodeAndCityStudent;
         this.phoneNumberStudent = phoneNumberStudent;
         this.emailStudent = emailStudent;
-        this.internshipOfficer = internshipOfficer;
+        this.supervisor = supervisor;
         this.semester = semester;
         this.typeOfSemester = typeOfSemester;
         this.titleOfPracticalCourses = titleOfPracticalCourses;
@@ -107,9 +107,8 @@ public class ApplicationForm {
         this.applicationForExceptionalApproval = applicationForExceptionalApproval;
         this.internshipCompany = internshipCompany;
         this.addressCompany = addressCompany;
-        this.postalCodeCompany = postalCodeCompany;
-        this.cityCompany = cityCompany;
-        this.internshipOfficerCompany = internshipOfficerCompany;
+        this.postalCodeAndCityCompany = postalCodeAndCityCompany;
+        this.personOfContact = personOfContact;
         this.phoneNumberCompany = phoneNumberCompany;
         this.emailCompany = emailCompany;
         this.beginningOfInternshipDate = beginningOfInternshipDate;
