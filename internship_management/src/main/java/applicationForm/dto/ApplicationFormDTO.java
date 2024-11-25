@@ -18,6 +18,8 @@ import java.time.LocalDate;
 @NoArgsConstructor
 public class ApplicationFormDTO {
 
+    private Long id;
+
     @NotNull(message = "Das Feld ’Name’ darf nicht leer sein.")
     private String name;
 
@@ -107,4 +109,6 @@ public class ApplicationFormDTO {
 
     @Enumerated
     private ApplicationStatus applicationStatus;
+
+
 }
