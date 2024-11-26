@@ -36,8 +36,8 @@ public class ApplicationFormDTO {
     @NotNull(message = "Das Feld ’Adresse’ darf nicht leer sein.")
     private String addressStudent;
 
-    @NotNull(message = "Das Feld ’Postleitzahl’ darf nicht leer sein.")
-    @Pattern(regexp = "\\d{5}", message = "Die Postleitzahl muss aus genau 5 Ziffern bestehen.")
+    @NotNull(message = "Das Feld ’Postleitzahl und Stadt’ darf nicht leer sein.")
+    @Pattern(regexp = "\\d{5}\\s.+", message = "Das Feld muss aus einer 5-stelligen Postleitzahl und einem Stadtnamen bestehen, getrennt durch ein Leerzeichen.")
     private String postalCodeAndCityStudent;
 
     @NotNull(message = "Das Feld 'Telefonnumer' darf nicht leer sein.")
@@ -77,8 +77,8 @@ public class ApplicationFormDTO {
     @NotNull(message = "Das Feld ’Adresse’ darf nicht leer sein.")
     private String addressCompany;
 
-    @NotNull(message = "Das Feld ’Postleitzahl’ darf nicht leer sein.")
-    @Pattern(regexp = "\\d{5}", message = "Die Postleitzahl muss aus genau 5 Ziffern bestehen.")
+    @NotNull(message = "Das Feld ’Postleitzahl und Stadt’ darf nicht leer sein.")
+    @Pattern(regexp = "\\d{5}\\s.+", message = "Das Feld muss aus einer 5-stelligen Postleitzahl und einem Stadtnamen bestehen, getrennt durch ein Leerzeichen.")
     private String postalCodeAndCityCompany;
 
     @NotNull(message = "Das Feld ’Ansprechpartner*in’ darf nicht leer sein.")
