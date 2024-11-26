@@ -20,8 +20,11 @@ public class ApplicationFormDTO {
 
     private Long id;
 
-    @NotNull(message = "Das Feld ’Name’ darf nicht leer sein.")
-    private String name;
+    @NotNull(message = "Das Feld ’Vorname’ darf nicht leer sein.")
+    private String firstName;
+
+    @NotNull(message = "Das Feld ’Nachname’ darf nicht leer sein.")
+    private String lastName;
 
     @NotNull(message ="Das Feld ’Matrikelnummer’ darf nicht leer sein.")
     @Pattern(regexp = "\\d{6}", message = "Die Matrikelnummer muss aus genau 6 Ziffern bestehen.")
@@ -35,10 +38,7 @@ public class ApplicationFormDTO {
 
     @NotNull(message = "Das Feld ’Postleitzahl’ darf nicht leer sein.")
     @Pattern(regexp = "\\d{5}", message = "Die Postleitzahl muss aus genau 5 Ziffern bestehen.")
-    private String postalCodeStudent;
-
-    @NotNull(message = "Das Feld ’Stadt’ darf nicht leer sein.")
-    private String cityStudent;
+    private String postalCodeAndCityStudent;
 
     @NotNull(message = "Das Feld 'Telefonnumer' darf nicht leer sein.")
     @Pattern(regexp = "\\+?[0-9 ]{7,15}", message = "Die Telefonnummer enthält ungültige Zeichen.")
@@ -49,7 +49,7 @@ public class ApplicationFormDTO {
     private String emailStudent;
 
     @NotNull(message = "Das Feld ’Praktikumsbeauftragte*r’ darf nicht leer sein.")
-    private String internshipOfficer;
+    private String supervisor;
 
     @NotNull(message = "Das Feld 'Semester' darf nicht leer sein.")
     @Min(value = 1, message = "Das Semester muss mindestens 1 sein.")
@@ -79,13 +79,10 @@ public class ApplicationFormDTO {
 
     @NotNull(message = "Das Feld ’Postleitzahl’ darf nicht leer sein.")
     @Pattern(regexp = "\\d{5}", message = "Die Postleitzahl muss aus genau 5 Ziffern bestehen.")
-    private String postalCodeCompany;
-
-    @NotNull(message = "Das Feld ’Stadt’ darf nicht leer sein.")
-    private String cityCompany;
+    private String postalCodeAndCityCompany;
 
     @NotNull(message = "Das Feld ’Ansprechpartner*in’ darf nicht leer sein.")
-    private String internshipOfficerCompany;
+    private String personOfContact;
 
     @NotNull(message = "Das Feld ’Telefonnummer’ darf nicht leer sein.")
     @Pattern(regexp = "\\+?[0-9 ]{7,15}", message = "Die Telefonnummer enthält ungültige Zeichen.")

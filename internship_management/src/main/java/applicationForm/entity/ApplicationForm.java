@@ -55,7 +55,6 @@ public class ApplicationForm {
     private String emailCompany;
     private LocalDate beginningOfInternshipDate;
     private LocalDate endOfInternshipDate;
-
     @Transient
     private Long weeks = getWeeks();
     private String fieldOfApplication;

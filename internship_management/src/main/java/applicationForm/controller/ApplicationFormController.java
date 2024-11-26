@@ -28,14 +28,14 @@ public class ApplicationFormController {
    @PostMapping(path = "/application_forms")
    public ResponseEntity<ApplicationFormDTO> createApplicationForm(@Valid @RequestBody ApplicationFormDTO applicationFormDTO) {
         ApplicationFormDTO createdApplicationFormDTO = applicationFormService.saveApplicationForm(applicationFormDTO);
-       URI location = ServletUriComponentsBuilder
+        URI location = ServletUriComponentsBuilder
                .fromCurrentRequest()
                .path("/{id}")
                .buildAndExpand(createdApplicationFormDTO.getId())
                .toUri();
 
-       // Return a ResponseEntity with HTTP status 201 (Created), set the Location header to the new resource's URI,
-       // and include the created ApplicationFormDTO in the response body
+        // Return a ResponseEntity with HTTP status 201 (Created), set the Location header to the new resource's URI,
+        // and include the created ApplicationFormDTO in the response body
         return ResponseEntity.status(HttpStatus.CREATED).body(createdApplicationFormDTO);
 
    }
