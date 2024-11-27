@@ -38,7 +38,7 @@ public class User {
     }
 
     // Constructor for mapping UserDTO to User in the service layer.
-    public User(long id, String email, String password, UserRole userRole) {
+    public User(Long id, String email, String password, UserRole userRole) {
         this.id = id;
         this.email = email;
         this.password = password;
