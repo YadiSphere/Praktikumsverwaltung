@@ -40,7 +40,10 @@ public class ApplicationFormController {
    }
 
    @GetMapping(path = "/my-applicationform")
-   public ResponseEntity<ApplicationFormDTO> getMyApplicationForm(Long userId) { // assuming that the User ID is handed down from the frontend
+
+   // MIT LARA besprechen: Explizite Nutzer-ID im Request?
+   // assuming that the User ID is handed down from the frontend
+   public ResponseEntity<ApplicationFormDTO> getMyApplicationForm(Long userId) {
        ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByUserId(userId);
 
        // check whether form is valid

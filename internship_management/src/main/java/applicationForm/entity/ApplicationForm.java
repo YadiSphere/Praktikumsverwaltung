@@ -29,6 +29,9 @@ public class ApplicationForm {
 
     private Long id;
 
+    // Enabling the connection between this application form table and the user table in the database.
+    private Long userId;
+
     private String firstName;
     private String lastName;
     private String matriculationNumber;
