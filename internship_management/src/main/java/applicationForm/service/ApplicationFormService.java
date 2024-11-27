@@ -87,4 +87,12 @@ public class ApplicationFormService {
                 applicationForm.getScopeOfDuties(),
                 applicationForm.getApplicationStatus());
     }
+
+    public ApplicationFormDTO getApplicationFormByUserId(Long userId){
+        ApplicationForm applicationForm = applicationFormRepository.findByUserId(userId);
+        if (applicationForm == null) {
+            return null;
+        }
+        return entityToDTO(applicationForm);
+    }
 }

@@ -106,6 +106,4 @@ public class ApplicationFormDTO {
 
     @Enumerated
     private ApplicationStatus applicationStatus;
-
-
 }

@@ -37,6 +37,24 @@ public class ApplicationFormController {
         // Return a ResponseEntity with HTTP status 201 (Created), set the Location header to the new resource's URI,
         // and include the created ApplicationFormDTO in the response body
         return ResponseEntity.status(HttpStatus.CREATED).body(createdApplicationFormDTO);
-
    }
+
+   @GetMapping(path = "/my-applicationform")
+   public ResponseEntity<ApplicationFormDTO> getMyApplicationForm(Long userId) { // assuming that the User ID is handed down from the frontend
+       ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByUserId(userId);
+
+       // check whether form is valid
+       if (applicationFormDTO == null) {
+           return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+       }
+
+       // Return a response entity with HTTP status 200 (okay) and set the location header to the application form's ID.
+       // Include the created applicationFormDTO in the response body.
+       URI location = ServletUriComponentsBuilder
+               .fromCurrentRequest()
+               .path("/{id}")
+               .buildAndExpand(applicationFormDTO.getId())
+               .toUri();
+       return ResponseEntity.status(HttpStatus.OK).body(applicationFormDTO);
+    }
 }
