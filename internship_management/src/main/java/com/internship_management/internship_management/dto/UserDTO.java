@@ -11,6 +11,8 @@ import lombok.Setter;
 @Getter
 @Setter
 public class UserDTO {
+    long id;
+
     @NotBlank
     @Email
     private String email;

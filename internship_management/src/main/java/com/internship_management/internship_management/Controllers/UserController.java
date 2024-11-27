@@ -11,7 +11,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.net.URI;
 import java.util.List;
 
 /* After new users complete the signup part in the frontend, the HTTP request as well as their information (email, password) come into the backend
@@ -29,12 +31,18 @@ public class UserController {
     @PostMapping("/registration")
     public ResponseEntity<?> createUser(@Valid @RequestBody UserDTO userDTO){
         /* If the user's email address doesn't already exist in database, the new user will be assumed to be unregistered up until now and their information
-        (email, password) will be saved to the database via the service layer by calling on that layer's saveUser() method and passing the DTO into it.
-        If the new user is added to the database, the backend informs the frontend by sending a CREATED HTTP response. Otherwise, it sends a CONFLICT response.*/
+        (email, password) will be saved to the database via the service layer by calling on that layer's saveUser() method and passing the DTO into it.*/
         if(userAlreadyExists(userDTO.getEmail()) == false) {
-            UserDTO createdUser = userService.saveUser(userDTO);
-            return ResponseEntity.status(HttpStatus.CREATED).body(createdUser);
+            UserDTO createdUserDTO = userService.saveUser(userDTO);
+            URI location = ServletUriComponentsBuilder
+                    .fromCurrentRequest()
+                    .path("/{id}")
+                    .buildAndExpand(createdUserDTO.getId())
+                    .toUri();
+            //If the new user is added to the database, the backend informs the frontend by sending a CREATED HTTP response.
+            return ResponseEntity.status(HttpStatus.CREATED).body(createdUserDTO);
         }
+        //Otherwise, it sends a CONFLICT response.
         else {
             return ResponseEntity.status(HttpStatus.CONFLICT)
                     .body("User existiert  bereits. Bitte logge dich stattdessen ein, um auf deinen Account zuzugreifen.");
