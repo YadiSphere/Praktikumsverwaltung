@@ -25,7 +25,7 @@ public class User {
             generator = "user_Id"
     )
 
-    private long id;
+    private Long id;
     private String email;
     private String password;
     @Enumerated(EnumType.STRING)
