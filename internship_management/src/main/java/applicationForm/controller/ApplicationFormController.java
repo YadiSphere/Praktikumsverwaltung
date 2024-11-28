@@ -18,6 +18,7 @@ public class ApplicationFormController {
 
     private final ApplicationFormService applicationFormService;
     private final ApplicationFormRepository applicationFormRepository;
+    private final UserRepository userRepository;
 
     @Autowired
     public ApplicationFormController(ApplicationFormService applicationFormService, ApplicationFormRepository applicationFormRepository) {
@@ -25,18 +26,25 @@ public class ApplicationFormController {
         this.applicationFormRepository = applicationFormRepository;
     }
 
-   @PostMapping(path = "/application_forms")
+   @PostMapping
    public ResponseEntity<ApplicationFormDTO> createApplicationForm(@Valid @RequestBody ApplicationFormDTO applicationFormDTO) {
-        ApplicationFormDTO createdApplicationFormDTO = applicationFormService.saveApplicationForm(applicationFormDTO);
-        URI location = ServletUriComponentsBuilder
-               .fromCurrentRequest()
-               .path("/{id}")
-               .buildAndExpand(createdApplicationFormDTO.getId())
-               .toUri();
+        try {
+           ApplicationFormDTO createdApplicationFormDTO = applicationFormService.saveApplicationForm(applicationFormDTO);
+           URI location = ServletUriComponentsBuilder
+                   .fromCurrentRequest()
+                   .path("/{id}")
+                   .buildAndExpand(createdApplicationFormDTO.getId())
+                   .toUri();
 
-        // Return a ResponseEntity with HTTP status 201 (Created), set the Location header to the new resource's URI,
-        // and include the created ApplicationFormDTO in the response body
-        return ResponseEntity.status(HttpStatus.CREATED).body(createdApplicationFormDTO);
+           // Erfolgreiche Antwort zurückgeben
+           return ResponseEntity.created(location).body(createdApplicationFormDTO);
+       } catch (IllegalStateException e) {
+           // Fehlerbehandlung, wenn bereits ein Antrag existiert
+           return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+       } catch (IllegalArgumentException e) {
+           // Fehlerbehandlung, wenn der Benutzer nicht gefunden wurde
+           return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+       }
    }
 
    @GetMapping(path = "/my-applicationform")

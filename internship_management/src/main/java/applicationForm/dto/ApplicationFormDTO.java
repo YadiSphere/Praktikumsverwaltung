@@ -89,7 +89,7 @@ public class ApplicationFormDTO {
     private String phoneNumberCompany;
 
     @Email(message = "Die E-Mail-Adresse muss ein gültiges Format haben.")
-    @NotNull(message = "Das Feld ’Telefonnummer’ darf nicht leer sein.")
+    @NotNull(message = "Das Feld ’Email-Adresse’ darf nicht leer sein.")
     private String emailCompany;
 
     @NotNull(message = "Das Feld ’Praktikumsbeginn’ darf nicht leer sein.")

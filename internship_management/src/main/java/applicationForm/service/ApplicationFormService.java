@@ -11,18 +11,27 @@ import org.springframework.stereotype.Service;
 public class ApplicationFormService {
 
     private final ApplicationFormRepository applicationFormRepository;
+    private final UserRepository userRepository;
 
     @Autowired
-    public ApplicationFormService(ApplicationFormRepository applicationFormRepository) {
+    public ApplicationFormService(ApplicationFormRepository applicationFormRepository, UserRepository userRepository) {
         this.applicationFormRepository = applicationFormRepository;
+        this.userRepository = userRepository;
     }
 
-    //status also has to be implemented in the applicationFormDTO
-    //in further implementations it’d be better to have a more profound method to set status. this...
-    //method can prob be reused for different functionalities like "edit"...
-    public ApplicationFormDTO saveApplicationForm(ApplicationFormDTO applicationFormDTO){
+    public ApplicationFormDTO saveApplicationForm(ApplicationFormDTO applicationFormDTO, Long userId){
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new IllegalArgumentException("Benutzer nicht gefunden"));
+
+        if (applicationFormRepository.findByUserId(userId).isPresent()) {
+            throw new IllegalStateException("Ein aktueller Antrag existiert bereits.");
+        }
+
         ApplicationForm applicationForm = mapDTOToEntity(applicationFormDTO);
         applicationForm.setApplicationStatus(ApplicationStatus.RECEIVED);
+        applicationForm.setUser(user);
+
         ApplicationForm savedApplicationForm = applicationFormRepository.save(applicationForm);
         return entityToDTO(savedApplicationForm);
     }

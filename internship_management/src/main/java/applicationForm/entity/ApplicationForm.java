@@ -1,5 +1,5 @@
 package applicationForm.entity;
-
+import com.internship_management.internship_management.Entities.User;
 import applicationForm.enums.ApplicationStatus;
 import applicationForm.enums.SemesterType;
 import jakarta.persistence.*;
@@ -31,6 +31,10 @@ public class ApplicationForm {
 
     // Enabling the connection between this application form table and the user table in the database.
     private Long userId;
+
+    @OneToOne
+    @JoinColumn(name = "user_id", unique = true) // unique = ensures that user can have only one application
+    private User user;
 
     private String firstName;
     private String lastName;
