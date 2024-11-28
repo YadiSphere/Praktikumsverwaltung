@@ -36,7 +36,7 @@ public class ApplicationFormService {
         return entityToDTO(savedApplicationForm);
     }
 
-    private ApplicationForm mapDTOToEntity(ApplicationFormDTO applicationFormDTO) {
+    public ApplicationForm mapDTOToEntity(ApplicationFormDTO applicationFormDTO) {
         return new ApplicationForm(
 
                 applicationFormDTO.getFirstName(),
@@ -66,7 +66,7 @@ public class ApplicationFormService {
                 applicationFormDTO.getScopeOfDuties());
     }
 
-    private ApplicationFormDTO entityToDTO(ApplicationForm applicationForm) {
+    public ApplicationFormDTO entityToDTO(ApplicationForm applicationForm) {
         return new ApplicationFormDTO(
                 applicationForm.getId(),
                 applicationForm.getFirstName(),
@@ -103,5 +103,10 @@ public class ApplicationFormService {
             return null;
         }
         return entityToDTO(applicationForm);
+    }
+
+    public void deleteApplicationForm(ApplicationForm updatedApplicationForm) {
+        updatedApplicationForm.setApplicationStatus(ApplicationStatus.DELETED);
+        applicationFormRepository.save(updatedApplicationForm);
     }
 }

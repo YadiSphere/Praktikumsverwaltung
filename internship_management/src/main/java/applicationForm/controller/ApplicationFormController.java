@@ -1,6 +1,7 @@
 package applicationForm.controller;
 
 import applicationForm.dto.ApplicationFormDTO;
+import applicationForm.entity.ApplicationForm;
 import applicationForm.repository.ApplicationFormRepository;
 import applicationForm.service.ApplicationFormService;
 import jakarta.validation.Valid;
@@ -27,7 +28,7 @@ public class ApplicationFormController {
     }
 
    @PostMapping
-   public ResponseEntity<ApplicationFormDTO> createApplicationForm(@Valid @RequestBody ApplicationFormDTO applicationFormDTO) {
+   public ResponseEntity<ApplicationFormDTO> createApplicationForm(@Valid @RequestBody ApplicationFormDTO applicationFormDTO, Long userId) {
         try {
            ApplicationFormDTO createdApplicationFormDTO = applicationFormService.saveApplicationForm(applicationFormDTO);
            URI location = ServletUriComponentsBuilder
@@ -47,8 +48,31 @@ public class ApplicationFormController {
        }
    }
 
-   @GetMapping(path = "/my-applicationform")
+   @PostMapping
+   public ResponseEntity<ApplicationFormDTO> updateApplicationForm(@Valid @RequestBody ApplicationFormDTO applicationFormDTO) {
+       ApplicationForm updatedApplicationForm = applicationFormService.mapDTOToEntity(applicationFormDTO);
 
+   }
+
+   @PostMapping
+   public ResponseEntity<ApplicationFormDTO> deleteApplicationForm(Long formId) {
+        try {
+            ApplicationForm updatedApplicationForm = applicationFormRepository.findByApplicationFormId(formId);
+            applicationFormService.deleteApplicationForm(updatedApplicationForm);
+            ApplicationFormDTO applicationFormDTO = applicationFormService.entityToDTO(updatedApplicationForm);
+            URI location = ServletUriComponentsBuilder
+                    .fromCurrentRequest()
+                    .path("/{id}")
+                    .buildAndExpand(applicationFormDTO.getId())
+                    .toUri();
+            return ResponseEntity.created(location).body(applicationFormDTO);
+        }
+        catch (IllegalStateException e) {
+
+        }
+   }
+
+   @GetMapping
    // MIT LARA besprechen: Explizite Nutzer-ID im Request?
    // assuming that the User ID is handed down from the frontend
    public ResponseEntity<ApplicationFormDTO> getMyApplicationForm(Long userId) {
@@ -66,6 +90,6 @@ public class ApplicationFormController {
                .path("/{id}")
                .buildAndExpand(applicationFormDTO.getId())
                .toUri();
-       return ResponseEntity.status(HttpStatus.OK).body(applicationFormDTO);
+       return ResponseEntity.created(location).body(applicationFormDTO);
     }
 }
