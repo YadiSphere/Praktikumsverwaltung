@@ -1,0 +1,47 @@
+package com.internship_management.internship_management.Services;
+
+import com.internship_management.internship_management.Entities.User;
+import com.internship_management.internship_management.Repositories.UserRepository;
+import com.internship_management.internship_management.dto.UserDTO;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+/* This class represents the service layer of user management and handles the actual User entity objects. It is able to map a DTO to an entity and vice versa.
+It's wired into the data access layer because it needs to be able to store new users in the database via UserRepository.*/
+
+@Service
+public class UserService {
+
+    private UserRepository userRepository;
+
+    @Autowired
+    public UserService(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
+
+    // Convert User to User DTO.
+    private UserDTO mapUserToDTO(User user){
+        return new UserDTO(user.getEmail(), user.getPassword());
+    }
+
+    // Convert User DTO to User.
+    private User mapDtoToEntity(UserDTO userDTO){
+        return new User(userDTO.getEmail(), userDTO.getPassword(), userDTO.getUserRole());
+    }
+
+    public List<UserDTO> getAllAppUsers() {
+        return userRepository.findAll().stream()
+                .map(this::mapUserToDTO)
+                .collect(Collectors.toList());
+    };
+
+    // Method saves a user object to the database and returns a DTO object to the controller layer.
+    public UserDTO saveUser(UserDTO userDTO) {
+        User user = mapDtoToEntity(userDTO);
+        User savedUser = userRepository.save(user);
+        return mapUserToDTO(savedUser);
+    }
+}
