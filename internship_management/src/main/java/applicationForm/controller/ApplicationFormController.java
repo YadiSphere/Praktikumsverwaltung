@@ -59,8 +59,8 @@ public class ApplicationFormController {
    }
 
    @PostMapping
-   public ResponseEntity<ApplicationFormDTO> deleteApplicationForm(Long formId) {
-       ApplicationFormDTO applicationFormDTO = null;
+   public ResponseEntity<ApplicationFormDTO> deleteApplicationForm(Long formId, Long userId) {
+       ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByUserId(userId);
        try {
            ApplicationForm updatedApplicationForm = applicationFormRepository.findByApplicationFormId(formId);
            applicationFormService.deleteApplicationForm(updatedApplicationForm);
