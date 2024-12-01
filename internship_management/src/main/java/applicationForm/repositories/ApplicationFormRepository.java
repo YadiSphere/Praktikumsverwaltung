@@ -1,6 +1,6 @@
-package applicationForm.repository;
+package applicationForm.repositories;
 
-import applicationForm.entity.ApplicationForm;
+import applicationForm.entities.ApplicationForm;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

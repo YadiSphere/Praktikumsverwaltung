@@ -1,9 +1,10 @@
 package applicationForm.controller;
 
 import applicationForm.dto.ApplicationFormDTO;
-import applicationForm.entity.ApplicationForm;
-import applicationForm.repository.ApplicationFormRepository;
-import applicationForm.service.ApplicationFormService;
+import applicationForm.entities.ApplicationForm;
+import applicationForm.repositories.ApplicationFormRepository;
+import applicationForm.repositories.UserRepository;
+import applicationForm.services.ApplicationFormService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -22,16 +23,18 @@ public class ApplicationFormController {
     private final UserRepository userRepository;
 
     @Autowired
-    public ApplicationFormController(ApplicationFormService applicationFormService, ApplicationFormRepository applicationFormRepository) {
+    public ApplicationFormController(ApplicationFormService applicationFormService, ApplicationFormRepository applicationFormRepository, UserRepository userRepository) {
         this.applicationFormService = applicationFormService;
         this.applicationFormRepository = applicationFormRepository;
+        this.userRepository = userRepository;
     }
 
    @PostMapping
-   public ResponseEntity<ApplicationFormDTO> createApplicationForm(@Valid @RequestBody ApplicationFormDTO applicationFormDTO, Long userId) {
-        try {
-           ApplicationFormDTO createdApplicationFormDTO = applicationFormService.saveApplicationForm(applicationFormDTO);
-           URI location = ServletUriComponentsBuilder
+   public ResponseEntity<ApplicationFormDTO> createApplicationForm(@Valid @RequestBody ApplicationFormDTO applicationFormDTO, @PathVariable Long userId) {
+
+       try {
+            ApplicationFormDTO createdApplicationFormDTO = applicationFormService.saveApplicationForm(applicationFormDTO, userId);
+            URI location = ServletUriComponentsBuilder
                    .fromCurrentRequest()
                    .path("/{id}")
                    .buildAndExpand(createdApplicationFormDTO.getId())
@@ -41,35 +44,37 @@ public class ApplicationFormController {
            return ResponseEntity.created(location).body(createdApplicationFormDTO);
        } catch (IllegalStateException e) {
            // Fehlerbehandlung, wenn bereits ein Antrag existiert
-           return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+           return ResponseEntity.status(HttpStatus.CONFLICT).body(applicationFormDTO);
        } catch (IllegalArgumentException e) {
            // Fehlerbehandlung, wenn der Benutzer nicht gefunden wurde
-           return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+           return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
        }
    }
 
    @PostMapping
-   public ResponseEntity<ApplicationFormDTO> updateApplicationForm(@Valid @RequestBody ApplicationFormDTO applicationFormDTO) {
+   public ApplicationForm updateApplicationForm(@Valid @RequestBody ApplicationFormDTO applicationFormDTO) {
        ApplicationForm updatedApplicationForm = applicationFormService.mapDTOToEntity(applicationFormDTO);
 
+       return updatedApplicationForm;
    }
 
    @PostMapping
    public ResponseEntity<ApplicationFormDTO> deleteApplicationForm(Long formId) {
-        try {
-            ApplicationForm updatedApplicationForm = applicationFormRepository.findByApplicationFormId(formId);
-            applicationFormService.deleteApplicationForm(updatedApplicationForm);
-            ApplicationFormDTO applicationFormDTO = applicationFormService.entityToDTO(updatedApplicationForm);
-            URI location = ServletUriComponentsBuilder
-                    .fromCurrentRequest()
-                    .path("/{id}")
-                    .buildAndExpand(applicationFormDTO.getId())
-                    .toUri();
-            return ResponseEntity.created(location).body(applicationFormDTO);
-        }
-        catch (IllegalStateException e) {
-
-        }
+       ApplicationFormDTO applicationFormDTO = null;
+       try {
+           ApplicationForm updatedApplicationForm = applicationFormRepository.findByApplicationFormId(formId);
+           applicationFormService.deleteApplicationForm(updatedApplicationForm);
+           applicationFormDTO = applicationFormService.entityToDTO(updatedApplicationForm);
+           URI location = ServletUriComponentsBuilder
+                   .fromCurrentRequest()
+                   .path("/{id}")
+                   .buildAndExpand(applicationFormDTO.getId())
+                   .toUri();
+           return ResponseEntity.created(location).body(applicationFormDTO);
+       } catch (IllegalStateException e) {
+           // Fehlerbehandlung, wenn der Benutzer nicht gefunden wurde
+           return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
+       }
    }
 
    @GetMapping

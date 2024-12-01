@@ -1,11 +1,15 @@
-package applicationForm.service;
+package applicationForm.services;
 
 import applicationForm.dto.ApplicationFormDTO;
-import applicationForm.entity.ApplicationForm;
+import applicationForm.entities.ApplicationForm;
+import applicationForm.entities.User;
 import applicationForm.enums.ApplicationStatus;
-import applicationForm.repository.ApplicationFormRepository;
+import applicationForm.repositories.ApplicationFormRepository;
+import applicationForm.repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
 
 @Service
 public class ApplicationFormService {
@@ -21,7 +25,7 @@ public class ApplicationFormService {
 
     public ApplicationFormDTO saveApplicationForm(ApplicationFormDTO applicationFormDTO, Long userId){
 
-        User user = userRepository.findById(userId)
+        User user = (User) userRepository.findById(userId)
                 .orElseThrow(() -> new IllegalArgumentException("Benutzer nicht gefunden"));
 
         if (applicationFormRepository.findByUserId(userId).isPresent()) {
@@ -38,7 +42,7 @@ public class ApplicationFormService {
 
     public ApplicationForm mapDTOToEntity(ApplicationFormDTO applicationFormDTO) {
         return new ApplicationForm(
-
+                applicationFormDTO.getId(),
                 applicationFormDTO.getFirstName(),
                 applicationFormDTO.getLastName(),
                 applicationFormDTO.getMatriculationNumber(),
@@ -98,11 +102,11 @@ public class ApplicationFormService {
     }
 
     public ApplicationFormDTO getApplicationFormByUserId(Long userId){
-        ApplicationForm applicationForm = applicationFormRepository.findByUserId(userId);
-        if (applicationForm == null) {
+        Optional<ApplicationForm> applicationForm = applicationFormRepository.findByUserId(userId);
+        if (applicationForm.isEmpty()) {
             return null;
         }
-        return entityToDTO(applicationForm);
+        return entityToDTO(applicationForm.orElse(null));
     }
 
     public void deleteApplicationForm(ApplicationForm updatedApplicationForm) {

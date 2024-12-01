@@ -1,5 +1,4 @@
-package applicationForm.entity;
-import com.internship_management.internship_management.Entities.User;
+package applicationForm.entities;
 import applicationForm.enums.ApplicationStatus;
 import applicationForm.enums.SemesterType;
 import jakarta.persistence.*;
@@ -70,7 +69,8 @@ public class ApplicationForm {
     @Enumerated(EnumType.STRING)
     private ApplicationStatus applicationStatus;
 
-    public ApplicationForm(String firstName,
+    public ApplicationForm(Long userId,
+                           String firstName,
                            String lastName,
                            String matriculationNumber,
                            LocalDate birthDate,
@@ -96,6 +96,7 @@ public class ApplicationForm {
                            String fieldOfApplication,
                            String scopeOfDuties) {
 
+        this.userId = userId;
         this.firstName = firstName;
         this.lastName = lastName;
         this.matriculationNumber = matriculationNumber;
