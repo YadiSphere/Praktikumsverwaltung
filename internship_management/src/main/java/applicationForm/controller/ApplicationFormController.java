@@ -29,7 +29,7 @@ public class ApplicationFormController {
         this.userRepository = userRepository;
     }
 
-   @PostMapping
+   @PostMapping("/{userId}")
    public ResponseEntity<ApplicationFormDTO> createApplicationForm(@Valid @RequestBody ApplicationFormDTO applicationFormDTO, @PathVariable Long userId) {
 
        try {
@@ -51,14 +51,8 @@ public class ApplicationFormController {
        }
    }
 
-   @PostMapping
-   public ApplicationForm updateApplicationForm(@Valid @RequestBody ApplicationFormDTO applicationFormDTO) {
-       ApplicationForm updatedApplicationForm = applicationFormService.mapDTOToEntity(applicationFormDTO);
 
-       return updatedApplicationForm;
-   }
-
-   @PostMapping
+   @PostMapping("/{id}")
    public ResponseEntity<ApplicationFormDTO> deleteApplicationForm(Long formId, Long userId) {
        ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByUserId(userId);
        try {
@@ -77,7 +71,7 @@ public class ApplicationFormController {
        }
    }
 
-   @GetMapping
+   @GetMapping("/user/{userId}")
    // MIT LARA besprechen: Explizite Nutzer-ID im Request?
    // assuming that the User ID is handed down from the frontend
    public ResponseEntity<ApplicationFormDTO> getMyApplicationForm(Long userId) {
