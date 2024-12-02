@@ -70,10 +70,6 @@ public class UserController {
         }
         return ResponseEntity.status(HttpStatus.OK).body(users);
     }
-
-    public int getUserByEmail(String email) {
-        return 0;
-    }
 }
 
 
