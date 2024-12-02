@@ -61,7 +61,7 @@ public class UserController {
         this.userRepository = userRepository;
     }
 
-    // Method checks returns the existing users.
+    // Method returns the existing users.
     @GetMapping
     public ResponseEntity<List<UserDTO>> getUsers() {
         List<UserDTO> users = userService.getAllAppUsers();
@@ -69,6 +69,10 @@ public class UserController {
             return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
         }
         return ResponseEntity.status(HttpStatus.OK).body(users);
+    }
+
+    public int getUserByEmail(String email) {
+        return 0;
     }
 }
 
