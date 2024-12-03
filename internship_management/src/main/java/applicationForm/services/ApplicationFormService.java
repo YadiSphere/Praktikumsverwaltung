@@ -113,4 +113,33 @@ public class ApplicationFormService {
         updatedApplicationForm.setApplicationStatus(ApplicationStatus.DELETED);
         applicationFormRepository.save(updatedApplicationForm);
     }
+
+
+/*
+ Retrieves the status of an application form for a specific user.
+ * @param formId the unique identifier of the application form
+ * @param userId the unique identifier of the user requesting the status
+ * @return the status of the application form as a string
+ * @throws IllegalArgumentException if the application form is not found
+ * @throws IllegalStateException if the application form does not belong to the given user
+
+ */
+
+    public String getApplicationStatus(Long formId, Long userId) {
+        // Get the application form from the repository using its ID
+        ApplicationForm applicationForm = applicationFormRepository.findByApplicationFormId(formId);
+
+        // If the application form is not found, throw an error
+        if (applicationForm == null) {
+            throw new IllegalArgumentException("Application form not found");
+        }
+
+        // Check if the application form belongs to the given user
+        if (!applicationForm.getUser().getId().equals(userId)) {
+            throw new IllegalStateException("This application form does not belong to the user");
+        }
+
+        // Return the status of the application form
+        return applicationForm.getApplicationStatus().name();
+    }
 }
