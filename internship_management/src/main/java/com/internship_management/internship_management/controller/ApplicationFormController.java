@@ -92,15 +92,4 @@ public class ApplicationFormController {
        return ResponseEntity.created(location).body(applicationFormDTO);
     }
 
-    @GetMapping("/test-db")
-    public ResponseEntity<String> testDatabase() {
-        try {
-            long count = applicationFormRepository.count(); // Zählt die Datensätze in der Tabelle
-            return ResponseEntity.ok("Database is connected successfully! Total records: " + count);
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body("Failed to connect to the database: " + e.getMessage());
-        }
-    }
-
 }
