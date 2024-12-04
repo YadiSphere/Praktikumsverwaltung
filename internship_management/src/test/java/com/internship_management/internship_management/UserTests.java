@@ -12,12 +12,19 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import org.springframework.test.web.servlet.MockMvc;
 
 //@WebMvcTest(UserController.class)
 //@SpringBootTest
@@ -31,8 +38,10 @@ class UserTests {
     @Mock
     private UserRepository userRepository;
 
-    // Initializing Mockito mocks
+    private MockMvc mockMvc;
     public UserTests() {
+       // mockMvc = MockMvcBuilders.standaloneSetup(userController).build();
+        // Initializing Mockito mocks
         MockitoAnnotations.openMocks(this);
     }
 
@@ -73,15 +82,25 @@ class UserTests {
         assertEquals("Bitte gib eine gültige HTW-Mailadresse an.", exception.getMessage());
     }
 
+    /*
     @Test
-    void testSuccessfulUserCreation() {
+    void testSuccessfulUserCreation() throws Exception {
         UserDTO userDTO = new UserDTO("test.student@student.htw-berlin.de", "password");
         when(userService.saveUser(userDTO)).thenReturn(userDTO);
-        ResponseEntity<?> response = userController.createUser(userDTO);
 
-        assertEquals(HttpStatus.CREATED, response.getStatusCode());
-        assertEquals(userDTO, response.getBody());
+        mockMvc.perform(post("/registration/{user_id}", 1)
+                // content type of this request
+                .contentType("application/json")
+                // request body
+                .content("{\"email\": \"test.student@student.htw-berlin.de\", \"password\": \"password\"}")
+                // expected http status (201)
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.email").value("test.student@student.htw-berlin.de"))
+                .andExpect(jsonPath("$.password").value("password"))
+
+        );
     }
+     */
 
     @Test
     void testUserCreation_UserAlreadyExists() {

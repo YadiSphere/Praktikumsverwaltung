@@ -37,7 +37,7 @@ public class UserController {
             UserDTO createdUserDTO = userService.saveUser(userDTO);
             URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
-                    .path("/{id}")
+                    .path("/{user_id}")
                     .buildAndExpand(createdUserDTO.getId())
                     .toUri();
             //If the new user is added to the database, the backend informs the frontend by sending a CREATED HTTP response.
