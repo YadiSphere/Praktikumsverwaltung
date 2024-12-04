@@ -103,7 +103,7 @@ class UserTests {
      */
 
     @Test
-    void testUserCreation_UserAlreadyExists() {
+    void testUserCreation_UserAlreadyExists() throws IllegalAccessException {
         UserDTO userDTO = new UserDTO("test.student@student.htw-berlin.de", "password");
         when(userService.saveUser(userDTO)).thenThrow(new IllegalAccessException("User existiert  bereits. Bitte logge dich stattdessen ein, um auf deinen Account zuzugreifen."));
 
@@ -115,7 +115,7 @@ class UserTests {
     }
 
     @Test
-    void testGetAllUsers(){
+    void testGetAllUsers() throws IllegalAccessException {
         UserDTO userDTO1 = new UserDTO("student@student.htw-berlin.de", "password");
         UserDTO userDTO2 = new UserDTO("supervisor@htw-berlin.de", "password");
         userService.saveUser(userDTO1);

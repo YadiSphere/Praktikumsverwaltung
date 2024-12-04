@@ -30,7 +30,7 @@ public class UserController {
     The request's content gets automatically tranformed into a UserDTO object. This object is handed over to the JpaRepository and saved to the database table
     where we store the users.*/
     @PostMapping("/registration")
-    public ResponseEntity<?> createUser(@Valid @RequestBody UserDTO userDTO){
+    public ResponseEntity<?> createUser(@Valid @RequestBody UserDTO userDTO) throws IllegalAccessException {
         /* If the user's email address doesn't already exist in database, the new user will be assumed to be unregistered up until now and their information
         (email, password) will be saved to the database via the service layer by calling on that layer's saveUser() method and passing the DTO into it.*/
         if(!userAlreadyExists(userDTO.getEmail())) {

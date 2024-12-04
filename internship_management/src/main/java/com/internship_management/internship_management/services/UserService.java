@@ -44,7 +44,10 @@ public class UserService {
     };
 
     // Method saves a user object to the database and returns a DTO object to the controller layer.
-    public UserDTO saveUser(@Valid UserDTO userDTO) {
+    public UserDTO saveUser(@Valid UserDTO userDTO) throws IllegalAccessException {
+        if(userRepository.existsByEmail(userDTO.getEmail())) {
+            throw new IllegalAccessException("User existiert bereits. Bitte logge dich stattdessen ein, um auf deinen Account zuzugreifen.");
+        }
         User user = mapDtoToEntity(userDTO);
         User savedUser = userRepository.save(user);
         return mapUserToDTO(savedUser);
