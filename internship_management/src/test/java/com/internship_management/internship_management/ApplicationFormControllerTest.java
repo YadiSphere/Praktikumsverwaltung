@@ -152,4 +152,59 @@ public class ApplicationFormControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(content().string("Database is connected successfully! Total records: 5"));
     }
+
+    @Test
+    public void testCreateApplicationForm_Conflict() throws Exception {
+        // Arrange
+        Long userId = 1L;
+
+        ApplicationFormDTO applicationFormDTO = createValidApplicationFormDTO();
+
+        // Mocken der Service-Methode, um eine IllegalStateException zu werfen
+        when(applicationFormService.saveApplicationForm(any(ApplicationFormDTO.class), eq(userId)))
+                .thenThrow(new IllegalStateException("Ein aktueller Antrag existiert bereits."));
+
+        // Act & Assert
+        mockMvc.perform(post("/application-forms/{userId}", userId)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(applicationFormDTO)))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.firstName").value("Max"))
+                .andExpect(jsonPath("$.lastName").value("Mustermann"));
+    }
+
+    @Test
+    public void testCreateApplicationForm_BadRequest() throws Exception {
+        // Arrange
+        Long userId = 1L;
+
+        ApplicationFormDTO applicationFormDTO = createValidApplicationFormDTO();
+
+        // Mocken der Service-Methode, um eine IllegalArgumentException zu werfen
+        when(applicationFormService.saveApplicationForm(any(ApplicationFormDTO.class), eq(userId)))
+                .thenThrow(new IllegalArgumentException("Benutzer nicht gefunden"));
+
+        // Act & Assert
+        mockMvc.perform(post("/application-forms/{userId}", userId)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(applicationFormDTO)))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    public void testDeleteApplicationForm_BadRequest() throws Exception {
+        // Arrange
+        Long formId = 1L;
+        Long userId = 1L;
+
+        // Mocken der Service-Methode, um eine IllegalStateException zu werfen
+        when(applicationFormRepository.findByApplicationFormId(formId))
+                .thenReturn(null);
+
+        // Act & Assert
+        mockMvc.perform(delete("/application-forms/{id}", formId)
+                        .param("userId", userId.toString()))
+                .andExpect(status().isBadRequest());
+    }
+
 }
