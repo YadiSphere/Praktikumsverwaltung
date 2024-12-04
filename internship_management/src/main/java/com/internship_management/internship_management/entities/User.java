@@ -1,7 +1,7 @@
-package applicationForm.entities;
+package com.internship_management.internship_management.entities;
 
 
-import applicationForm.enums.UserRole;
+import com.internship_management.internship_management.enums.UserRole;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

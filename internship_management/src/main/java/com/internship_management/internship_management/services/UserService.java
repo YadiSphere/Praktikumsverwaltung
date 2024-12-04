@@ -1,9 +1,9 @@
-package applicationForm.services;
+package com.internship_management.internship_management.services;
 
-import applicationForm.entities.User;
+import com.internship_management.internship_management.entities.User;
 
-import applicationForm.dto.UserDTO;
-import applicationForm.repositories.UserRepository;
+import com.internship_management.internship_management.dto.UserDTO;
+import com.internship_management.internship_management.repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

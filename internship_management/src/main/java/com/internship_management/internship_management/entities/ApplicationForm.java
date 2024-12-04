@@ -1,6 +1,6 @@
-package applicationForm.entities;
-import applicationForm.enums.ApplicationStatus;
-import applicationForm.enums.SemesterType;
+package com.internship_management.internship_management.entities;
+import com.internship_management.internship_management.enums.ApplicationStatus;
+import com.internship_management.internship_management.enums.SemesterType;
 import jakarta.persistence.*;
 import lombok.*;
 

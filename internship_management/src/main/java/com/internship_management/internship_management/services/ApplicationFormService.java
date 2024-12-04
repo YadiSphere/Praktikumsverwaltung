@@ -1,11 +1,11 @@
-package applicationForm.services;
+package com.internship_management.internship_management.services;
 
-import applicationForm.dto.ApplicationFormDTO;
-import applicationForm.entities.ApplicationForm;
-import applicationForm.entities.User;
-import applicationForm.enums.ApplicationStatus;
-import applicationForm.repositories.ApplicationFormRepository;
-import applicationForm.repositories.UserRepository;
+import com.internship_management.internship_management.dto.ApplicationFormDTO;
+import com.internship_management.internship_management.entities.ApplicationForm;
+import com.internship_management.internship_management.entities.User;
+import com.internship_management.internship_management.enums.ApplicationStatus;
+import com.internship_management.internship_management.repositories.ApplicationFormRepository;
+import com.internship_management.internship_management.repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -110,7 +110,6 @@ public class ApplicationFormService {
     }
 
     public void deleteApplicationForm(ApplicationForm updatedApplicationForm) {
-        updatedApplicationForm.setApplicationStatus(ApplicationStatus.DELETED);
-        applicationFormRepository.save(updatedApplicationForm);
+        applicationFormRepository.delete(updatedApplicationForm);
     }
 }

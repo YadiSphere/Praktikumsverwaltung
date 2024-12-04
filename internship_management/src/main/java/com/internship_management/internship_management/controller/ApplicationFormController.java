@@ -1,10 +1,10 @@
-package applicationForm.controller;
+package com.internship_management.internship_management.controller;
 
-import applicationForm.dto.ApplicationFormDTO;
-import applicationForm.entities.ApplicationForm;
-import applicationForm.repositories.ApplicationFormRepository;
-import applicationForm.repositories.UserRepository;
-import applicationForm.services.ApplicationFormService;
+import com.internship_management.internship_management.dto.ApplicationFormDTO;
+import com.internship_management.internship_management.entities.ApplicationForm;
+import com.internship_management.internship_management.repositories.ApplicationFormRepository;
+import com.internship_management.internship_management.repositories.UserRepository;
+import com.internship_management.internship_management.services.ApplicationFormService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -52,11 +52,11 @@ public class ApplicationFormController {
    }
 
 
-   @PostMapping("/{id}")
-   public ResponseEntity<ApplicationFormDTO> deleteApplicationForm(Long formId, Long userId) {
+   @DeleteMapping("/{id}")
+   public ResponseEntity<ApplicationFormDTO> deleteApplicationForm(@PathVariable Long id, @RequestParam Long userId) {
        ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByUserId(userId);
        try {
-           ApplicationForm updatedApplicationForm = applicationFormRepository.findByApplicationFormId(formId);
+           ApplicationForm updatedApplicationForm = applicationFormRepository.findByApplicationFormId(id);
            applicationFormService.deleteApplicationForm(updatedApplicationForm);
            applicationFormDTO = applicationFormService.entityToDTO(updatedApplicationForm);
            URI location = ServletUriComponentsBuilder
@@ -74,7 +74,7 @@ public class ApplicationFormController {
    @GetMapping("/user/{userId}")
    // MIT LARA besprechen: Explizite Nutzer-ID im Request?
    // assuming that the User ID is handed down from the frontend
-   public ResponseEntity<ApplicationFormDTO> getMyApplicationForm(Long userId) {
+   public ResponseEntity<ApplicationFormDTO> getMyApplicationForm(@PathVariable Long userId) {
        ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByUserId(userId);
 
        // check whether form is valid
@@ -91,4 +91,16 @@ public class ApplicationFormController {
                .toUri();
        return ResponseEntity.created(location).body(applicationFormDTO);
     }
+
+    @GetMapping("/test-db")
+    public ResponseEntity<String> testDatabase() {
+        try {
+            long count = applicationFormRepository.count(); // Zählt die Datensätze in der Tabelle
+            return ResponseEntity.ok("Database is connected successfully! Total records: " + count);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Failed to connect to the database: " + e.getMessage());
+        }
+    }
+
 }

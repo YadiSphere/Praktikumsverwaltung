@@ -1,7 +1,7 @@
-package applicationForm.dto;
+package com.internship_management.internship_management.dto;
 
-import applicationForm.enums.ApplicationStatus;
-import applicationForm.enums.SemesterType;
+import com.internship_management.internship_management.enums.ApplicationStatus;
+import com.internship_management.internship_management.enums.SemesterType;
 import jakarta.persistence.Enumerated;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;

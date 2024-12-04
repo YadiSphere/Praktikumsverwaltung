@@ -1,4 +1,4 @@
-package applicationForm.enums;
+package com.internship_management.internship_management.enums;
 
 public enum UserRole {
 

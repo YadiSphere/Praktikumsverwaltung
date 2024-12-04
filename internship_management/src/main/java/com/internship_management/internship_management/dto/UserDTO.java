@@ -1,6 +1,6 @@
-package applicationForm.dto;
+package com.internship_management.internship_management.dto;
 
-import applicationForm.enums.UserRole;
+import com.internship_management.internship_management.enums.UserRole;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.validation.constraints.Email;

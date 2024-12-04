@@ -1,7 +1,7 @@
-package applicationForm.repositories;
+package com.internship_management.internship_management.repositories;
 
 
-import applicationForm.entities.User;
+import com.internship_management.internship_management.entities.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
