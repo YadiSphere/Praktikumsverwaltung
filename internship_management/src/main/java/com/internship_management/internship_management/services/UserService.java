@@ -4,6 +4,7 @@ import com.internship_management.internship_management.entities.User;
 
 import com.internship_management.internship_management.dto.UserDTO;
 import com.internship_management.internship_management.repositories.UserRepository;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -33,14 +34,14 @@ public class UserService {
         return new User(userDTO.getEmail(), userDTO.getPassword(), userDTO.getUserRole());
     }
 
-    public List<UserDTO> getAllAppUsers() {
+    public List<UserDTO> getAllUsers() {
         return userRepository.findAll().stream()
                 .map(this::mapUserToDTO)
                 .collect(Collectors.toList());
     };
 
     // Method saves a user object to the database and returns a DTO object to the controller layer.
-    public UserDTO saveUser(UserDTO userDTO) {
+    public UserDTO saveUser(@Valid UserDTO userDTO) {
         User user = mapDtoToEntity(userDTO);
         User savedUser = userRepository.save(user);
         return mapUserToDTO(savedUser);

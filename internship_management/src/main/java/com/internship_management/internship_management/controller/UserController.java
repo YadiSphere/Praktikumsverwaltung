@@ -64,7 +64,7 @@ public class UserController {
     // Method returns the existing users.
     @GetMapping
     public ResponseEntity<List<UserDTO>> getUsers() {
-        List<UserDTO> users = userService.getAllAppUsers();
+        List<UserDTO> users = userService.getAllUsers();
         if(users.isEmpty()){
             return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
         }

@@ -26,24 +26,24 @@ public class User {
             generator = "user_Id"
     )
 
-    private Long id;
+    private Long user_id;
     private String email;
     private String password;
     @Enumerated(EnumType.STRING)
-    private UserRole userRole;
+    private UserRole role;
 
-    public User(String email, String password, UserRole userRole) {
+    public User(String email, String password, UserRole role) {
         this.email = email;
         this.password = password;
-        this.userRole = userRole;
+        this.role = role;
     }
 
     // Constructor for mapping UserDTO to User in the service layer.
-    public User(Long id, String email, String password, UserRole userRole) {
-        this.id = id;
+    public User(Long user_id, String email, String password, UserRole role) {
+        this.user_id = user_id;
         this.email = email;
         this.password = password;
-        this.userRole = userRole;
+        this.role = role;
     }
 }
 

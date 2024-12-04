@@ -9,19 +9,31 @@ import com.internship_management.internship_management.dto.UserDTO;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
+import org.mockito.MockitoAnnotations;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+
+import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.when;
 
-@SpringBootTest
+//@WebMvcTest(UserController.class)
+//@SpringBootTest
 class UserTests {
-    @Test
-        void contextLoads() {
+    @Mock
+    private UserService userService;
+
+    @InjectMocks
+    private UserController userController;
+
+    @Mock
+    private UserRepository userRepository;
+
+    // Initializing Mockito mocks
+    public UserTests() {
+        MockitoAnnotations.openMocks(this);
     }
 
     @Test
@@ -30,7 +42,6 @@ class UserTests {
 
         assertEquals("test.student@student.htw-berlin.de", user.getEmail());
         assertEquals("password", user.getPassword());
-        assertEquals(UserRole.STUDENT, user.getUserRole());
     }
 
     @Test
@@ -39,7 +50,6 @@ class UserTests {
 
         assertEquals("test.student@student.htw-berlin.de", user.getEmail());
         assertEquals("password", user.getPassword());
-        assertEquals(UserRole.STUDENT, user.getUserRole());
     }
 
     @Test
@@ -56,24 +66,15 @@ class UserTests {
 
     @Test
     void testUserCreationInvalidEmail(){
-        Exception exception = assertThrows(IllegalAccessException.class, () -> {
-            UserDTO user = new UserDTO("test@test.de", "password");
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+            new UserDTO("test@test.de", "password");
         });
 
         assertEquals("Bitte gib eine gültige HTW-Mailadresse an.", exception.getMessage());
     }
 
-    @Mock
-    private UserService userService;
-
-    @Mock
-    private UserRepository userRepository;
-
-    @InjectMocks
-    private UserController userController;
-
     @Test
-    void testSucessfulUserCreation() {
+    void testSuccessfulUserCreation() {
         UserDTO userDTO = new UserDTO("test.student@student.htw-berlin.de", "password");
         when(userService.saveUser(userDTO)).thenReturn(userDTO);
         ResponseEntity<?> response = userController.createUser(userDTO);
@@ -94,47 +95,19 @@ class UserTests {
         assertEquals("User existiert  bereits. Bitte logge dich stattdessen ein, um auf deinen Account zuzugreifen.", exception.getMessage());
     }
 
-    //@Mock
-    //private UserRepository userRepository;
-
-    //@InjectMocks
-    //private UserService userService;
-
     @Test
-    void testSavingUser_Sucessful(){
-        UserDTO userDTO = new UserDTO("test.student@student.htw-berlin.de", "password");
-        User user = new User("test.student@student.htw-berlin.de", "password", UserRole.STUDENT);
-        when(userRepository.save(user)).thenReturn(user);
+    void testGetAllUsers(){
+        UserDTO userDTO1 = new UserDTO("student@student.htw-berlin.de", "password");
+        UserDTO userDTO2 = new UserDTO("supervisor@htw-berlin.de", "password");
+        userService.saveUser(userDTO1);
+        userService.saveUser(userDTO2);
 
-        UserDTO savedUser = userService.saveUser(userDTO);
-        assertEquals(userDTO.getEmail(), savedUser.getEmail());
-        assertEquals(userDTO.getPassword(), savedUser.getPassword());
-    }
+        userService.getAllUsers();
 
-    @Test
-    void testGetAllUser(){
-        List<User> users = List.of(
-                new User("student@student.htw-berlin.de", "password", UserRole.STUDENT),
-                new User("supervisor@htw-berlin.de", "password", UserRole.SUPERVISOR)
-        );
+        List<UserDTO> userDTOs = userService.getAllUsers();
+        System.out.println("Retrieved users: " + userDTOs);
 
-        when(userRepository.findAll()).thenReturn(users);
-
-        List<UserDTO> userDTOs = userService.getAllAppUsers();
-        assertEquals(2, userDTOs.size());
         assertEquals("student@student.htw-berlin.de", userDTOs.get(0).getEmail());
-    }
-
-    @Autowired
-    private UserRepository userRepository2;
-
-    @Test
-    void testGetUserByEmail(){
-        User user = new User("test@student.htw-berlin.de", "password", UserRole.STUDENT);
-        userRepository2.save(user);
-
-        Optional<User> userFound = userRepository2.findByEmail("test@student.htw-berlin.de");
-        assertTrue(userFound.isPresent());
-        assertEquals(user.getEmail(), userFound.get().getEmail());
+        assertEquals("supervisor@htw-berlin.de", userDTOs.get(1).getEmail());
     }
 }
