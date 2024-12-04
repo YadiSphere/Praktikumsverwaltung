@@ -52,26 +52,31 @@ public class ApplicationFormController {
    }
 
 
-   @DeleteMapping("/{id}")
-   public ResponseEntity<ApplicationFormDTO> deleteApplicationForm(@PathVariable Long id, @RequestParam Long userId) {
-       ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByUserId(userId);
-       try {
-           ApplicationForm updatedApplicationForm = applicationFormRepository.findByApplicationFormId(id);
-           applicationFormService.deleteApplicationForm(updatedApplicationForm);
-           applicationFormDTO = applicationFormService.entityToDTO(updatedApplicationForm);
-           URI location = ServletUriComponentsBuilder
-                   .fromCurrentRequest()
-                   .path("/{id}")
-                   .buildAndExpand(applicationFormDTO.getId())
-                   .toUri();
-           return ResponseEntity.created(location).body(applicationFormDTO);
-       } catch (IllegalStateException e) {
-           // Fehlerbehandlung, wenn der Benutzer nicht gefunden wurde
-           return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
-       }
-   }
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ApplicationFormDTO> deleteApplicationForm(@PathVariable Long id, @RequestParam Long userId) {
+        ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByUserId(userId);
+        try {
+            ApplicationForm updatedApplicationForm = applicationFormRepository.findByApplicationFormId(id);
+            if (updatedApplicationForm == null) {
+                // Return BAD_REQUEST if the application form is not found
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
+            }
+            applicationFormService.deleteApplicationForm(updatedApplicationForm);
+            applicationFormDTO = applicationFormService.entityToDTO(updatedApplicationForm);
+            URI location = ServletUriComponentsBuilder
+                    .fromCurrentRequest()
+                    .path("/{id}")
+                    .buildAndExpand(applicationFormDTO.getId())
+                    .toUri();
+            return ResponseEntity.created(location).body(applicationFormDTO);
+        } catch (IllegalStateException e) {
+            // Error handling when the user is not found
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
+        }
+    }
 
-   @GetMapping("/user/{userId}")
+
+    @GetMapping("/user/{userId}")
    // MIT LARA besprechen: Explizite Nutzer-ID im Request?
    // assuming that the User ID is handed down from the frontend
    public ResponseEntity<ApplicationFormDTO> getMyApplicationForm(@PathVariable Long userId) {
