@@ -1,14 +1,18 @@
 package com.internship_management.internship_management;
 
+import com.internship_management.internship_management.Controllers.LoginUserController;
 import com.internship_management.internship_management.Controllers.UserController;
 import com.internship_management.internship_management.Entities.User;
 import com.internship_management.internship_management.Enums.UserRole;
 import com.internship_management.internship_management.Repositories.UserRepository;
 import com.internship_management.internship_management.Services.UserService;
 import com.internship_management.internship_management.dto.UserDTO;
+import jakarta.servlet.http.HttpSession;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
@@ -18,7 +22,7 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @SpringBootTest
 class InternshipManagementApplicationTests {
@@ -93,11 +97,6 @@ class InternshipManagementApplicationTests {
 		assertEquals("User existiert  bereits. Bitte logge dich stattdessen ein, um auf deinen Account zuzugreifen.", exception.getMessage());
 	}
 
-	@Mock
-	private UserRepository userRepository;
-
-	@InjectMocks
-	private UserService userService;
 
 	@Test
 	void testSavingUser_Sucessful(){
@@ -135,6 +134,66 @@ class InternshipManagementApplicationTests {
 		Optional<User> userFound = userRepository2.findByEmail("test@student.htw-berlin.de");
 		assertTrue(userFound.isPresent());
 		assertEquals(user.getEmail(), userFound.get().getEmail());
+	}
+
+
+
+	@Mock
+	private HttpSession session;
+
+
+	@InjectMocks
+	private LoginUserController loginUserController;
+
+	@BeforeEach
+	void setUp() {
+		MockitoAnnotations.openMocks(this);
+	}
+
+	// Tests for UserService
+
+	@Test
+	void testLogout_Success() {
+		// Act
+		userService.logout(session);
+
+		// Assert
+		verify(session, times(1)).invalidate();
+	}
+
+	@Test
+	void testLogout_NullSession() {
+		// Act
+		userService.logout(null);
+
+		// Assert
+		// No exception should be thrown
+	}
+
+	// Tests for LoginUserController
+
+	@Test
+	void testLogoutUser_Success() {
+		// Act
+		ResponseEntity<?> response = loginUserController.logoutUser(session);
+
+		// Assert
+		assertEquals(200, response.getStatusCodeValue());
+		assertEquals("Abmeldung erfolgreich. Sitzung beendet.", response.getBody());
+		verify(userService, times(1)).logout(session);
+	}
+
+	@Test
+	void testLogoutUser_WithNullSession() {
+		// Arrange
+		doNothing().when(userService).logout(null);
+
+		// Act
+		ResponseEntity<?> response = loginUserController.logoutUser(null);
+
+		// Assert
+		assertEquals(200, response.getStatusCodeValue());
+		assertEquals("Abmeldung erfolgreich. Sitzung beendet.", response.getBody());
 	}
 
 }

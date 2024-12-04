@@ -23,7 +23,7 @@ through this controller layer for the user management.*/
 public class UserController {
 
     private final UserRepository userRepository;
-    private UserService userService;
+    private final UserService userService;
 
     /* This method handles HTTP POST requests for http://example.com/registration. To save new users, POST requests for path /registration is called on.
     The request's content gets automatically tranformed into a UserDTO object. This object is handed over to the JpaRepository and saved to the database table
@@ -32,7 +32,7 @@ public class UserController {
     public ResponseEntity<?> createUser(@Valid @RequestBody UserDTO userDTO){
         /* If the user's email address doesn't already exist in database, the new user will be assumed to be unregistered up until now and their information
         (email, password) will be saved to the database via the service layer by calling on that layer's saveUser() method and passing the DTO into it.*/
-        if(userAlreadyExists(userDTO.getEmail()) == false) {
+        if(!userAlreadyExists(userDTO.getEmail())) {
             UserDTO createdUserDTO = userService.saveUser(userDTO);
             URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
