@@ -5,5 +5,6 @@ public enum ApplicationStatus {
     IN_PROGRESS,    //in Bearbeitung
     ACCEPTED,       //angenommen
     DECLINED,       //abgelehnt
-    DELETED         // gelöscht
+    CONTESTED,      //bemängelt
+    DELETED         //gelöscht
 }
