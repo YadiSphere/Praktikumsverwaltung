@@ -52,7 +52,7 @@ public class LoginUserController {
 
     /**
      * Logs out the user by clearing their session data.
-     *
+
      * @param session the HttpSession to invalidate.
      * @return a message confirming the logout.
      */
