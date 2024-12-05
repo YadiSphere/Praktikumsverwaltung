@@ -23,12 +23,12 @@ public class ApplicationFormService {
         this.userRepository = userRepository;
     }
 
-    public ApplicationFormDTO saveApplicationForm(ApplicationFormDTO applicationFormDTO, Long userId){
+    public ApplicationFormDTO saveApplicationForm(ApplicationFormDTO applicationFormDTO, Long user_id){
 
-        User user = (User) userRepository.findById(userId)
+        User user = (User) userRepository.findById(user_id)
                 .orElseThrow(() -> new IllegalArgumentException("Benutzer nicht gefunden"));
 
-        if (applicationFormRepository.findByUserId(userId).isPresent()) {
+        if (applicationFormRepository.findByUserId(user_id).isPresent()) {
             throw new IllegalStateException("Ein aktueller Antrag existiert bereits.");
         }
 
@@ -42,7 +42,7 @@ public class ApplicationFormService {
 
     public ApplicationForm mapDTOToEntity(ApplicationFormDTO applicationFormDTO) {
         return new ApplicationForm(
-                applicationFormDTO.getId(),
+                applicationFormDTO.getApplication_id(),
                 applicationFormDTO.getFirstName(),
                 applicationFormDTO.getLastName(),
                 applicationFormDTO.getMatriculationNumber(),
@@ -72,7 +72,7 @@ public class ApplicationFormService {
 
     public ApplicationFormDTO entityToDTO(ApplicationForm applicationForm) {
         return new ApplicationFormDTO(
-                applicationForm.getId(),
+                applicationForm.getApplication_id(),
                 applicationForm.getFirstName(),
                 applicationForm.getLastName(),
                 applicationForm.getMatriculationNumber(),
@@ -101,8 +101,8 @@ public class ApplicationFormService {
                 applicationForm.getApplicationStatus());
     }
 
-    public ApplicationFormDTO getApplicationFormByUserId(Long userId){
-        Optional<ApplicationForm> applicationForm = applicationFormRepository.findByUserId(userId);
+    public ApplicationFormDTO getApplicationFormByUserId(Long user_id){
+        Optional<ApplicationForm> applicationForm = applicationFormRepository.findByUserId(user_id);
         if (applicationForm.isEmpty()) {
             return null;
         }

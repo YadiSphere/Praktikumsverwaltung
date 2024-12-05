@@ -37,7 +37,7 @@ public class ApplicationFormController {
             URI location = ServletUriComponentsBuilder
                    .fromCurrentRequest()
                    .path("/{id}")
-                   .buildAndExpand(createdApplicationFormDTO.getId())
+                   .buildAndExpand(createdApplicationFormDTO.getApplication_id())
                    .toUri();
 
            // Erfolgreiche Antwort zurückgeben
@@ -66,7 +66,7 @@ public class ApplicationFormController {
             URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
                     .path("/{id}")
-                    .buildAndExpand(applicationFormDTO.getId())
+                    .buildAndExpand(applicationFormDTO.getApplication_id())
                     .toUri();
             return ResponseEntity.created(location).body(applicationFormDTO);
         } catch (IllegalStateException e) {
@@ -92,7 +92,7 @@ public class ApplicationFormController {
        URI location = ServletUriComponentsBuilder
                .fromCurrentRequest()
                .path("/{id}")
-               .buildAndExpand(applicationFormDTO.getId())
+               .buildAndExpand(applicationFormDTO.getApplication_id())
                .toUri();
        return ResponseEntity.created(location).body(applicationFormDTO);
     }

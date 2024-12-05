@@ -18,7 +18,7 @@ import java.time.LocalDate;
 @NoArgsConstructor
 public class ApplicationFormDTO {
 
-    private Long id;
+    private Long application_id;
 
     @NotNull(message = "Das Feld ’Vorname’ darf nicht leer sein.")
     private String firstName;

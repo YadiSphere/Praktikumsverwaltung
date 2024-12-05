@@ -46,7 +46,7 @@ public class ApplicationFormControllerTest {
     // Hilfsmethode zum Erstellen eines gültigen ApplicationFormDTO
     private ApplicationFormDTO createValidApplicationFormDTO() {
         return ApplicationFormDTO.builder()
-                .id(1L)
+                .application_id(1L)
                 .firstName("Max")
                 .lastName("Mustermann")
                 .matriculationNumber("123456")
@@ -83,7 +83,7 @@ public class ApplicationFormControllerTest {
 
         ApplicationFormDTO applicationFormDTO = createValidApplicationFormDTO();
         ApplicationFormDTO createdApplicationFormDTO = createValidApplicationFormDTO();
-        createdApplicationFormDTO.setId(2L); // Beispiel-ID für das erstellte Formular
+        createdApplicationFormDTO.setApplication_id(2L); // Beispiel-ID für das erstellte Formular
 
         when(applicationFormService.saveApplicationForm(any(ApplicationFormDTO.class), eq(userId)))
                 .thenReturn(createdApplicationFormDTO);
@@ -94,7 +94,7 @@ public class ApplicationFormControllerTest {
                         .content(objectMapper.writeValueAsString(applicationFormDTO)))
                 .andExpect(status().isCreated())
                 .andExpect(header().exists("Location"))
-                .andExpect(jsonPath("$.id").value(createdApplicationFormDTO.getId()))
+                .andExpect(jsonPath("$.id").value(createdApplicationFormDTO.getApplication_id()))
                 .andExpect(jsonPath("$.firstName").value("Max"))
                 .andExpect(jsonPath("$.lastName").value("Mustermann"));
     }
@@ -106,10 +106,10 @@ public class ApplicationFormControllerTest {
         Long userId = 1L;
 
         ApplicationForm applicationForm = new ApplicationForm();
-        applicationForm.setId(formId);
+        applicationForm.setApplication_id(formId);
 
         ApplicationFormDTO applicationFormDTO = createValidApplicationFormDTO();
-        applicationFormDTO.setId(formId);
+        applicationFormDTO.setApplication_id(formId);
 
         // Mocking der Methoden
         when(applicationFormService.getApplicationFormByUserId(userId)).thenReturn(applicationFormDTO);
@@ -122,7 +122,7 @@ public class ApplicationFormControllerTest {
                         .param("userId", userId.toString()))
                 .andExpect(status().isCreated())
                 .andExpect(header().exists("Location"))
-                .andExpect(jsonPath("$.id").value(applicationFormDTO.getId()));
+                .andExpect(jsonPath("$.id").value(applicationFormDTO.getApplication_id()));
     }
 
     @Test
@@ -136,7 +136,7 @@ public class ApplicationFormControllerTest {
         // Act & Assert
         mockMvc.perform(get("/application-forms/user/{userId}", userId))
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.id").value(applicationFormDTO.getId()))
+                .andExpect(jsonPath("$.id").value(applicationFormDTO.getApplication_id()))
                 .andExpect(jsonPath("$.firstName").value(applicationFormDTO.getFirstName()))
                 .andExpect(jsonPath("$.lastName").value(applicationFormDTO.getLastName()));
     }

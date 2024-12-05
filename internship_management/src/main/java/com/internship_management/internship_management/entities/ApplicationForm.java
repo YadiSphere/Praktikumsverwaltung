@@ -26,10 +26,10 @@ public class ApplicationForm {
             generator = "applicationForm_sequence"
     )
 
-    private Long id;
+    private Long application_id;
 
     // Enabling the connection between this application form table and the user table in the database.
-    private Long userId;
+    private Long user_id;
 
     @OneToOne
     @JoinColumn(name = "user_id", unique = true) // unique = ensures that user can have only one application
@@ -69,7 +69,7 @@ public class ApplicationForm {
     @Enumerated(EnumType.STRING)
     private ApplicationStatus applicationStatus;
 
-    public ApplicationForm(Long userId,
+    public ApplicationForm(Long user_id,
                            String firstName,
                            String lastName,
                            String matriculationNumber,
@@ -96,7 +96,7 @@ public class ApplicationForm {
                            String fieldOfApplication,
                            String scopeOfDuties) {
 
-        this.userId = userId;
+        this.user_id = user_id;
         this.firstName = firstName;
         this.lastName = lastName;
         this.matriculationNumber = matriculationNumber;

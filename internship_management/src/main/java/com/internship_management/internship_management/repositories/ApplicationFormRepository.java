@@ -11,8 +11,8 @@ import java.util.Optional;
 @Repository
 public interface ApplicationFormRepository extends JpaRepository<ApplicationForm, Long> {
 
-    ApplicationForm findByApplicationFormId(Long id);
+    ApplicationForm findByApplicationFormId(Long application_id);
 
-    Optional<ApplicationForm> findByUserId(Long userId);
+    Optional<ApplicationForm> findByUserId(Long user_id);
 
 }
