@@ -17,8 +17,8 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import java.net.URI;
 import java.util.List;
 
-/* After new users complete the signup part in the frontend, the HTTP request as well as their information (email, password) come into the backend
-through this controller layer for the user management.*/
+/* After new users complete the signup part in the frontend, the HTTP request as well as their information (email, password)
+come into the backend through this controller layer for the user management.*/
 
 @RestController
 public class UserController {
@@ -26,7 +26,7 @@ public class UserController {
     private final UserRepository userRepository;
     private UserService userService;
 
-    /* This method handles HTTP POST requests for http://example.com/registration. To save new users, POST requests for path /registration is called on.
+    /* This method handles HTTP POST requests for /registration. To save new users, POST request for path /registration is called on.
     The request's content gets automatically tranformed into a UserDTO object. This object is handed over to the JpaRepository and saved to the database table
     where we store the users.*/
     @PostMapping("/registration")
@@ -38,7 +38,7 @@ public class UserController {
             URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
                     .path("/{user_id}")
-                    .buildAndExpand(createdUserDTO.getId())
+                    .buildAndExpand(createdUserDTO.getUser_id())
                     .toUri();
             //If the new user is added to the database, the backend informs the frontend by sending a CREATED HTTP response.
             return ResponseEntity.status(HttpStatus.CREATED).body(createdUserDTO);
@@ -50,7 +50,7 @@ public class UserController {
         }
     }
 
-    // Check, whether the user already exists in the database by checking for duplicate email addresses before saving new user to the database.*/
+    // Check, whether the user already exists in the database by checking for duplicate email addresses before saving new user to the database.
     public boolean userAlreadyExists(String email) {
         return userRepository.findByEmail(email).isPresent();
     }
