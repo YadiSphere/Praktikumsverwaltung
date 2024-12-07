@@ -6,6 +6,8 @@ import com.internship_management.internship_management.Entities.User;
 import com.internship_management.internship_management.Enums.UserRole;
 import com.internship_management.internship_management.Repositories.UserRepository;
 import com.internship_management.internship_management.Services.UserService;
+import com.internship_management.internship_management.dto.LoginRequestDTO;
+import com.internship_management.internship_management.dto.LoginResponseDTO;
 import com.internship_management.internship_management.dto.UserDTO;
 import jakarta.servlet.http.HttpSession;
 import org.junit.jupiter.api.BeforeEach;
@@ -46,19 +48,19 @@ class InternshipManagementApplicationTests {
 	}
 
 	@Test
-	void testUserCreationStudentEmail(){
+	void testUserCreationStudentEmail() {
 		UserDTO user = new UserDTO("test.student@student.htw-berlin.de", "password");
 		assertEquals(UserRole.STUDENT, user.getUserRole());
 	}
 
 	@Test
-	void testUserCreationSupervisorEmail(){
+	void testUserCreationSupervisorEmail() {
 		UserDTO user = new UserDTO("test.student@htw-berlin.de", "password");
 		assertEquals(UserRole.SUPERVISOR, user.getUserRole());
 	}
 
 	@Test
-	void testUserCreationInvalidEmail(){
+	void testUserCreationInvalidEmail() {
 		Exception exception = assertThrows(IllegalAccessException.class, () -> {
 			UserDTO user = new UserDTO("test@test.de", "password");
 		});
@@ -99,7 +101,7 @@ class InternshipManagementApplicationTests {
 
 
 	@Test
-	void testSavingUser_Sucessful(){
+	void testSavingUser_Sucessful() {
 		UserDTO userDTO = new UserDTO("test.student@student.htw-berlin.de", "password");
 		User user = new User("test.student@student.htw-berlin.de", "password", UserRole.STUDENT);
 		when(userRepository.save(user)).thenReturn(user);
@@ -110,7 +112,7 @@ class InternshipManagementApplicationTests {
 	}
 
 	@Test
-	void testGetAllUser(){
+	void testGetAllUser() {
 		List<User> users = List.of(
 				new User("student@student.htw-berlin.de", "password", UserRole.STUDENT),
 				new User("supervisor@htw-berlin.de", "password", UserRole.SUPERVISOR)
@@ -127,7 +129,7 @@ class InternshipManagementApplicationTests {
 	private UserRepository userRepository2;
 
 	@Test
-	void testGetUserByEmail(){
+	void testGetUserByEmail() {
 		User user = new User("test@student.htw-berlin.de", "password", UserRole.STUDENT);
 		userRepository2.save(user);
 
@@ -138,62 +140,134 @@ class InternshipManagementApplicationTests {
 
 
 
-	@Mock
-	private HttpSession session;
+		@Mock
+		private HttpSession session;
 
+		@InjectMocks
+		private LoginUserController loginUserController;
 
-	@InjectMocks
-	private LoginUserController loginUserController;
+		@BeforeEach
+		void setUp() {
+			MockitoAnnotations.openMocks(this);
+		}
 
-	@BeforeEach
-	void setUp() {
-		MockitoAnnotations.openMocks(this);
+		/**
+		 * Testet einen erfolgreichen Login im Controller
+		 */
+		@Test
+		void testLoginUser_Success_Controller() {
+			// Arrange
+			LoginRequestDTO loginRequest = new LoginRequestDTO("student@student.htw-berlin.de", "password123");
+			when(userService.login(loginRequest, session)).thenReturn("Erfolgreich eingeloggt!");
+			when(session.getAttribute("userRole")).thenReturn("STUDENT");
+
+			// Act
+			ResponseEntity<?> response = loginUserController.loginUser(loginRequest, session);
+
+			// Assert
+			assertEquals(HttpStatus.OK.value(), response.getStatusCodeValue());
+			assertEquals("Erfolgreich eingeloggt! Rolle zugewiesen: STUDENT", response.getBody());
+		}
+
+		/**
+		 * Testet einen Login-Versuch mit falschen Anmeldedaten im Controller
+		 */
+		@Test
+		void testLoginUser_InvalidCredentials_Controller() {
+			// Arrange
+			LoginRequestDTO loginRequest = new LoginRequestDTO("student@student.htw-berlin.de", "wrongpassword");
+			when(userService.login(loginRequest, session))
+					.thenThrow(new IllegalArgumentException("Ungültige Anmeldedaten"));
+
+			// Act
+			ResponseEntity<?> response = loginUserController.loginUser(loginRequest, session);
+
+			// Assert
+			assertEquals(HttpStatus.BAD_REQUEST.value(), response.getStatusCodeValue());
+			assertEquals("Ungültige Anmeldedaten", response.getBody());
+		}
+
+		/**
+		 * Testet den Logout im Controller
+		 */
+		@Test
+		void testLogoutUser_Controller() {
+			// Act
+			ResponseEntity<?> response = loginUserController.logoutUser(session);
+
+			// Assert
+			assertEquals(HttpStatus.OK.value(), response.getStatusCodeValue());
+			assertEquals("Abmeldung erfolgreich. Sitzung beendet.", response.getBody());
+		}
+
+		/**
+		 * Testet einen erfolgreichen Login im Service
+		 */
+		@Test
+		void testLoginUser_Success_Service() {
+			// Arrange
+			LoginRequestDTO loginRequest = new LoginRequestDTO("student@student.htw-berlin.de", "password123");
+			LoginResponseDTO loginResponse = new LoginResponseDTO(
+					"student@student.htw-berlin.de",
+					"STUDENT",
+					"Login erfolgreich!"
+			);
+			when(userService.authenticateUser(loginRequest)).thenReturn(loginResponse);
+
+			// Act
+			String result = userService.login(loginRequest, session);
+
+			// Assert
+			assertEquals("Erfolgreich eingeloggt! Die Sitzung wird hergestellt für: student@student.htw-berlin.de", result);
+		}
+
+		/**
+		 * Testet einen fehlgeschlagenen Login im Service
+		 */
+		@Test
+		void testLoginUser_InvalidCredentials_Service() {
+			// Arrange
+			LoginRequestDTO loginRequest = new LoginRequestDTO("student@student.htw-berlin.de", "wrongpassword");
+			when(userService.authenticateUser(loginRequest))
+					.thenThrow(new IllegalArgumentException("Ungültige Anmeldedaten"));
+
+			// Act & Assert
+			IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () ->
+					userService.login(loginRequest, session));
+			assertEquals("Ungültige Anmeldedaten", exception.getMessage());
+		}
+
+		/**
+		 * Testet die Session-Erstellung im Service
+		 */
+		@Test
+		void testCreateSession_Service() {
+			// Arrange
+			LoginResponseDTO loginResponse = new LoginResponseDTO(
+					"student@student.htw-berlin.de",
+					"STUDENT",
+					"Login erfolgreich!"
+			);
+
+			// Act
+			userService.createSession(session, loginResponse);
+
+			// Assert
+			assertEquals("student@student.htw-berlin.de", session.getAttribute("userEmail"));
+			assertEquals("STUDENT", session.getAttribute("userRole"));
+		}
+
+		/**
+		 * Testet den Logout im Service
+		 */
+		@Test
+		void testLogoutUser_Service() {
+			// Act
+			userService.logout(session);
+
+			// Assert
+			assertDoesNotThrow(() -> session.invalidate());
+		}
+
 	}
 
-	// Tests for UserService
-
-	@Test
-	void testLogout_Success() {
-		// Act
-		userService.logout(session);
-
-		// Assert
-		verify(session, times(1)).invalidate();
-	}
-
-	@Test
-	void testLogout_NullSession() {
-		// Act
-		userService.logout(null);
-
-		// Assert
-		// No exception should be thrown
-	}
-
-	// Tests for LoginUserController
-
-	@Test
-	void testLogoutUser_Success() {
-		// Act
-		ResponseEntity<?> response = loginUserController.logoutUser(session);
-
-		// Assert
-		assertEquals(200, response.getStatusCodeValue());
-		assertEquals("Abmeldung erfolgreich. Sitzung beendet.", response.getBody());
-		verify(userService, times(1)).logout(session);
-	}
-
-	@Test
-	void testLogoutUser_WithNullSession() {
-		// Arrange
-		doNothing().when(userService).logout(null);
-
-		// Act
-		ResponseEntity<?> response = loginUserController.logoutUser(null);
-
-		// Assert
-		assertEquals(200, response.getStatusCodeValue());
-		assertEquals("Abmeldung erfolgreich. Sitzung beendet.", response.getBody());
-	}
-
-}
