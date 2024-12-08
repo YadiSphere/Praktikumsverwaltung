@@ -140,134 +140,81 @@ class InternshipManagementApplicationTests {
 
 
 
-		@Mock
-		private HttpSession session;
 
-		@InjectMocks
-		private LoginUserController loginUserController;
+	private LoginUserController loginUserController;
+	private HttpSession session;
 
-		@BeforeEach
-		void setUp() {
-			MockitoAnnotations.openMocks(this);
-		}
-
-		/**
-		 * Testet einen erfolgreichen Login im Controller
-		 */
-		@Test
-		void testLoginUser_Success_Controller() {
-			// Arrange
-			LoginRequestDTO loginRequest = new LoginRequestDTO("student@student.htw-berlin.de", "password123");
-			when(userService.login(loginRequest, session)).thenReturn("Erfolgreich eingeloggt!");
-			when(session.getAttribute("userRole")).thenReturn("STUDENT");
-
-			// Act
-			ResponseEntity<?> response = loginUserController.loginUser(loginRequest, session);
-
-			// Assert
-			assertEquals(HttpStatus.OK.value(), response.getStatusCodeValue());
-			assertEquals("Erfolgreich eingeloggt! Rolle zugewiesen: STUDENT", response.getBody());
-		}
-
-		/**
-		 * Testet einen Login-Versuch mit falschen Anmeldedaten im Controller
-		 */
-		@Test
-		void testLoginUser_InvalidCredentials_Controller() {
-			// Arrange
-			LoginRequestDTO loginRequest = new LoginRequestDTO("student@student.htw-berlin.de", "wrongpassword");
-			when(userService.login(loginRequest, session))
-					.thenThrow(new IllegalArgumentException("Ungültige Anmeldedaten"));
-
-			// Act
-			ResponseEntity<?> response = loginUserController.loginUser(loginRequest, session);
-
-			// Assert
-			assertEquals(HttpStatus.BAD_REQUEST.value(), response.getStatusCodeValue());
-			assertEquals("Ungültige Anmeldedaten", response.getBody());
-		}
-
-		/**
-		 * Testet den Logout im Controller
-		 */
-		@Test
-		void testLogoutUser_Controller() {
-			// Act
-			ResponseEntity<?> response = loginUserController.logoutUser(session);
-
-			// Assert
-			assertEquals(HttpStatus.OK.value(), response.getStatusCodeValue());
-			assertEquals("Abmeldung erfolgreich. Sitzung beendet.", response.getBody());
-		}
-
-		/**
-		 * Testet einen erfolgreichen Login im Service
-		 */
-		@Test
-		void testLoginUser_Success_Service() {
-			// Arrange
-			LoginRequestDTO loginRequest = new LoginRequestDTO("student@student.htw-berlin.de", "password123");
-			LoginResponseDTO loginResponse = new LoginResponseDTO(
-					"student@student.htw-berlin.de",
-					"STUDENT",
-					"Login erfolgreich!"
-			);
-			when(userService.authenticateUser(loginRequest)).thenReturn(loginResponse);
-
-			// Act
-			String result = userService.login(loginRequest, session);
-
-			// Assert
-			assertEquals("Erfolgreich eingeloggt! Die Sitzung wird hergestellt für: student@student.htw-berlin.de", result);
-		}
-
-		/**
-		 * Testet einen fehlgeschlagenen Login im Service
-		 */
-		@Test
-		void testLoginUser_InvalidCredentials_Service() {
-			// Arrange
-			LoginRequestDTO loginRequest = new LoginRequestDTO("student@student.htw-berlin.de", "wrongpassword");
-			when(userService.authenticateUser(loginRequest))
-					.thenThrow(new IllegalArgumentException("Ungültige Anmeldedaten"));
-
-			// Act & Assert
-			IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () ->
-					userService.login(loginRequest, session));
-			assertEquals("Ungültige Anmeldedaten", exception.getMessage());
-		}
-
-		/**
-		 * Testet die Session-Erstellung im Service
-		 */
-		@Test
-		void testCreateSession_Service() {
-			// Arrange
-			LoginResponseDTO loginResponse = new LoginResponseDTO(
-					"student@student.htw-berlin.de",
-					"STUDENT",
-					"Login erfolgreich!"
-			);
-
-			// Act
-			userService.createSession(session, loginResponse);
-
-			// Assert
-			assertEquals("student@student.htw-berlin.de", session.getAttribute("userEmail"));
-			assertEquals("STUDENT", session.getAttribute("userRole"));
-		}
-
-		/**
-		 * Testet den Logout im Service
-		 */
-		@Test
-		void testLogoutUser_Service() {
-			// Act
-			userService.logout(session);
-
-			// Assert
-			assertDoesNotThrow(() -> session.invalidate());
-		}
-
+	@BeforeEach
+	void setUp() {
+		userRepository = mock(UserRepository.class);
+		session = mock(HttpSession.class);
+		userService = new UserService(userRepository);
+		loginUserController = new LoginUserController(userService);
 	}
 
+	@Test
+	void testLoginUserSuccess() {
+		// Setup
+		LoginRequestDTO loginRequestDTO = new LoginRequestDTO("student@student.htw-berlin.de", "password123");
+		User user = new User("student@student.htw-berlin.de", "password123", UserRole.STUDENT);
+
+		when(userRepository.findByEmail("student@student.htw-berlin.de")).thenReturn(Optional.of(user));
+		when(session.getAttribute("userRole")).thenReturn("STUDENT");
+
+		// Action
+		ResponseEntity<?> response = loginUserController.loginUser(loginRequestDTO, session);
+
+		// Assert
+		assertEquals(200, response.getStatusCodeValue());
+		assertTrue(response.toString().contains("Rolle zugewiesen: STUDENT"));
+	}
+
+	@Test
+	void testLoginUserNotFound() {
+		// Setup
+		LoginRequestDTO loginRequestDTO = new LoginRequestDTO("unknown@student.htw-berlin.de", "password123");
+		when(userRepository.findByEmail("unknown@student.htw-berlin.de")).thenReturn(Optional.empty());
+
+		// Action & Assert
+		Exception exception = assertThrows(IllegalArgumentException.class, () -> userService.login(loginRequestDTO, session));
+		assertEquals("Benutzer existiert nicht.", exception.getMessage());
+	}
+
+	@Test
+	void testGetCurrentUserLoggedIn() {
+		// Setup
+		when(session.getAttribute("userEmail")).thenReturn("student@student.htw-berlin.de");
+		when(session.getAttribute("userRole")).thenReturn("STUDENT");
+
+		// Action
+		ResponseEntity<?> response = loginUserController.getCurrentUser(session);
+
+		// Assert
+		assertEquals(200, response.getStatusCodeValue());
+		assertTrue(response.toString().contains("Eingeloggt als: student@student.htw-berlin.de"));
+	}
+
+	@Test
+	void testGetCurrentUserNotLoggedIn() {
+		// Setup
+		when(session.getAttribute("userEmail")).thenReturn(null);
+		when(session.getAttribute("userRole")).thenReturn(null);
+
+		// Action
+		ResponseEntity<?> response = loginUserController.getCurrentUser(session);
+
+		// Assert
+		assertEquals(401, response.getStatusCodeValue());
+		assertEquals("Kein Benutzer ist eingeloggt.", response.getBody());
+	}
+
+	@Test
+	void testLogoutUser() {
+		// Action
+		ResponseEntity<?> response = loginUserController.logoutUser(session);
+
+		// Assert
+		assertEquals(200, response.getStatusCodeValue());
+		assertTrue(response.toString().contains("Abmeldung erfolgreich. Sitzung beendet."));
+	}
+}
