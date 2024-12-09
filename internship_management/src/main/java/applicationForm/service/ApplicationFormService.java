@@ -4,8 +4,12 @@ import applicationForm.dto.ApplicationFormDTO;
 import applicationForm.entity.ApplicationForm;
 import applicationForm.enums.ApplicationStatus;
 import applicationForm.repository.ApplicationFormRepository;
+import com.internship_management.internship_management.Entities.User;
+import com.internship_management.internship_management.Repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
 
 @Service
 public class ApplicationFormService {
@@ -98,8 +102,8 @@ public class ApplicationFormService {
     }
 
     public ApplicationFormDTO getApplicationFormByUserId(Long userId){
-        ApplicationForm applicationForm = applicationFormRepository.findByUserId(userId);
-        if (applicationForm == null) {
+        Optional<ApplicationForm> applicationForm = applicationFormRepository.findByUserId(userId);
+        if (applicationForm.isEmpty()) {
             return null;
         }
         return entityToDTO(applicationForm);

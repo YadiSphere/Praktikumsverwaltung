@@ -3,6 +3,7 @@ package applicationForm.controller;
 import applicationForm.dto.ApplicationFormDTO;
 import applicationForm.repository.ApplicationFormRepository;
 import applicationForm.service.ApplicationFormService;
+import com.internship_management.internship_management.Repositories.UserRepository;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -21,9 +22,10 @@ public class ApplicationFormController {
     private final UserRepository userRepository;
 
     @Autowired
-    public ApplicationFormController(ApplicationFormService applicationFormService, ApplicationFormRepository applicationFormRepository) {
+    public ApplicationFormController(ApplicationFormService applicationFormService, ApplicationFormRepository applicationFormRepository, UserRepository userRepository) {
         this.applicationFormService = applicationFormService;
         this.applicationFormRepository = applicationFormRepository;
+        this.userRepository = userRepository;
     }
 
    @PostMapping
