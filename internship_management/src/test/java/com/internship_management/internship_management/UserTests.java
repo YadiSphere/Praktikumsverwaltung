@@ -103,11 +103,11 @@ class UserTests {
      */
 
     @Test
-    void testUserCreation_UserAlreadyExists() throws IllegalAccessException {
+    void testUserCreation_UserAlreadyExists() {
         UserDTO userDTO = new UserDTO("test.student@student.htw-berlin.de", "password");
-        when(userService.saveUser(userDTO)).thenThrow(new IllegalAccessException("User existiert  bereits. Bitte logge dich stattdessen ein, um auf deinen Account zuzugreifen."));
+        when(userService.saveUser(userDTO)).thenThrow(new IllegalStateException("User existiert  bereits. Bitte logge dich stattdessen ein, um auf deinen Account zuzugreifen."));
 
-        Exception exception = assertThrows(IllegalAccessException.class, () -> {
+        Exception exception = assertThrows(IllegalStateException.class, () -> {
             userController.createUser(userDTO);
         });
 
