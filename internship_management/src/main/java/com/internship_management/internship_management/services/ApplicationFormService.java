@@ -30,7 +30,7 @@ public class ApplicationFormService {
         User user = (User) userRepository.findById(user_id)
                 .orElseThrow(() -> new IllegalArgumentException("Benutzer nicht gefunden"));
 
-        if (applicationFormRepository.findByUserId(user_id).isPresent()) {
+        if (applicationFormRepository.findByUser_UserId(user_id).isPresent()) {
             throw new IllegalStateException("Ein aktueller Antrag existiert bereits.");
         }
 
@@ -103,7 +103,7 @@ public class ApplicationFormService {
     }
 
     public ApplicationFormDTO getApplicationFormByUserId(Long user_id){
-        Optional<ApplicationForm> applicationForm = applicationFormRepository.findByUserId(user_id);
+        Optional<ApplicationForm> applicationForm = applicationFormRepository.findByUser_UserId(user_id);
         if (applicationForm.isEmpty()) {
             return null;
         }

@@ -113,7 +113,7 @@ public class ApplicationFormControllerTest {
 
         // Mocking der Methoden
         when(applicationFormService.getApplicationFormByUserId(userId)).thenReturn(applicationFormDTO);
-        when(applicationFormRepository.findByApplicationFormId(formId)).thenReturn(applicationForm);
+        when(applicationFormRepository.findByApplicationId(formId)).thenReturn(applicationForm);
         when(applicationFormService.entityToDTO(applicationForm)).thenReturn(applicationFormDTO);
         Mockito.doNothing().when(applicationFormService).deleteApplicationForm(applicationForm);
 
@@ -197,7 +197,7 @@ public class ApplicationFormControllerTest {
         Long userId = 1L;
 
         // Mocken der Service-Methode, um eine IllegalStateException zu werfen
-        when(applicationFormRepository.findByApplicationFormId(formId))
+        when(applicationFormRepository.findByApplicationId(formId))
                 .thenReturn(null);
 
         // Act & Assert

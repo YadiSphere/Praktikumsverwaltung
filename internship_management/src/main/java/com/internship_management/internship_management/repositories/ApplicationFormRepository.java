@@ -12,10 +12,10 @@ import java.util.Optional;
 @Repository
 public interface ApplicationFormRepository extends JpaRepository<ApplicationForm, Long> {
 
-    ApplicationForm findByApplicationFormId(Long applicationId);
+    ApplicationForm findByApplicationId(Long applicationId);
 
     @Transactional
-    Optional<ApplicationForm> findByUserId(Long user_id);
+    Optional<ApplicationForm> findByUser_UserId(Long userId);
 
     Optional<ApplicationForm> findAllByApplicationStatus(Enum applicationStatus);
 

@@ -26,7 +26,7 @@ public class User {
             generator = "user_Id"
     )
 
-    private Long user_id;
+    private Long userId;
     private String email;
     private String password;
     @Enumerated(EnumType.STRING)
@@ -39,8 +39,8 @@ public class User {
     }
 
     // Constructor for mapping UserDTO to User in the service layer.
-    public User(Long user_id, String email, String password, UserRole role) {
-        this.user_id = user_id;
+    public User(Long userId, String email, String password, UserRole role) {
+        this.userId = userId;
         this.email = email;
         this.password = password;
         this.role = role;
