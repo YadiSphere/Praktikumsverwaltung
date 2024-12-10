@@ -1,14 +1,19 @@
 package com.internship_management.internship_management.services;
 
+import com.internship_management.internship_management.dto.LoginRequestDTO;
+import com.internship_management.internship_management.dto.LoginResponseDTO;
 import com.internship_management.internship_management.entities.User;
 
 import com.internship_management.internship_management.dto.UserDTO;
+import com.internship_management.internship_management.enums.UserRole;
 import com.internship_management.internship_management.repositories.UserRepository;
+import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 /* This class represents the service layer of user management and handles the actual User entity objects. It is able to map a DTO to an entity and vice versa.
@@ -17,7 +22,7 @@ It's wired into the data access layer because it needs to be able to store new u
 @Service
 public class UserService {
 
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
 
     @Autowired
     public UserService(UserRepository userRepository) {
@@ -50,5 +55,96 @@ public class UserService {
         User savedUser = userRepository.save(user);
         return mapUserToDTO(savedUser);
     }
+
+    /**
+     * Handles user login.
+     * Checks email and password, assigns a role, and saves session data.
+     *
+     * @param loginRequestDTO contains the user's email and password.
+     * @param session the HttpSession object to store session data.
+     * @return a message confirming login success.
+     */
+    public String login(LoginRequestDTO loginRequestDTO, HttpSession session) {
+        LoginResponseDTO response = authenticateUser(loginRequestDTO);
+        createSession(session, response);
+        return "Erfolgreich eingeloggt! Die Sitzung wird hergestellt für: " + response.getEmail();
+    }
+
+    /**
+     * Checks if the user's email and password are correct.
+     * Dynamically assigns a role based on the email.
+     *
+     * @param loginRequestDTO contains the user's email and password.
+     * @return LoginResponseDTO with user details.
+     * @throws IllegalArgumentException if login fails.
+     */
+    public LoginResponseDTO authenticateUser(LoginRequestDTO loginRequestDTO) {
+        Optional<User> userOptional = userRepository.findByEmail(loginRequestDTO.getEmail());
+
+        if (userOptional.isPresent()) {
+            User user = userOptional.get();
+
+            // Check if the password is correct
+            if (user.getPassword().equals(loginRequestDTO.getPassword())) {
+                // Assign a role based on the email address
+                UserRole role = determineUserRole(user.getEmail());
+                user.setRole(role);
+
+                return new LoginResponseDTO(
+                        user.getEmail(),
+                        role.name(),
+                        "Login erfolgreich!"
+                );
+            } else {
+                throw new IllegalArgumentException("Ungültiges Passwort.");
+            }
+        } else {
+            throw new IllegalArgumentException("Benutzer existiert nicht.");
+        }
+    }
+
+    /**
+     * Saves the user's email and role in the session.
+     *
+     * @param session the HttpSession object.
+     * @param response contains the user's email and role.
+     */
+    public void createSession(HttpSession session, LoginResponseDTO response) {
+        session.setAttribute("userEmail", response.getEmail());
+        session.setAttribute("userRole", response.getRole());
+    }
+
+    /**
+     * Assigns a role based on the user's email address.
+     *
+     * - Emails with "student.htw-berlin" get the STUDENT role.
+     * - Emails with "@htw-berlin" (but not "student") get the SUPERVISOR role.
+     *
+     * @param email the user's email address.
+     * @return the assigned UserRole.
+     * @throws IllegalArgumentException if the email does not match the expected pattern.
+     */
+    private UserRole determineUserRole(String email) {
+        if (email.contains("student.htw-berlin")) {
+            return UserRole.STUDENT;
+        } else if (email.contains("@htw-berlin")) {
+            return UserRole.SUPERVISOR;
+        } else {
+            throw new IllegalArgumentException("Bitte gib eine gültige HTW-Mailadresse an.");
+        }
+    }
+
+    /**
+     * Logs out the user by invalidating their session.
+     *
+     * @param session the HttpSession object to invalidate.
+     */
+    public void logout(HttpSession session) {
+        if (session != null) {
+            session.invalidate();
+        }
+    }
+
+
 }
 
