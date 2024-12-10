@@ -9,7 +9,9 @@ import com.internship_management.internship_management.repositories.UserReposito
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class ApplicationFormService {
@@ -111,5 +113,12 @@ public class ApplicationFormService {
 
     public void deleteApplicationForm(ApplicationForm updatedApplicationForm) {
         applicationFormRepository.delete(updatedApplicationForm);
+    }
+
+    // Method allows supervisor to see all relevant applications.
+    // Relevant applications have either one of these statuses: received, flagged, declined
+    public List<ApplicationFormDTO> getAllApplicationForms(){
+        List<ApplicationForm> applicationForms = applicationFormRepository.findAll();
+        return applicationForms.stream().map(applicationForm -> entityToDTO(applicationForm)).collect(Collectors.toList());
     }
 }
