@@ -10,7 +10,7 @@ import lombok.Setter;
 @Entity
 @Getter
 @Setter
-@Table(name = "useraccounts")
+@Table(name = "user_accounts")
 @NoArgsConstructor
 public class User {
 

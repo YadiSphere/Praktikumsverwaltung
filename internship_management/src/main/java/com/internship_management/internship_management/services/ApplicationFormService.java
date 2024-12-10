@@ -44,7 +44,6 @@ public class ApplicationFormService {
 
     public ApplicationForm mapDTOToEntity(ApplicationFormDTO applicationFormDTO) {
         return new ApplicationForm(
-                applicationFormDTO.getApplication_id(),
                 applicationFormDTO.getFirstName(),
                 applicationFormDTO.getLastName(),
                 applicationFormDTO.getMatriculationNumber(),
@@ -74,7 +73,7 @@ public class ApplicationFormService {
 
     public ApplicationFormDTO entityToDTO(ApplicationForm applicationForm) {
         return new ApplicationFormDTO(
-                applicationForm.getApplication_id(),
+                applicationForm.getApplicationId(),
                 applicationForm.getFirstName(),
                 applicationForm.getLastName(),
                 applicationForm.getMatriculationNumber(),

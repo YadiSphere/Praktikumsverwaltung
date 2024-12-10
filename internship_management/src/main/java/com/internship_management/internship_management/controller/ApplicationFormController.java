@@ -29,11 +29,11 @@ public class ApplicationFormController {
         this.userRepository = userRepository;
     }
 
-   @PostMapping("/{userId}")
-   public ResponseEntity<ApplicationFormDTO> createApplicationForm(@Valid @RequestBody ApplicationFormDTO applicationFormDTO, @PathVariable Long userId) {
+   @PostMapping("/{application_id}")
+   public ResponseEntity<ApplicationFormDTO> createApplicationForm(@RequestBody ApplicationFormDTO applicationFormDTO, @PathVariable Long user_id) {
 
        try {
-            ApplicationFormDTO createdApplicationFormDTO = applicationFormService.saveApplicationForm(applicationFormDTO, userId);
+            ApplicationFormDTO createdApplicationFormDTO = applicationFormService.saveApplicationForm(applicationFormDTO, user_id);
             URI location = ServletUriComponentsBuilder
                    .fromCurrentRequest()
                    .path("/{id}")
@@ -51,11 +51,12 @@ public class ApplicationFormController {
        }
    }
 
-    @DeleteMapping("/{application_id}")
-    public ResponseEntity<ApplicationFormDTO> deleteApplicationForm(@PathVariable Long application_id, @RequestParam Long user_id) {
-        ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByUserId(user_id);
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ApplicationFormDTO> deleteApplicationForm(@PathVariable Long id, @RequestParam Long userId) {
+        ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByUserId(userId);
         try {
-            ApplicationForm updatedApplicationForm = applicationFormRepository.findByApplicationFormId(application_id);
+            ApplicationForm updatedApplicationForm = applicationFormRepository.findByApplicationFormId(id);
             if (updatedApplicationForm == null) {
                 // Return BAD_REQUEST if the application form is not found
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);

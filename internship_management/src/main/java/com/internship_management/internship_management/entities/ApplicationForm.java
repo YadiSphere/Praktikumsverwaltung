@@ -11,28 +11,25 @@ import java.time.temporal.ChronoUnit;
 @Getter
 @NoArgsConstructor
 @Entity
-@Table
+@Table(name = "internship_application")
 public class ApplicationForm {
 
     @Id
     @SequenceGenerator(
-            name = "applicationForm_sequence",
-            sequenceName = "applicationForm_sequence",
+            name = "application_id",
+            sequenceName = "application_sequence",
             allocationSize = 1
     )
 
     @GeneratedValue(
             strategy = GenerationType.SEQUENCE,
-            generator = "applicationForm_sequence"
+            generator = "application_sequence"
     )
 
-    private Long application_id;
-
-    // Enabling the connection between this application form table and the user table in the database.
-    private Long user_id;
+    private Long applicationId;
 
     @OneToOne
-    @JoinColumn(name = "user_id", unique = true) // unique = ensures that user can have only one application
+    @JoinColumn(name = "user_id", unique = true)
     private User user;
 
     private String firstName;
@@ -69,8 +66,7 @@ public class ApplicationForm {
     @Enumerated(EnumType.STRING)
     private ApplicationStatus applicationStatus;
 
-    public ApplicationForm(Long user_id,
-                           String firstName,
+    public ApplicationForm(String firstName,
                            String lastName,
                            String matriculationNumber,
                            LocalDate birthDate,
@@ -96,7 +92,6 @@ public class ApplicationForm {
                            String fieldOfApplication,
                            String scopeOfDuties) {
 
-        this.user_id = user_id;
         this.firstName = firstName;
         this.lastName = lastName;
         this.matriculationNumber = matriculationNumber;
@@ -139,4 +134,5 @@ public class ApplicationForm {
             return 0;
         }
     }
+
 }

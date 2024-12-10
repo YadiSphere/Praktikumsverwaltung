@@ -72,7 +72,7 @@ public class ApplicationFormControllerTest {
                 .endOfInternshipDate(LocalDate.of(2024, 6, 30))
                 .fieldOfApplication("Softwareentwicklung")
                 .scopeOfDuties("Entwicklung von Software")
-                .applicationStatus(ApplicationStatus.RECEIVED)
+                .status(ApplicationStatus.RECEIVED)
                 .build();
     }
 
@@ -106,7 +106,7 @@ public class ApplicationFormControllerTest {
         Long userId = 1L;
 
         ApplicationForm applicationForm = new ApplicationForm();
-        applicationForm.setApplication_id(formId);
+        applicationForm.setApplicationId(formId);
 
         ApplicationFormDTO applicationFormDTO = createValidApplicationFormDTO();
         applicationFormDTO.setApplication_id(formId);
