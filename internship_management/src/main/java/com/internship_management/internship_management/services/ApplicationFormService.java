@@ -119,6 +119,12 @@ public class ApplicationFormService {
     // Relevant applications have either one of these statuses: received, flagged, declined
     public List<ApplicationFormDTO> getAllApplicationForms(){
         List<ApplicationForm> applicationForms = applicationFormRepository.findAll();
-        return applicationForms.stream().map(applicationForm -> entityToDTO(applicationForm)).collect(Collectors.toList());
+        return applicationForms.stream()
+                .filter(applicationForm -> applicationForm.getApplicationStatus() == ApplicationStatus.RECEIVED
+                || applicationForm.getApplicationStatus() == ApplicationStatus.FLAGGED
+                || applicationForm.getApplicationStatus() == ApplicationStatus.DECLINED
+                )
+                .map(applicationForm -> entityToDTO(applicationForm))
+                .collect(Collectors.toList());
     }
 }
