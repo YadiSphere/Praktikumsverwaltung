@@ -1,0 +1,22 @@
+package com.internship_management.internship_management.repositories;
+
+import com.internship_management.internship_management.entities.ApplicationForm;
+import jakarta.transaction.Transactional;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
+
+
+
+@Repository
+public interface ApplicationFormRepository extends JpaRepository<ApplicationForm, Long> {
+
+    ApplicationForm findByApplicationId(Long applicationId);
+
+    @Transactional
+    Optional<ApplicationForm> findByUser_UserId(Long userId);
+
+    Optional<ApplicationForm> findAllByStatus(Enum applicationStatus);
+
+}

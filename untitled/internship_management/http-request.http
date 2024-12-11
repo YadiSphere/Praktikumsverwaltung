@@ -1,0 +1,46 @@
+
+POST http://localhost:8080/api/application-forms/2
+Content-Type: application/json
+
+    {
+  "firstName": "John",
+  "lastName": "Doe",
+  "matriculationNumber": "123456",
+  "birthDate": "2000-01-01",
+  "addressStudent": "Example Street 1",
+  "postalCodeAndCityStudent": "12345 Berlin",
+  "phoneNumberStudent": "+49 123 4567890",
+  "emailStudent": "john.doe@student.htw-berlin.de",
+  "supervisor": "Prof. Schmidt",
+  "semester": 5,
+  "typeOfSemester": "WINTER",
+  "titleOfPracticalCourses": "Advanced Java Programming",
+  "declarationOfCompletePerformanceRecords": true,
+  "missingPerformanceRecords": "None",
+  "applicationForExceptionalApproval": false,
+  "internshipCompany": "TechCorp GmbH",
+  "addressCompany": "Innovation Alley 3",
+  "postalCodeAndCityCompany": "56789 Hamburg",
+  "personOfContact": "Anna Müller",
+  "phoneNumberCompany": "+49 321 9876543",
+  "emailCompany": "contact@techcorp.de",
+  "beginningOfInternshipDate": "2025-02-01",
+  "endOfInternshipDate": "2025-07-31",
+  "workMode": "FULLTIME",
+  "hrsPerWeek": 40.0,
+  "fieldOfApplication": "Software Development",
+  "scopeOfDuties": "Backend development and database management"
+
+
+}
+
+###
+
+DELETE http://localhost:8080/api/application-forms/1?userId=2
+Content-Type: application/json
+
+###
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+

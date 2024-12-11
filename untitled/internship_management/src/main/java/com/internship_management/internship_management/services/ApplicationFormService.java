@@ -1,0 +1,137 @@
+package com.internship_management.internship_management.services;
+
+import com.internship_management.internship_management.dto.ApplicationFormDTO;
+import com.internship_management.internship_management.entities.ApplicationForm;
+import com.internship_management.internship_management.entities.User;
+import com.internship_management.internship_management.enums.ApplicationStatus;
+import com.internship_management.internship_management.repositories.ApplicationFormRepository;
+import com.internship_management.internship_management.repositories.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
+@Service
+public class ApplicationFormService {
+
+    private final ApplicationFormRepository applicationFormRepository;
+    private final UserRepository userRepository;
+
+    @Autowired
+    public ApplicationFormService(ApplicationFormRepository applicationFormRepository, UserRepository userRepository) {
+        this.applicationFormRepository = applicationFormRepository;
+        this.userRepository = userRepository;
+    }
+
+    @Transactional
+    public ApplicationFormDTO saveApplicationForm(ApplicationFormDTO applicationFormDTO, Long user_id){
+
+        User user = userRepository.findById(user_id)
+                .orElseThrow(() -> new IllegalArgumentException("Benutzer nicht gefunden"));
+
+        if (applicationFormRepository.findByUser_UserId(user_id).isPresent()) {
+            throw new IllegalStateException("Ein aktueller Antrag existiert bereits.");
+        }
+
+        ApplicationForm applicationForm = mapDTOToEntity(applicationFormDTO);
+        applicationForm.setStatus(ApplicationStatus.RECEIVED);
+        applicationForm.setUser(user);
+
+        ApplicationForm savedApplicationForm = applicationFormRepository.save(applicationForm);
+        return entityToDTO(savedApplicationForm);
+    }
+
+    public ApplicationForm mapDTOToEntity(ApplicationFormDTO applicationFormDTO) {
+        return new ApplicationForm(
+                applicationFormDTO.getFirstName(),
+                applicationFormDTO.getLastName(),
+                applicationFormDTO.getMatriculationNumber(),
+                applicationFormDTO.getBirthDate(),
+                applicationFormDTO.getAddressStudent(),
+                applicationFormDTO.getPostalCodeAndCityStudent(),
+                applicationFormDTO.getPhoneNumberStudent(),
+                applicationFormDTO.getEmailStudent(),
+                applicationFormDTO.getSupervisor(),
+                applicationFormDTO.getSemester(),
+                applicationFormDTO.getTypeOfSemester(),
+                applicationFormDTO.getTitleOfPracticalCourses(),
+                applicationFormDTO.getDeclarationOfCompletePerformanceRecords(),
+                applicationFormDTO.getMissingPerformanceRecords(),
+                applicationFormDTO.getApplicationForExceptionalApproval(),
+                applicationFormDTO.getInternshipCompany(),
+                applicationFormDTO.getAddressCompany(),
+                applicationFormDTO.getPostalCodeAndCityCompany(),
+                applicationFormDTO.getPersonOfContact(),
+                applicationFormDTO.getPhoneNumberCompany(),
+                applicationFormDTO.getEmailCompany(),
+                applicationFormDTO.getBeginningOfInternshipDate(),
+                applicationFormDTO.getEndOfInternshipDate(),
+                applicationFormDTO.getWorkMode(),
+                applicationFormDTO.getHrsPerWeek(),
+                applicationFormDTO.getFieldOfApplication(),
+                applicationFormDTO.getScopeOfDuties());
+    }
+
+    public ApplicationFormDTO entityToDTO(ApplicationForm applicationForm) {
+        return new ApplicationFormDTO(
+                applicationForm.getApplicationId(),
+                applicationForm.getFirstName(),
+                applicationForm.getLastName(),
+                applicationForm.getMatriculationNumber(),
+                applicationForm.getBirthDate(),
+                applicationForm.getAddressStudent(),
+                applicationForm.getPostalCodeAndCityStudent(),
+                applicationForm.getPhoneNumberStudent(),
+                applicationForm.getEmailStudent(),
+                applicationForm.getSupervisor(),
+                applicationForm.getSemester(),
+                applicationForm.getTypeOfSemester(),
+                applicationForm.getTitleOfPracticalCourses(),
+                applicationForm.getDeclarationOfCompletePerformanceRecords(),
+                applicationForm.getMissingPerformanceRecords(),
+                applicationForm.getApplicationForExceptionalApproval(),
+                applicationForm.getInternshipCompany(),
+                applicationForm.getAddressCompany(),
+                applicationForm.getPostalCodeAndCityCompany(),
+                applicationForm.getPersonOfContact(),
+                applicationForm.getPhoneNumberCompany(),
+                applicationForm.getEmailCompany(),
+                applicationForm.getBeginningOfInternshipDate(),
+                applicationForm.getEndOfInternshipDate(),
+                applicationForm.getWorkMode(),
+                applicationForm.getHrsPerWeek(),
+                applicationForm.getFieldOfApplication(),
+                applicationForm.getScopeOfDuties(),
+                applicationForm.getStatus());
+    }
+
+    @Transactional(readOnly = true)
+    public ApplicationFormDTO getApplicationFormByUserId(Long user_id){
+        Optional<ApplicationForm> applicationForm = applicationFormRepository.findByUser_UserId(user_id);
+        if (applicationForm.isEmpty()) {
+            return null;
+        }
+        return entityToDTO(applicationForm.orElse(null));
+    }
+
+    @Transactional
+    public void deleteApplicationForm(ApplicationForm updatedApplicationForm) {
+        applicationFormRepository.delete(updatedApplicationForm);
+    }
+
+    // Method allows supervisor to see all relevant applications.
+    // Relevant applications have either one of these statuses: received, flagged, declined
+    public List<ApplicationFormDTO> getAllApplicationForms(){
+        List<ApplicationForm> applicationForms = applicationFormRepository.findAll();
+        return applicationForms.stream()
+                .filter(applicationForm -> applicationForm.getStatus() == ApplicationStatus.RECEIVED
+                || applicationForm.getStatus() == ApplicationStatus.FLAGGED
+                || applicationForm.getStatus() == ApplicationStatus.DECLINED
+                )
+                .map(applicationForm -> entityToDTO(applicationForm))
+                .collect(Collectors.toList());
+    }
+}
