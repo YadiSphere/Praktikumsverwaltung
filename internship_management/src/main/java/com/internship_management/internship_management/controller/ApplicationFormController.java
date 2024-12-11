@@ -5,7 +5,6 @@ import com.internship_management.internship_management.entities.ApplicationForm;
 import com.internship_management.internship_management.repositories.ApplicationFormRepository;
 import com.internship_management.internship_management.repositories.UserRepository;
 import com.internship_management.internship_management.services.ApplicationFormService;
-import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.support.ApplicationObjectSupport;
 import org.springframework.http.HttpStatus;
@@ -23,24 +22,22 @@ public class ApplicationFormController {
 
     private final ApplicationFormService applicationFormService;
     private final ApplicationFormRepository applicationFormRepository;
-    private final UserRepository userRepository;
 
     @Autowired
     public ApplicationFormController(ApplicationFormService applicationFormService, ApplicationFormRepository applicationFormRepository, UserRepository userRepository) {
         this.applicationFormService = applicationFormService;
         this.applicationFormRepository = applicationFormRepository;
-        this.userRepository = userRepository;
     }
 
    @PostMapping("/{userId}")
-   public ResponseEntity<ApplicationFormDTO> createApplicationForm(@Valid @RequestBody ApplicationFormDTO applicationFormDTO, @PathVariable Long userId) {
+   public ResponseEntity<ApplicationFormDTO> createApplicationForm(@RequestBody ApplicationFormDTO applicationFormDTO, @PathVariable Long userId) {
 
        try {
             ApplicationFormDTO createdApplicationFormDTO = applicationFormService.saveApplicationForm(applicationFormDTO, userId);
             URI location = ServletUriComponentsBuilder
                    .fromCurrentRequest()
                    .path("/{id}")
-                   .buildAndExpand(createdApplicationFormDTO.getApplication_id())
+                   .buildAndExpand(createdApplicationFormDTO.getApplicationId())
                    .toUri();
 
            // Erfolgreiche Antwort zurückgeben
@@ -54,11 +51,12 @@ public class ApplicationFormController {
        }
    }
 
-    @DeleteMapping("/{application_id}")
-    public ResponseEntity<ApplicationFormDTO> deleteApplicationForm(@PathVariable Long application_id, @RequestParam Long user_id) {
-        ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByUserId(user_id);
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ApplicationFormDTO> deleteApplicationForm(@PathVariable Long id, @RequestParam Long userId) {
+        ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByUserId(userId);
         try {
-            ApplicationForm updatedApplicationForm = applicationFormRepository.findByApplicationFormId(application_id);
+            ApplicationForm updatedApplicationForm = applicationFormRepository.findByApplicationId(id);
             if (updatedApplicationForm == null) {
                 // Return BAD_REQUEST if the application form is not found
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
@@ -68,7 +66,7 @@ public class ApplicationFormController {
             URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
                     .path("/{id}")
-                    .buildAndExpand(applicationFormDTO.getApplication_id())
+                    .buildAndExpand(applicationFormDTO.getApplicationId())
                     .toUri();
             return ResponseEntity.created(location).body(applicationFormDTO);
         } catch (IllegalStateException e) {
@@ -92,7 +90,7 @@ public class ApplicationFormController {
        URI location = ServletUriComponentsBuilder
                .fromCurrentRequest()
                .path("/{id}")
-               .buildAndExpand(applicationFormDTO.getApplication_id())
+               .buildAndExpand(applicationFormDTO.getApplicationId())
                .toUri();
        return ResponseEntity.created(location).body(applicationFormDTO);
     }

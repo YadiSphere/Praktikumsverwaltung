@@ -8,10 +8,7 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
@@ -21,10 +18,11 @@ import java.util.List;
 come into the backend through this controller layer for the user management.*/
 
 @RestController
+@RequestMapping("/api/users")
 public class UserController {
 
     private final UserRepository userRepository;
-    private UserService userService;
+    private final UserService userService;
 
     /* This method handles HTTP POST requests for /registration. To save new users, POST request for path /registration is called on.
     The request's content gets automatically tranformed into a UserDTO object. This object is handed over to the JpaRepository and saved to the database table

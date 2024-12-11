@@ -27,15 +27,15 @@ public class ApplicationFormService {
 
     public ApplicationFormDTO saveApplicationForm(ApplicationFormDTO applicationFormDTO, Long user_id){
 
-        User user = (User) userRepository.findById(user_id)
+        User user = userRepository.findById(user_id)
                 .orElseThrow(() -> new IllegalArgumentException("Benutzer nicht gefunden"));
 
-        if (applicationFormRepository.findByUserId(user_id).isPresent()) {
+        if (applicationFormRepository.findByUser_UserId(user_id).isPresent()) {
             throw new IllegalStateException("Ein aktueller Antrag existiert bereits.");
         }
 
         ApplicationForm applicationForm = mapDTOToEntity(applicationFormDTO);
-        applicationForm.setApplicationStatus(ApplicationStatus.RECEIVED);
+        applicationForm.setStatus(ApplicationStatus.RECEIVED);
         applicationForm.setUser(user);
 
         ApplicationForm savedApplicationForm = applicationFormRepository.save(applicationForm);
@@ -44,7 +44,6 @@ public class ApplicationFormService {
 
     public ApplicationForm mapDTOToEntity(ApplicationFormDTO applicationFormDTO) {
         return new ApplicationForm(
-                applicationFormDTO.getApplication_id(),
                 applicationFormDTO.getFirstName(),
                 applicationFormDTO.getLastName(),
                 applicationFormDTO.getMatriculationNumber(),
@@ -68,13 +67,15 @@ public class ApplicationFormService {
                 applicationFormDTO.getEmailCompany(),
                 applicationFormDTO.getBeginningOfInternshipDate(),
                 applicationFormDTO.getEndOfInternshipDate(),
+                applicationFormDTO.getWorkMode(),
+                applicationFormDTO.getHrsPerWeek(),
                 applicationFormDTO.getFieldOfApplication(),
                 applicationFormDTO.getScopeOfDuties());
     }
 
     public ApplicationFormDTO entityToDTO(ApplicationForm applicationForm) {
         return new ApplicationFormDTO(
-                applicationForm.getApplication_id(),
+                applicationForm.getApplicationId(),
                 applicationForm.getFirstName(),
                 applicationForm.getLastName(),
                 applicationForm.getMatriculationNumber(),
@@ -98,13 +99,15 @@ public class ApplicationFormService {
                 applicationForm.getEmailCompany(),
                 applicationForm.getBeginningOfInternshipDate(),
                 applicationForm.getEndOfInternshipDate(),
+                applicationForm.getWorkMode(),
+                applicationForm.getHrsPerWeek(),
                 applicationForm.getFieldOfApplication(),
                 applicationForm.getScopeOfDuties(),
-                applicationForm.getApplicationStatus());
+                applicationForm.getStatus());
     }
 
     public ApplicationFormDTO getApplicationFormByUserId(Long user_id){
-        Optional<ApplicationForm> applicationForm = applicationFormRepository.findByUserId(user_id);
+        Optional<ApplicationForm> applicationForm = applicationFormRepository.findByUser_UserId(user_id);
         if (applicationForm.isEmpty()) {
             return null;
         }
@@ -120,9 +123,9 @@ public class ApplicationFormService {
     public List<ApplicationFormDTO> getAllApplicationForms(){
         List<ApplicationForm> applicationForms = applicationFormRepository.findAll();
         return applicationForms.stream()
-                .filter(applicationForm -> applicationForm.getApplicationStatus() == ApplicationStatus.RECEIVED
-                || applicationForm.getApplicationStatus() == ApplicationStatus.FLAGGED
-                || applicationForm.getApplicationStatus() == ApplicationStatus.DECLINED
+                .filter(applicationForm -> applicationForm.getStatus() == ApplicationStatus.RECEIVED
+                || applicationForm.getStatus() == ApplicationStatus.FLAGGED
+                || applicationForm.getStatus() == ApplicationStatus.DECLINED
                 )
                 .map(applicationForm -> entityToDTO(applicationForm))
                 .collect(Collectors.toList());
