@@ -24,7 +24,7 @@ come into the backend through this controller layer for the user management.*/
 public class UserController {
 
     private final UserRepository userRepository;
-    private UserService userService;
+    private final UserService userService;
 
     /* This method handles HTTP POST requests for /registration. To save new users, POST request for path /registration is called on.
     The request's content gets automatically tranformed into a UserDTO object. This object is handed over to the JpaRepository and saved to the database table
