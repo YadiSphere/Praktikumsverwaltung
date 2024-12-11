@@ -6,12 +6,17 @@ import com.internship_management.internship_management.repositories.ApplicationF
 import com.internship_management.internship_management.repositories.UserRepository;
 import com.internship_management.internship_management.services.ApplicationFormService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.support.ApplicationObjectSupport;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 @RestController
 @RequestMapping(path="/application-forms")
@@ -73,11 +78,9 @@ public class ApplicationFormController {
         }
     }
 
-
     @GetMapping("/user/{userId}")
-   // MIT LARA besprechen: Explizite Nutzer-ID im Request?
-   // assuming that the User ID is handed down from the frontend
-   public ResponseEntity<ApplicationFormDTO> getMyApplicationForm(@PathVariable Long userId) {
+    // assuming that the User ID is handed down from the frontend
+    public ResponseEntity<ApplicationFormDTO> getMyApplicationForm(@PathVariable Long userId) {
        ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByUserId(userId);
 
        // check whether form is valid
@@ -95,4 +98,14 @@ public class ApplicationFormController {
        return ResponseEntity.created(location).body(applicationFormDTO);
     }
 
+    // Returning all application forms without a URI.
+    @GetMapping("/applications-overview")
+    public ResponseEntity<List<ApplicationFormDTO>> getOverviewAllApplicationForms() {
+        List<ApplicationFormDTO> applicationFormDTOS = applicationFormService.getAllApplicationForms();
+        if (applicationFormDTOS.isEmpty()) {
+            // Returns empty list when there aren't any application forms
+            return ResponseEntity.ok(Collections.emptyList());
+        }
+        return ResponseEntity.ok().contentType(MediaType.APPLICATION_JSON).body(applicationFormDTOS);
+    }
 }

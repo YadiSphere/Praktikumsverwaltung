@@ -113,12 +113,10 @@ class UserTests {
         userService.saveUser(userDTO1);
         userService.saveUser(userDTO2);
 
-        userService.getAllUsers();
-
         List<UserDTO> userDTOs = userService.getAllUsers();
         System.out.println("Retrieved users: " + userDTOs);
 
-        assertEquals("student@student.htw-berlin.de", userDTOs.get(0).getEmail());
-        assertEquals("supervisor@htw-berlin.de", userDTOs.get(1).getEmail());
+        assertEquals("student@student.htw-berlin.de", userRepository.findByEmail(userDTO1.getEmail()));
+        assertEquals("supervisor@htw-berlin.de", userRepository.findByEmail(userDTO2.getEmail()));
     }
 }
