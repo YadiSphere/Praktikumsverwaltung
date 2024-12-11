@@ -18,7 +18,7 @@ import java.util.List;
 come into the backend through this controller layer for the user management.*/
 
 @RestController
-@RequestMapping("/api/users")
+@RequestMapping("/users")
 public class UserController {
 
     private final UserRepository userRepository;
