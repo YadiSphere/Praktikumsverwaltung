@@ -8,6 +8,7 @@ import com.internship_management.internship_management.repositories.ApplicationF
 import com.internship_management.internship_management.repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -25,6 +26,7 @@ public class ApplicationFormService {
         this.userRepository = userRepository;
     }
 
+    @Transactional
     public ApplicationFormDTO saveApplicationForm(ApplicationFormDTO applicationFormDTO, Long user_id){
 
         User user = userRepository.findById(user_id)
@@ -106,6 +108,7 @@ public class ApplicationFormService {
                 applicationForm.getStatus());
     }
 
+    @Transactional(readOnly = true)
     public ApplicationFormDTO getApplicationFormByUserId(Long user_id){
         Optional<ApplicationForm> applicationForm = applicationFormRepository.findByUser_UserId(user_id);
         if (applicationForm.isEmpty()) {
@@ -114,6 +117,7 @@ public class ApplicationFormService {
         return entityToDTO(applicationForm.orElse(null));
     }
 
+    @Transactional
     public void deleteApplicationForm(ApplicationForm updatedApplicationForm) {
         applicationFormRepository.delete(updatedApplicationForm);
     }
