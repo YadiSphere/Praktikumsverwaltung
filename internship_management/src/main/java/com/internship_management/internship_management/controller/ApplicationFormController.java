@@ -8,12 +8,14 @@ import com.internship_management.internship_management.services.ApplicationFormS
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.support.ApplicationObjectSupport;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 @RestController
@@ -100,9 +102,9 @@ public class ApplicationFormController {
     public ResponseEntity<List<ApplicationFormDTO>> getOverviewAllApplicationForms() {
         List<ApplicationFormDTO> applicationFormDTOS = applicationFormService.getAllApplicationForms();
         if (applicationFormDTOS.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+            // Returns empty list when there aren't any application forms
+            return ResponseEntity.ok(Collections.emptyList());
         }
-        return ResponseEntity.ok(applicationFormDTOS);
+        return ResponseEntity.ok().contentType(MediaType.APPLICATION_JSON).body(applicationFormDTOS);
     }
-
 }
