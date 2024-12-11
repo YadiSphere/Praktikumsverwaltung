@@ -113,8 +113,6 @@ class UserTests {
         userService.saveUser(userDTO1);
         userService.saveUser(userDTO2);
 
-        userService.getAllUsers();
-
         List<UserDTO> userDTOs = userService.getAllUsers();
         System.out.println("Retrieved users: " + userDTOs);
 
