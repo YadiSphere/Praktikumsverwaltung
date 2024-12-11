@@ -2,8 +2,8 @@ package com.internship_management.internship_management.dto;
 
 import com.internship_management.internship_management.enums.ApplicationStatus;
 import com.internship_management.internship_management.enums.SemesterType;
+import com.internship_management.internship_management.enums.WorkMode;
 import jakarta.persistence.Enumerated;
-import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -18,7 +18,7 @@ import java.time.LocalDate;
 @NoArgsConstructor
 public class ApplicationFormDTO {
 
-    private Long application_id;
+    private Long applicationId;
 
     private String firstName;
     private String lastName;
@@ -44,6 +44,9 @@ public class ApplicationFormDTO {
     private String emailCompany;
     private LocalDate beginningOfInternshipDate;
     private LocalDate endOfInternshipDate;
+    @Enumerated
+    private WorkMode workMode;
+    private Double hrsPerWeek;
     private String fieldOfApplication;
     private String scopeOfDuties;
 

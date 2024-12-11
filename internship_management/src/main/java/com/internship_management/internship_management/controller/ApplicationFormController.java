@@ -19,24 +19,22 @@ public class ApplicationFormController {
 
     private final ApplicationFormService applicationFormService;
     private final ApplicationFormRepository applicationFormRepository;
-    private final UserRepository userRepository;
 
     @Autowired
     public ApplicationFormController(ApplicationFormService applicationFormService, ApplicationFormRepository applicationFormRepository, UserRepository userRepository) {
         this.applicationFormService = applicationFormService;
         this.applicationFormRepository = applicationFormRepository;
-        this.userRepository = userRepository;
     }
 
-   @PostMapping("/{application_id}")
-   public ResponseEntity<ApplicationFormDTO> createApplicationForm(@RequestBody ApplicationFormDTO applicationFormDTO, @PathVariable Long user_id) {
+   @PostMapping("/{userId}")
+   public ResponseEntity<ApplicationFormDTO> createApplicationForm(@RequestBody ApplicationFormDTO applicationFormDTO, @PathVariable Long userId) {
 
        try {
-            ApplicationFormDTO createdApplicationFormDTO = applicationFormService.saveApplicationForm(applicationFormDTO, user_id);
+            ApplicationFormDTO createdApplicationFormDTO = applicationFormService.saveApplicationForm(applicationFormDTO, userId);
             URI location = ServletUriComponentsBuilder
                    .fromCurrentRequest()
                    .path("/{id}")
-                   .buildAndExpand(createdApplicationFormDTO.getApplication_id())
+                   .buildAndExpand(createdApplicationFormDTO.getApplicationId())
                    .toUri();
 
            // Erfolgreiche Antwort zurückgeben
@@ -65,7 +63,7 @@ public class ApplicationFormController {
             URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
                     .path("/{id}")
-                    .buildAndExpand(applicationFormDTO.getApplication_id())
+                    .buildAndExpand(applicationFormDTO.getApplicationId())
                     .toUri();
             return ResponseEntity.created(location).body(applicationFormDTO);
         } catch (IllegalStateException e) {
@@ -91,7 +89,7 @@ public class ApplicationFormController {
        URI location = ServletUriComponentsBuilder
                .fromCurrentRequest()
                .path("/{id}")
-               .buildAndExpand(applicationFormDTO.getApplication_id())
+               .buildAndExpand(applicationFormDTO.getApplicationId())
                .toUri();
        return ResponseEntity.created(location).body(applicationFormDTO);
     }

@@ -27,7 +27,7 @@ public class ApplicationFormService {
 
     public ApplicationFormDTO saveApplicationForm(ApplicationFormDTO applicationFormDTO, Long user_id){
 
-        User user = (User) userRepository.findById(user_id)
+        User user = userRepository.findById(user_id)
                 .orElseThrow(() -> new IllegalArgumentException("Benutzer nicht gefunden"));
 
         if (applicationFormRepository.findByUser_UserId(user_id).isPresent()) {
@@ -35,7 +35,7 @@ public class ApplicationFormService {
         }
 
         ApplicationForm applicationForm = mapDTOToEntity(applicationFormDTO);
-        applicationForm.setApplicationStatus(ApplicationStatus.RECEIVED);
+        applicationForm.setStatus(ApplicationStatus.RECEIVED);
         applicationForm.setUser(user);
 
         ApplicationForm savedApplicationForm = applicationFormRepository.save(applicationForm);
@@ -67,6 +67,8 @@ public class ApplicationFormService {
                 applicationFormDTO.getEmailCompany(),
                 applicationFormDTO.getBeginningOfInternshipDate(),
                 applicationFormDTO.getEndOfInternshipDate(),
+                applicationFormDTO.getWorkMode(),
+                applicationFormDTO.getHrsPerWeek(),
                 applicationFormDTO.getFieldOfApplication(),
                 applicationFormDTO.getScopeOfDuties());
     }
@@ -97,9 +99,11 @@ public class ApplicationFormService {
                 applicationForm.getEmailCompany(),
                 applicationForm.getBeginningOfInternshipDate(),
                 applicationForm.getEndOfInternshipDate(),
+                applicationForm.getWorkMode(),
+                applicationForm.getHrsPerWeek(),
                 applicationForm.getFieldOfApplication(),
                 applicationForm.getScopeOfDuties(),
-                applicationForm.getApplicationStatus());
+                applicationForm.getStatus());
     }
 
     public ApplicationFormDTO getApplicationFormByUserId(Long user_id){
@@ -119,9 +123,9 @@ public class ApplicationFormService {
     public List<ApplicationFormDTO> getAllApplicationForms(){
         List<ApplicationForm> applicationForms = applicationFormRepository.findAll();
         return applicationForms.stream()
-                .filter(applicationForm -> applicationForm.getApplicationStatus() == ApplicationStatus.RECEIVED
-                || applicationForm.getApplicationStatus() == ApplicationStatus.FLAGGED
-                || applicationForm.getApplicationStatus() == ApplicationStatus.DECLINED
+                .filter(applicationForm -> applicationForm.getStatus() == ApplicationStatus.RECEIVED
+                || applicationForm.getStatus() == ApplicationStatus.FLAGGED
+                || applicationForm.getStatus() == ApplicationStatus.DECLINED
                 )
                 .map(applicationForm -> entityToDTO(applicationForm))
                 .collect(Collectors.toList());

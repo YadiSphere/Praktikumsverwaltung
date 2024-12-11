@@ -1,6 +1,7 @@
 package com.internship_management.internship_management.entities;
 import com.internship_management.internship_management.enums.ApplicationStatus;
 import com.internship_management.internship_management.enums.SemesterType;
+import com.internship_management.internship_management.enums.WorkMode;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -60,11 +61,14 @@ public class ApplicationForm {
     private LocalDate endOfInternshipDate;
     @Transient
     private Long weeks = getWeeks();
+    @Enumerated
+    private WorkMode workMode;
+    private Double hrsPerWeek;
     private String fieldOfApplication;
     private String scopeOfDuties;
 
     @Enumerated(EnumType.STRING)
-    private ApplicationStatus applicationStatus;
+    private ApplicationStatus status;
 
     public ApplicationForm(String firstName,
                            String lastName,
@@ -89,6 +93,8 @@ public class ApplicationForm {
                            String emailCompany,
                            LocalDate beginningOfInternshipDate,
                            LocalDate endOfInternshipDate,
+                           WorkMode workMode,
+                           Double hrsPerWeek,
                            String fieldOfApplication,
                            String scopeOfDuties) {
 
@@ -116,6 +122,8 @@ public class ApplicationForm {
         this.beginningOfInternshipDate = beginningOfInternshipDate;
         this.endOfInternshipDate = endOfInternshipDate;
         this.weeks = getWeeks();
+        this.workMode = workMode;
+        this.hrsPerWeek = hrsPerWeek;
         this.fieldOfApplication = fieldOfApplication;
         this.scopeOfDuties = scopeOfDuties;
     }
