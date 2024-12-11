@@ -20,14 +20,15 @@ public class ApplicationFormController {
     private final ApplicationFormService applicationFormService;
     private final ApplicationFormRepository applicationFormRepository;
 
+
     @Autowired
     public ApplicationFormController(ApplicationFormService applicationFormService, ApplicationFormRepository applicationFormRepository, UserRepository userRepository) {
         this.applicationFormService = applicationFormService;
         this.applicationFormRepository = applicationFormRepository;
     }
 
-   @PostMapping("/{userId}")
-   public ResponseEntity<ApplicationFormDTO> createApplicationForm(@RequestBody ApplicationFormDTO applicationFormDTO, @PathVariable Long userId) {
+    @PostMapping("/{userId}")
+    public ResponseEntity<ApplicationFormDTO> createApplicationForm(@RequestBody ApplicationFormDTO applicationFormDTO, @PathVariable Long userId) {
 
        try {
             ApplicationFormDTO createdApplicationFormDTO = applicationFormService.saveApplicationForm(applicationFormDTO, userId);
