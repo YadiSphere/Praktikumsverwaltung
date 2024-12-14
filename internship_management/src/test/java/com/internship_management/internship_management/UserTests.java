@@ -16,6 +16,8 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import java.sql.PreparedStatement;
 import java.util.List;
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.when;
@@ -82,32 +84,15 @@ class UserTests {
         assertEquals("Bitte gib eine gültige HTW-Mailadresse an.", exception.getMessage());
     }
 
-    /*
-    @Test
-    void testSuccessfulUserCreation() throws Exception {
-        UserDTO userDTO = new UserDTO("test.student@student.htw-berlin.de", "password");
-        when(userService.saveUser(userDTO)).thenReturn(userDTO);
-
-        mockMvc.perform(post("/registration/{user_id}", 1)
-                // content type of this request
-                .contentType("application/json")
-                // request body
-                .content("{\"email\": \"test.student@student.htw-berlin.de\", \"password\": \"password\"}")
-                // expected http status (201)
-                .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.email").value("test.student@student.htw-berlin.de"))
-                .andExpect(jsonPath("$.password").value("password"))
-
-        );
-    }
-     */
-
     @Test
     void testUserCreation_UserAlreadyExists() {
-        UserDTO userDTO = new UserDTO("test.student@student.htw-berlin.de", "password");
-        when(userService_mock.saveUser(userDTO)).thenThrow(new IllegalStateException("User existiert  bereits. Bitte logge dich stattdessen ein, um auf deinen Account zuzugreifen."));
+        String emailExistingUser = "student@student.htw-berlin.de";
+        UserDTO userDTO = new UserDTO();
+        userDTO.setEmail(emailExistingUser);
 
-        Exception exception = assertThrows(IllegalStateException.class, () -> {
+        when(userRepository_mock.findByEmail(emailExistingUser)).thenReturn(Optional.of(new User()));
+
+        IllegalStateException exception = assertThrows(IllegalStateException.class, () -> {
             userController_mock.createUser(userDTO);
         });
 
