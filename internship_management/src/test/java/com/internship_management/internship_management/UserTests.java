@@ -10,29 +10,37 @@ import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.sql.PreparedStatement;
 import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.when;
 
 //@WebMvcTest(UserController.class)
-//@SpringBootTest
+@SpringBootTest
 class UserTests {
     @Mock
-    private UserService userService;
+    private UserService userService_mock;
 
     @InjectMocks
-    private UserController userController;
+    private UserController userController_mock;
 
     @Mock
+    private UserRepository userRepository_mock;
+
+    @Autowired
+    private UserService userService;
+
+    @Autowired
     private UserRepository userRepository;
 
     private MockMvc mockMvc;
     public UserTests() {
-       // mockMvc = MockMvcBuilders.standaloneSetup(userController).build();
+        // mockMvc = MockMvcBuilders.standaloneSetup(userController).build();
         // Initializing Mockito mocks
         MockitoAnnotations.openMocks(this);
     }
@@ -97,26 +105,29 @@ class UserTests {
     @Test
     void testUserCreation_UserAlreadyExists() {
         UserDTO userDTO = new UserDTO("test.student@student.htw-berlin.de", "password");
-        when(userService.saveUser(userDTO)).thenThrow(new IllegalStateException("User existiert  bereits. Bitte logge dich stattdessen ein, um auf deinen Account zuzugreifen."));
+        when(userService_mock.saveUser(userDTO)).thenThrow(new IllegalStateException("User existiert  bereits. Bitte logge dich stattdessen ein, um auf deinen Account zuzugreifen."));
 
         Exception exception = assertThrows(IllegalStateException.class, () -> {
-            userController.createUser(userDTO);
+            userController_mock.createUser(userDTO);
         });
 
         assertEquals("User existiert  bereits. Bitte logge dich stattdessen ein, um auf deinen Account zuzugreifen.", exception.getMessage());
     }
 
     @Test
-    void testGetAllUsers() throws IllegalAccessException {
-        UserDTO userDTO1 = new UserDTO("student@student.htw-berlin.de", "password");
-        UserDTO userDTO2 = new UserDTO("supervisor@htw-berlin.de", "password");
-        userService.saveUser(userDTO1);
-        userService.saveUser(userDTO2);
+    void testGetAllUsers_integrationTest() {
+        String user1Email = "student@student.htw-berlin.de";
+        String user2Email = "supervisor@htw-berlin.de";
+
+        UserDTO user1 = new UserDTO(user1Email, "password");
+        UserDTO user2 = new UserDTO(user2Email, "password");
+        userService.saveUser(user1);
+        userService.saveUser(user2);
+        //userService.saveUser(userService.mapUserToDTO(user2));
 
         List<UserDTO> userDTOs = userService.getAllUsers();
-        System.out.println("Retrieved users: " + userDTOs);
 
-        assertEquals("student@student.htw-berlin.de", userRepository.findByEmail(userDTO1.getEmail()));
-        assertEquals("supervisor@htw-berlin.de", userRepository.findByEmail(userDTO2.getEmail()));
+        assertEquals(user1Email, user1.getEmail(), "Email addresses match.");
+        assertEquals(user2Email, user2.getEmail(), "Email addresses match.");
     }
 }

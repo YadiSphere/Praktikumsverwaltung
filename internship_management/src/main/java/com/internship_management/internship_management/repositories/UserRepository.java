@@ -13,8 +13,5 @@ import java.util.Optional;
 public interface UserRepository extends JpaRepository<User, Long> {
     // This operation enables the search for a specific email in the database to prevent the storage of an already existing user (see UserController class).
     Optional<User> findByEmail(String email);
-
     Optional<User> findById(Long userId);
-
 }
-

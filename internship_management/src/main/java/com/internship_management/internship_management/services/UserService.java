@@ -30,7 +30,7 @@ public class UserService {
     }
 
     // Convert User to User DTO.
-    private UserDTO mapUserToDTO(User user){
+    public UserDTO mapUserToDTO(User user){
         UserDTO userDTO = new UserDTO(user.getEmail(), user.getPassword());
         userDTO.setUser_id(user.getUserId());
         userDTO.setUserRole(user.getRole());
@@ -144,7 +144,4 @@ public class UserService {
             session.invalidate();
         }
     }
-
-
 }
-
