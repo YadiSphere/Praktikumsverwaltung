@@ -168,7 +168,7 @@ public class ApplicationFormControllerTest {
 
         // Act & assert
         mockMvc.perform(get("/application-forms/applications-overview")
-                        .contentType(MediaType.APPLICATION_JSON))
+                .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
 //                .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$[0].applicationId").value(1L))
