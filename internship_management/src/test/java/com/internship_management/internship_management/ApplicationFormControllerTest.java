@@ -26,6 +26,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(ApplicationFormController.class)
@@ -43,29 +44,6 @@ public class ApplicationFormControllerTest {
     @MockBean
     private ApplicationFormController applicationFormController;
 
-    @Test
-    public void testCreateApplicationForm_Success() throws Exception {
-        // Arrange
-        Long userId = 1L;
-
-        ApplicationFormDTO applicationFormDTO = createValidApplicationFormDTO();
-        ApplicationFormDTO createdApplicationFormDTO = createValidApplicationFormDTO();
-        createdApplicationFormDTO.setApplicationId(2L); // Beispiel-ID für das erstellte Formular
-
-        when(applicationFormService.saveApplicationForm(any(ApplicationFormDTO.class), eq(userId)))
-                .thenReturn(createdApplicationFormDTO);
-
-        // Act & Assert
-        mockMvc.perform(post("/application-forms/{userId}", userId)
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(applicationFormDTO)))
-                .andExpect(status().isCreated())
-                .andExpect(header().exists("Location"))
-                .andExpect(jsonPath("$.applicationId").value(createdApplicationFormDTO.getApplicationId()))
-                .andExpect(jsonPath("$.firstName").value("Max"))
-                .andExpect(jsonPath("$.lastName").value("Mustermann"));
-    }
-
     private ApplicationFormDTO createValidApplicationFormDTO() {
         return ApplicationFormDTO.builder()
                 .firstName("Max")
@@ -75,7 +53,7 @@ public class ApplicationFormControllerTest {
                 .addressStudent("Musterstraße 1")
                 .postalCodeAndCityStudent("12345 Musterstadt")
                 .phoneNumberStudent("+491234567890")
-                .emailStudent("max.mustermann@example.com")
+                .emailStudent("max.mustermann@student.htw-berlin.de")
                 .supervisor("Dr. Supervisor")
                 .semester(5)
                 .typeOfSemester(SemesterType.SUMMER)
@@ -95,43 +73,8 @@ public class ApplicationFormControllerTest {
                 .scopeOfDuties("Entwicklung von Software")
                 .build();
     }
-
-    @Test
-    public void getOverviewAllApplicationForms() throws Exception {
-        // Create forms to display
-        ApplicationFormDTO form1 = ApplicationFormDTO.builder()
-                .applicationId(1L)
-                .firstName("John")
-                .lastName("Doe")
-                .matriculationNumber("123")
-                .birthDate(LocalDate.of(2001, 01, 01))
-                .addressStudent("Street")
-                .postalCodeAndCityStudent("1234 City")
-                .phoneNumberStudent("1234567890")
-                .emailStudent("john@student.htw-berlin.de")
-                .supervisor("Mr. Supervisor")
-                .semester(3)
-                .typeOfSemester(SemesterType.SUMMER)
-                .titleOfPracticalCourses("Software Engineering")
-                .declarationOfCompletePerformanceRecords(true)
-                .missingPerformanceRecords(null)
-                .applicationForExceptionalApproval(false)
-                .internshipCompany("TechCorp")
-                .addressCompany("Street")
-                .postalCodeAndCityCompany("1234 City")
-                .personOfContact("Mrs Teamlead")
-                .phoneNumberCompany("0122345")
-                .emailCompany("teamlead@mail.com")
-                .beginningOfInternshipDate(LocalDate.of(2025, 03, 01))
-                .endOfInternshipDate(LocalDate.of(2025, 07, 30))
-                .workMode(WorkMode.FULLTIME)
-                .hrsPerWeek(12.5)
-                .fieldOfApplication("IT")
-                .scopeOfDuties("tasks")
-                .status(ApplicationStatus.RECEIVED)
-                .build();
-
-        ApplicationFormDTO form2 = ApplicationFormDTO.builder()
+    private ApplicationFormDTO createValidApplicationFormDTO2(){
+        return ApplicationFormDTO.builder()
                 .applicationId(2L)
                 .firstName("Jane")
                 .lastName("Doe")
@@ -162,6 +105,35 @@ public class ApplicationFormControllerTest {
                 .scopeOfDuties("tasks")
                 .status(ApplicationStatus.DECLINED)
                 .build();
+    }
+
+    @Test
+    public void testCreateApplicationForm_Success() throws Exception {
+        // Arrange
+        Long userId = 1L;
+        ApplicationFormDTO applicationFormDTO = createValidApplicationFormDTO();
+        ApplicationFormDTO createdApplicationFormDTO = createValidApplicationFormDTO();
+        createdApplicationFormDTO.setApplicationId(2L); // Beispiel-ID für das erstellte Formular
+
+        when(applicationFormService.saveApplicationForm(any(ApplicationFormDTO.class), eq(userId)))
+                .thenReturn(createdApplicationFormDTO);
+
+        // Act & Assert
+        mockMvc.perform(post("/application-forms/{userId}", userId)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(applicationFormDTO)))
+                .andExpect(status().isCreated())
+                .andExpect(header().exists("Location"))
+                .andExpect(jsonPath("$.applicationId").value(createdApplicationFormDTO.getApplicationId()))
+                .andExpect(jsonPath("$.firstName").value("Max"))
+                .andExpect(jsonPath("$.lastName").value("Mustermann"));
+    }
+
+    @Test
+    public void getOverviewAllApplicationForms() throws Exception {
+        // Create forms to display
+        ApplicationFormDTO form1 = createValidApplicationFormDTO();
+        ApplicationFormDTO form2 = createValidApplicationFormDTO();
 
         List<ApplicationFormDTO> mockForms = Arrays.asList(form1, form2);
         when(applicationFormService.getAllApplicationForms()).thenReturn(mockForms);
@@ -169,8 +141,8 @@ public class ApplicationFormControllerTest {
         // Act & assert
         mockMvc.perform(get("/application-forms/applications-overview")
                 .contentType(MediaType.APPLICATION_JSON))
+                .andDo(print())
                 .andExpect(status().isOk())
-//                .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$[0].applicationId").value(1L))
                 .andExpect(jsonPath("$[0].firstName").value("John"))
                 .andExpect(jsonPath("$[0].lastName").value("Doe"))

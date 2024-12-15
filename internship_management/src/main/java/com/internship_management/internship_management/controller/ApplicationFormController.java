@@ -25,7 +25,6 @@ public class ApplicationFormController {
     private final ApplicationFormService applicationFormService;
     private final ApplicationFormRepository applicationFormRepository;
 
-
     @Autowired
     public ApplicationFormController(ApplicationFormService applicationFormService, ApplicationFormRepository applicationFormRepository, UserRepository userRepository) {
         this.applicationFormService = applicationFormService;
@@ -34,7 +33,6 @@ public class ApplicationFormController {
 
     @PostMapping("/{userId}")
     public ResponseEntity<ApplicationFormDTO> createApplicationForm(@RequestBody ApplicationFormDTO applicationFormDTO, @PathVariable Long userId) {
-
        try {
             ApplicationFormDTO createdApplicationFormDTO = applicationFormService.saveApplicationForm(applicationFormDTO, userId);
             URI location = ServletUriComponentsBuilder
@@ -54,9 +52,8 @@ public class ApplicationFormController {
        }
    }
 
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<ApplicationFormDTO> deleteApplicationForm(@PathVariable Long id, @RequestParam Long userId) {
+   @DeleteMapping("/{id}")
+   public ResponseEntity<ApplicationFormDTO> deleteApplicationForm(@PathVariable Long id, @RequestParam Long userId) {
         ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByUserId(userId);
         try {
             ApplicationForm updatedApplicationForm = applicationFormRepository.findByApplicationId(id);
