@@ -6,7 +6,6 @@ import com.internship_management.internship_management.repositories.ApplicationF
 import com.internship_management.internship_management.repositories.UserRepository;
 import com.internship_management.internship_management.services.ApplicationFormService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.support.ApplicationObjectSupport;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -14,7 +13,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -62,7 +60,7 @@ public class ApplicationFormController {
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
             }
             applicationFormService.deleteApplicationForm(updatedApplicationForm);
-            applicationFormDTO = applicationFormService.entityToDTO(updatedApplicationForm);
+            applicationFormDTO = applicationFormService.mapEntityToDTO(updatedApplicationForm);
             URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
                     .path("/{id}")

@@ -41,7 +41,7 @@ public class ApplicationFormService {
         applicationForm.setUser(user);
 
         ApplicationForm savedApplicationForm = applicationFormRepository.save(applicationForm);
-        return entityToDTO(savedApplicationForm);
+        return mapEntityToDTO(savedApplicationForm);
     }
 
     public ApplicationForm mapDTOToEntity(ApplicationFormDTO applicationFormDTO) {
@@ -75,7 +75,7 @@ public class ApplicationFormService {
                 applicationFormDTO.getScopeOfDuties());
     }
 
-    public ApplicationFormDTO entityToDTO(ApplicationForm applicationForm) {
+    public ApplicationFormDTO mapEntityToDTO(ApplicationForm applicationForm) {
         return new ApplicationFormDTO(
                 applicationForm.getApplicationId(),
                 applicationForm.getFirstName(),
@@ -114,7 +114,7 @@ public class ApplicationFormService {
         if (applicationForm.isEmpty()) {
             return null;
         }
-        return entityToDTO(applicationForm.orElse(null));
+        return mapEntityToDTO(applicationForm.orElse(null));
     }
 
     @Transactional
@@ -131,7 +131,24 @@ public class ApplicationFormService {
                 || applicationForm.getStatus() == ApplicationStatus.FLAGGED
                 || applicationForm.getStatus() == ApplicationStatus.DECLINED
                 )
-                .map(applicationForm -> entityToDTO(applicationForm))
+                .map(applicationForm -> mapEntityToDTO(applicationForm))
                 .collect(Collectors.toList());
+    }
+
+    // Allow student to edit form after it was flagged
+    public ApplicationFormDTO editApplicationForm(Long applicationId, ApplicationFormDTO applicationFormDTO) {
+        // Check whether application exists
+        if (applicationId == null) {
+            return null;
+        }
+
+        ApplicationForm applicationForm = mapDTOToEntity(applicationFormDTO);
+
+        // Check whether application is flagges
+        if (applicationFormRepository.findStatusById(applicationId) == ApplicationStatus.FLAGGED) {
+            applicationFormRepository.save(applicationForm);
+        }
+
+        return mapEntityToDTO(applicationForm),
     }
 }

@@ -4,7 +4,6 @@ package com.internship_management.internship_management.controller;
 import com.internship_management.internship_management.dto.UserDTO;
 import com.internship_management.internship_management.repositories.UserRepository;
 import com.internship_management.internship_management.services.UserService;
-import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -53,7 +52,7 @@ public class UserController {
         URI location = ServletUriComponentsBuilder
                 .fromCurrentRequest()
                 .path("/{user_id}")
-                .buildAndExpand(createdUserDTO.getUser_id())
+                .buildAndExpand(createdUserDTO.getUserId())
                 .toUri();
         //If the new user is added to the database, the backend informs the frontend by sending a CREATED HTTP response.
         return ResponseEntity.status(HttpStatus.CREATED).body(createdUserDTO);
