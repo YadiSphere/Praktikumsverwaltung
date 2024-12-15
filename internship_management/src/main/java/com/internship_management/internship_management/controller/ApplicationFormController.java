@@ -103,4 +103,25 @@ public class ApplicationFormController {
         }
         return ResponseEntity.ok().contentType(MediaType.APPLICATION_JSON).body(applicationFormDTOS);
     }
+
+    // Saving edited application form after student adjusted it was flagged by the supervisor
+    @PutMapping("/{id}")
+    public ResponseEntity<ApplicationFormDTO> updateFlaggedApplicationForm(@PathVariable Long applicationId, @RequestBody ApplicationFormDTO applicationFormDTO) {
+        try {
+            applicationFormService.saveEditedApplicationForm(applicationId, applicationFormDTO);
+
+            // Return response entity
+            URI location = ServletUriComponentsBuilder
+                    .fromCurrentRequest()
+                    .path("/{id}")
+                    .buildAndExpand(applicationFormDTO.getApplicationId())
+                    .toUri();
+
+            return ResponseEntity.created(location).body(applicationFormDTO);
+        } catch (IllegalStateException e) {
+            // When application is not found, return 400 bad request
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
+        }
+
+    }
 }

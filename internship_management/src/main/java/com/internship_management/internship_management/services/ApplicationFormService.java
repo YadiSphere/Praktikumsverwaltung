@@ -136,7 +136,7 @@ public class ApplicationFormService {
     }
 
     // Allow student to edit form after it was flagged
-    public ApplicationFormDTO editApplicationForm(Long applicationId, ApplicationFormDTO applicationFormDTO) {
+    public ApplicationFormDTO saveEditedApplicationForm(Long applicationId, ApplicationFormDTO applicationFormDTO) {
         // Check whether application exists
         if (applicationId == null) {
             return null;
@@ -144,11 +144,13 @@ public class ApplicationFormService {
 
         ApplicationForm applicationForm = mapDTOToEntity(applicationFormDTO);
 
-        // Check whether application is flagges
+        // Check whether application is flagged
         if (applicationFormRepository.findStatusById(applicationId) == ApplicationStatus.FLAGGED) {
+            // Status changes from 'FLAGGED'
+            applicationForm.setStatus(ApplicationStatus.RECEIVED);
+            // Updated form is saved
             applicationFormRepository.save(applicationForm);
         }
-
-        return mapEntityToDTO(applicationForm),
+        return mapEntityToDTO(applicationForm);
     }
 }
