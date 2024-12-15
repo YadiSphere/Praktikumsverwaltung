@@ -1,7 +1,5 @@
 package com.internship_management.internship_management.controller;
 
-
-
 import com.internship_management.internship_management.dto.LoginRequestDTO;
 import com.internship_management.internship_management.services.UserService;
 import jakarta.servlet.http.HttpSession;
