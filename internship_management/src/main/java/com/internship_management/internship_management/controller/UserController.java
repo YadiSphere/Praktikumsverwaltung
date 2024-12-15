@@ -4,7 +4,6 @@ package com.internship_management.internship_management.controller;
 import com.internship_management.internship_management.dto.UserDTO;
 import com.internship_management.internship_management.repositories.UserRepository;
 import com.internship_management.internship_management.services.UserService;
-import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

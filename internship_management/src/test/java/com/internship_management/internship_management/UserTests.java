@@ -7,11 +7,15 @@ import com.internship_management.internship_management.enums.UserRole;
 import com.internship_management.internship_management.repositories.UserRepository;
 import com.internship_management.internship_management.services.UserService;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.sql.PreparedStatement;
@@ -85,19 +89,23 @@ class UserTests {
     }
 
     @Test
-    void testUserCreation_UserAlreadyExists() {
+    void testUserCreation_UserAlreadyExists() throws IllegalAccessException {
+        // Arrange: Simuliere einen existierenden Benutzer
         String emailExistingUser = "student@student.htw-berlin.de";
         UserDTO userDTO = new UserDTO();
         userDTO.setEmail(emailExistingUser);
 
+        // Mock das Verhalten des Repositories
         when(userRepository_mock.findByEmail(emailExistingUser)).thenReturn(Optional.of(new User()));
 
-        IllegalStateException exception = assertThrows(IllegalStateException.class, () -> {
-            userController_mock.createUser(userDTO);
-        });
+        // Act: Führe die Methode aus
+        ResponseEntity<?> response = userController_mock.createUser(userDTO);
 
-        assertEquals("User existiert  bereits. Bitte logge dich stattdessen ein, um auf deinen Account zuzugreifen.", exception.getMessage());
+        // Assert: Überprüfe den Statuscode und die Nachricht
+        assertEquals(409, response.getStatusCodeValue());
+        assertEquals("User existiert  bereits. Bitte logge dich stattdessen ein, um auf deinen Account zuzugreifen.", response.getBody());
     }
+
 
     @Test
     void testGetAllUsers_integrationTest() {

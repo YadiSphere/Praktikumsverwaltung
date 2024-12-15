@@ -14,6 +14,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.ResponseEntity;
 
 import java.util.Optional;
@@ -27,14 +28,13 @@ import static org.mockito.Mockito.when;
 
 @WebMvcTest(LoginAndLogoutUserController.class)
 public class LoginAndLogoutUserTests {
-    @Mock
+    @MockBean
     private UserService userService;
 
     @Mock
     private UserRepository userRepository;
 
     @InjectMocks
-
     private LoginAndLogoutUserController loginAndLogoutUserController;
     private HttpSession session;
 
@@ -111,5 +111,4 @@ public class LoginAndLogoutUserTests {
         assertEquals(200, response.getStatusCodeValue());
         assertTrue(response.toString().contains("Abmeldung erfolgreich. Sitzung beendet."));
     }
-
- }
+}
