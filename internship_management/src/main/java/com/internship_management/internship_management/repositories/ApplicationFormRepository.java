@@ -20,5 +20,5 @@ public interface ApplicationFormRepository extends JpaRepository<ApplicationForm
 
     Optional<ApplicationForm> findAllByStatus(Enum applicationStatus);
 
-    ApplicationStatus findStatusById(Long applicationId);
+    ApplicationStatus findStatusByApplicationId(Long applicationId);
 }

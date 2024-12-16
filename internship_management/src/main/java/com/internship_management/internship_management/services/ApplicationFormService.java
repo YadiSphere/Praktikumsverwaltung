@@ -145,7 +145,7 @@ public class ApplicationFormService {
         ApplicationForm applicationForm = mapDTOToEntity(applicationFormDTO);
 
         // Check whether application is flagged
-        if (applicationFormRepository.findStatusById(applicationId) == ApplicationStatus.FLAGGED) {
+        if (applicationFormRepository.findStatusByApplicationId(applicationId) == ApplicationStatus.FLAGGED) {
             // Status changes from 'FLAGGED'
             applicationForm.setStatus(ApplicationStatus.RECEIVED);
             // Updated form is saved
