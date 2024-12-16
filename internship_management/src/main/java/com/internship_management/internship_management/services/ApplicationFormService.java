@@ -119,7 +119,7 @@ public class ApplicationFormService {
 
     @Transactional
     public void deleteApplicationForm(ApplicationForm updatedApplicationForm) {
-        applicationFormRepository.delete(updatedApplicationForm);
+        updatedApplicationForm.setStatus(ApplicationStatus.DELETED);
     }
 
     // Method allows supervisor to see all relevant applications.
