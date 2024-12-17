@@ -6,7 +6,6 @@ import com.internship_management.internship_management.repositories.ApplicationF
 import com.internship_management.internship_management.repositories.UserRepository;
 import com.internship_management.internship_management.services.ApplicationFormService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.support.ApplicationObjectSupport;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -14,7 +13,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -62,7 +60,7 @@ public class ApplicationFormController {
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
             }
             applicationFormService.deleteApplicationForm(updatedApplicationForm);
-            applicationFormDTO = applicationFormService.entityToDTO(updatedApplicationForm);
+            applicationFormDTO = applicationFormService.mapEntityToDTO(updatedApplicationForm);
             URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
                     .path("/{id}")
@@ -104,5 +102,26 @@ public class ApplicationFormController {
             return ResponseEntity.ok(Collections.emptyList());
         }
         return ResponseEntity.ok().contentType(MediaType.APPLICATION_JSON).body(applicationFormDTOS);
+    }
+
+    // Saving edited application form after student adjusted it was flagged by the supervisor
+    @PutMapping("/{id}")
+    public ResponseEntity<ApplicationFormDTO> updateFlaggedApplicationForm(@PathVariable Long applicationId, @RequestBody ApplicationFormDTO applicationFormDTO) {
+        try {
+            applicationFormService.saveEditedApplicationForm(applicationId, applicationFormDTO);
+
+            // Return response entity
+            URI location = ServletUriComponentsBuilder
+                    .fromCurrentRequest()
+                    .path("/{id}")
+                    .buildAndExpand(applicationFormDTO.getApplicationId())
+                    .toUri();
+
+            return ResponseEntity.created(location).body(applicationFormDTO);
+        } catch (IllegalStateException e) {
+            // When application is not found, return 400 bad request
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
+        }
+
     }
 }

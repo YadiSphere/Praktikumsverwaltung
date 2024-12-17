@@ -1,8 +1,6 @@
-package com.internship_management.internship_management.controller;
+package com.internship_management.internship_management;
 
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 class UserControllerTest {
 

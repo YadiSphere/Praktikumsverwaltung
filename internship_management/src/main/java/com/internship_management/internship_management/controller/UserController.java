@@ -52,7 +52,7 @@ public class UserController {
         URI location = ServletUriComponentsBuilder
                 .fromCurrentRequest()
                 .path("/{user_id}")
-                .buildAndExpand(createdUserDTO.getUser_id())
+                .buildAndExpand(createdUserDTO.getUserId())
                 .toUri();
         //If the new user is added to the database, the backend informs the frontend by sending a CREATED HTTP response.
         return ResponseEntity.status(HttpStatus.CREATED).body(createdUserDTO);
