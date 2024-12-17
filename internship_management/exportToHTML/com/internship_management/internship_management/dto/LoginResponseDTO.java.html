@@ -1,0 +1,42 @@
+<html>
+<head>
+<title>LoginResponseDTO.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+LoginResponseDTO.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">dto</span><span class="s2">;</span>
+
+<span class="s3">/* 
+ DTO for login response data. 
+  Contains details of the authenticated user and a success message. 
+ */</span>
+<span class="s0">import </span><span class="s1">lombok</span><span class="s2">.</span><span class="s1">Getter</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">lombok</span><span class="s2">.</span><span class="s1">Setter</span><span class="s2">;</span>
+
+<span class="s1">@Getter</span>
+<span class="s1">@Setter</span>
+<span class="s0">public class </span><span class="s1">LoginResponseDTO </span><span class="s2">{</span>
+
+    <span class="s0">private </span><span class="s1">String email</span><span class="s2">; </span><span class="s3">// The email of the authenticated user</span>
+    <span class="s0">private </span><span class="s1">String role</span><span class="s2">; </span><span class="s3">// The role of the user (e.g., STUDENT, SUPERVISOR)</span>
+    <span class="s0">private </span><span class="s1">String message</span><span class="s2">; </span><span class="s3">// A message indicating successful login</span>
+
+    <span class="s0">public </span><span class="s1">LoginResponseDTO</span><span class="s2">(</span><span class="s1">String email</span><span class="s2">, </span><span class="s1">String role</span><span class="s2">, </span><span class="s1">String message</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">email </span><span class="s2">= </span><span class="s1">email</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">role </span><span class="s2">= </span><span class="s1">role</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">message </span><span class="s2">= </span><span class="s1">message</span><span class="s2">;</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

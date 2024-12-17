@@ -1,0 +1,177 @@
+<html>
+<head>
+<title>ApplicationFormService.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+ApplicationFormService.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">services</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">dto</span><span class="s2">.</span><span class="s1">ApplicationFormDTO</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">entities</span><span class="s2">.</span><span class="s1">ApplicationForm</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">entities</span><span class="s2">.</span><span class="s1">User</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">enums</span><span class="s2">.</span><span class="s1">ApplicationStatus</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">repositories</span><span class="s2">.</span><span class="s1">ApplicationFormRepository</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">repositories</span><span class="s2">.</span><span class="s1">UserRepository</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">beans</span><span class="s2">.</span><span class="s1">factory</span><span class="s2">.</span><span class="s1">annotation</span><span class="s2">.</span><span class="s1">Autowired</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">stereotype</span><span class="s2">.</span><span class="s1">Service</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">transaction</span><span class="s2">.</span><span class="s1">annotation</span><span class="s2">.</span><span class="s1">Transactional</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">List</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">Optional</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">stream</span><span class="s2">.</span><span class="s1">Collectors</span><span class="s2">;</span>
+
+<span class="s1">@Service</span>
+<span class="s0">public class </span><span class="s1">ApplicationFormService </span><span class="s2">{</span>
+
+    <span class="s0">private final </span><span class="s1">ApplicationFormRepository applicationFormRepository</span><span class="s2">;</span>
+    <span class="s0">private final </span><span class="s1">UserRepository userRepository</span><span class="s2">;</span>
+
+    <span class="s1">@Autowired</span>
+    <span class="s0">public </span><span class="s1">ApplicationFormService</span><span class="s2">(</span><span class="s1">ApplicationFormRepository applicationFormRepository</span><span class="s2">, </span><span class="s1">UserRepository userRepository</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">applicationFormRepository </span><span class="s2">= </span><span class="s1">applicationFormRepository</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">userRepository </span><span class="s2">= </span><span class="s1">userRepository</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Transactional</span>
+    <span class="s0">public </span><span class="s1">ApplicationFormDTO saveApplicationForm</span><span class="s2">(</span><span class="s1">ApplicationFormDTO applicationFormDTO</span><span class="s2">, </span><span class="s1">Long user_id</span><span class="s2">){</span>
+
+        <span class="s1">User user </span><span class="s2">= </span><span class="s1">userRepository</span><span class="s2">.</span><span class="s1">findById</span><span class="s2">(</span><span class="s1">user_id</span><span class="s2">)</span>
+                <span class="s2">.</span><span class="s1">orElseThrow</span><span class="s2">(() </span><span class="s1">-&gt; </span><span class="s0">new </span><span class="s1">IllegalArgumentException</span><span class="s2">(</span><span class="s3">&quot;Benutzer nicht gefunden&quot;</span><span class="s2">));</span>
+
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">applicationFormRepository</span><span class="s2">.</span><span class="s1">findByUser_UserId</span><span class="s2">(</span><span class="s1">user_id</span><span class="s2">).</span><span class="s1">isPresent</span><span class="s2">()) {</span>
+            <span class="s0">throw new </span><span class="s1">IllegalStateException</span><span class="s2">(</span><span class="s3">&quot;Ein aktueller Antrag existiert bereits.&quot;</span><span class="s2">);</span>
+        <span class="s2">}</span>
+
+        <span class="s1">ApplicationForm applicationForm </span><span class="s2">= </span><span class="s1">mapDTOToEntity</span><span class="s2">(</span><span class="s1">applicationFormDTO</span><span class="s2">);</span>
+        <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">setStatus</span><span class="s2">(</span><span class="s1">ApplicationStatus</span><span class="s2">.</span><span class="s1">RECEIVED</span><span class="s2">);</span>
+        <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">setUser</span><span class="s2">(</span><span class="s1">user</span><span class="s2">);</span>
+
+        <span class="s1">ApplicationForm savedApplicationForm </span><span class="s2">= </span><span class="s1">applicationFormRepository</span><span class="s2">.</span><span class="s1">save</span><span class="s2">(</span><span class="s1">applicationForm</span><span class="s2">);</span>
+        <span class="s0">return </span><span class="s1">mapEntityToDTO</span><span class="s2">(</span><span class="s1">savedApplicationForm</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">ApplicationForm mapDTOToEntity</span><span class="s2">(</span><span class="s1">ApplicationFormDTO applicationFormDTO</span><span class="s2">) {</span>
+        <span class="s0">return new </span><span class="s1">ApplicationForm</span><span class="s2">(</span>
+                <span class="s1">applicationFormDTO</span><span class="s2">.</span><span class="s1">getFirstName</span><span class="s2">(),</span>
+                <span class="s1">applicationFormDTO</span><span class="s2">.</span><span class="s1">getLastName</span><span class="s2">(),</span>
+                <span class="s1">applicationFormDTO</span><span class="s2">.</span><span class="s1">getMatriculationNumber</span><span class="s2">(),</span>
+                <span class="s1">applicationFormDTO</span><span class="s2">.</span><span class="s1">getBirthDate</span><span class="s2">(),</span>
+                <span class="s1">applicationFormDTO</span><span class="s2">.</span><span class="s1">getAddressStudent</span><span class="s2">(),</span>
+                <span class="s1">applicationFormDTO</span><span class="s2">.</span><span class="s1">getPostalCodeAndCityStudent</span><span class="s2">(),</span>
+                <span class="s1">applicationFormDTO</span><span class="s2">.</span><span class="s1">getPhoneNumberStudent</span><span class="s2">(),</span>
+                <span class="s1">applicationFormDTO</span><span class="s2">.</span><span class="s1">getEmailStudent</span><span class="s2">(),</span>
+                <span class="s1">applicationFormDTO</span><span class="s2">.</span><span class="s1">getSupervisor</span><span class="s2">(),</span>
+                <span class="s1">applicationFormDTO</span><span class="s2">.</span><span class="s1">getSemester</span><span class="s2">(),</span>
+                <span class="s1">applicationFormDTO</span><span class="s2">.</span><span class="s1">getTypeOfSemester</span><span class="s2">(),</span>
+                <span class="s1">applicationFormDTO</span><span class="s2">.</span><span class="s1">getTitleOfPracticalCourses</span><span class="s2">(),</span>
+                <span class="s1">applicationFormDTO</span><span class="s2">.</span><span class="s1">getDeclarationOfCompletePerformanceRecords</span><span class="s2">(),</span>
+                <span class="s1">applicationFormDTO</span><span class="s2">.</span><span class="s1">getMissingPerformanceRecords</span><span class="s2">(),</span>
+                <span class="s1">applicationFormDTO</span><span class="s2">.</span><span class="s1">getApplicationForExceptionalApproval</span><span class="s2">(),</span>
+                <span class="s1">applicationFormDTO</span><span class="s2">.</span><span class="s1">getInternshipCompany</span><span class="s2">(),</span>
+                <span class="s1">applicationFormDTO</span><span class="s2">.</span><span class="s1">getAddressCompany</span><span class="s2">(),</span>
+                <span class="s1">applicationFormDTO</span><span class="s2">.</span><span class="s1">getPostalCodeAndCityCompany</span><span class="s2">(),</span>
+                <span class="s1">applicationFormDTO</span><span class="s2">.</span><span class="s1">getPersonOfContact</span><span class="s2">(),</span>
+                <span class="s1">applicationFormDTO</span><span class="s2">.</span><span class="s1">getPhoneNumberCompany</span><span class="s2">(),</span>
+                <span class="s1">applicationFormDTO</span><span class="s2">.</span><span class="s1">getEmailCompany</span><span class="s2">(),</span>
+                <span class="s1">applicationFormDTO</span><span class="s2">.</span><span class="s1">getBeginningOfInternshipDate</span><span class="s2">(),</span>
+                <span class="s1">applicationFormDTO</span><span class="s2">.</span><span class="s1">getEndOfInternshipDate</span><span class="s2">(),</span>
+                <span class="s1">applicationFormDTO</span><span class="s2">.</span><span class="s1">getEmploymentStructure</span><span class="s2">(),</span>
+                <span class="s1">applicationFormDTO</span><span class="s2">.</span><span class="s1">getHrsPerWeek</span><span class="s2">(),</span>
+                <span class="s1">applicationFormDTO</span><span class="s2">.</span><span class="s1">getFieldOfApplication</span><span class="s2">(),</span>
+                <span class="s1">applicationFormDTO</span><span class="s2">.</span><span class="s1">getScopeOfDuties</span><span class="s2">());</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">ApplicationFormDTO mapEntityToDTO</span><span class="s2">(</span><span class="s1">ApplicationForm applicationForm</span><span class="s2">) {</span>
+        <span class="s0">return new </span><span class="s1">ApplicationFormDTO</span><span class="s2">(</span>
+                <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getApplicationId</span><span class="s2">(),</span>
+                <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getFirstName</span><span class="s2">(),</span>
+                <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getLastName</span><span class="s2">(),</span>
+                <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getMatriculationNumber</span><span class="s2">(),</span>
+                <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getBirthDate</span><span class="s2">(),</span>
+                <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getAddressStudent</span><span class="s2">(),</span>
+                <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getPostalCodeAndCityStudent</span><span class="s2">(),</span>
+                <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getPhoneNumberStudent</span><span class="s2">(),</span>
+                <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getEmailStudent</span><span class="s2">(),</span>
+                <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getSupervisor</span><span class="s2">(),</span>
+                <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getSemester</span><span class="s2">(),</span>
+                <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getTypeOfSemester</span><span class="s2">(),</span>
+                <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getTitleOfPracticalCourses</span><span class="s2">(),</span>
+                <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getDeclarationOfCompletePerformanceRecords</span><span class="s2">(),</span>
+                <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getMissingPerformanceRecords</span><span class="s2">(),</span>
+                <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getApplicationForExceptionalApproval</span><span class="s2">(),</span>
+                <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getInternshipCompany</span><span class="s2">(),</span>
+                <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getAddressCompany</span><span class="s2">(),</span>
+                <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getPostalCodeAndCityCompany</span><span class="s2">(),</span>
+                <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getPersonOfContact</span><span class="s2">(),</span>
+                <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getPhoneNumberCompany</span><span class="s2">(),</span>
+                <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getEmailCompany</span><span class="s2">(),</span>
+                <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getBeginningOfInternshipDate</span><span class="s2">(),</span>
+                <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getEndOfInternshipDate</span><span class="s2">(),</span>
+                <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getEmploymentStructure</span><span class="s2">(),</span>
+                <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getHrsPerWeek</span><span class="s2">(),</span>
+                <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getFieldOfApplication</span><span class="s2">(),</span>
+                <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getScopeOfDuties</span><span class="s2">(),</span>
+                <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getStatus</span><span class="s2">());</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Transactional</span><span class="s2">(</span><span class="s1">readOnly </span><span class="s2">= </span><span class="s0">true</span><span class="s2">)</span>
+    <span class="s0">public </span><span class="s1">ApplicationFormDTO getApplicationFormByUserId</span><span class="s2">(</span><span class="s1">Long user_id</span><span class="s2">){</span>
+        <span class="s1">Optional</span><span class="s2">&lt;</span><span class="s1">ApplicationForm</span><span class="s2">&gt; </span><span class="s1">applicationForm </span><span class="s2">= </span><span class="s1">applicationFormRepository</span><span class="s2">.</span><span class="s1">findByUser_UserId</span><span class="s2">(</span><span class="s1">user_id</span><span class="s2">);</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">isEmpty</span><span class="s2">()) {</span>
+            <span class="s0">return null</span><span class="s2">;</span>
+        <span class="s2">}</span>
+        <span class="s0">return </span><span class="s1">mapEntityToDTO</span><span class="s2">(</span><span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">orElse</span><span class="s2">(</span><span class="s0">null</span><span class="s2">));</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Transactional</span>
+    <span class="s0">public void </span><span class="s1">deleteApplicationForm</span><span class="s2">(</span><span class="s1">ApplicationForm updatedApplicationForm</span><span class="s2">) {</span>
+        <span class="s1">updatedApplicationForm</span><span class="s2">.</span><span class="s1">setStatus</span><span class="s2">(</span><span class="s1">ApplicationStatus</span><span class="s2">.</span><span class="s1">DELETED</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s4">// Method allows supervisor to see all relevant applications.</span>
+    <span class="s4">// Relevant applications have either one of these statuses: received, flagged, declined</span>
+    <span class="s0">public </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">ApplicationFormDTO</span><span class="s2">&gt; </span><span class="s1">getAllApplicationForms</span><span class="s2">(){</span>
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">ApplicationForm</span><span class="s2">&gt; </span><span class="s1">applicationForms </span><span class="s2">= </span><span class="s1">applicationFormRepository</span><span class="s2">.</span><span class="s1">findAll</span><span class="s2">();</span>
+        <span class="s0">return </span><span class="s1">applicationForms</span><span class="s2">.</span><span class="s1">stream</span><span class="s2">()</span>
+                <span class="s2">.</span><span class="s1">filter</span><span class="s2">(</span><span class="s1">applicationForm -&gt; applicationForm</span><span class="s2">.</span><span class="s1">getStatus</span><span class="s2">() == </span><span class="s1">ApplicationStatus</span><span class="s2">.</span><span class="s1">RECEIVED</span>
+                <span class="s2">|| </span><span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getStatus</span><span class="s2">() == </span><span class="s1">ApplicationStatus</span><span class="s2">.</span><span class="s1">FLAGGED</span>
+                <span class="s2">|| </span><span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">getStatus</span><span class="s2">() == </span><span class="s1">ApplicationStatus</span><span class="s2">.</span><span class="s1">DECLINED</span>
+                <span class="s2">)</span>
+                <span class="s2">.</span><span class="s1">map</span><span class="s2">(</span><span class="s1">applicationForm -&gt; mapEntityToDTO</span><span class="s2">(</span><span class="s1">applicationForm</span><span class="s2">))</span>
+                <span class="s2">.</span><span class="s1">collect</span><span class="s2">(</span><span class="s1">Collectors</span><span class="s2">.</span><span class="s1">toList</span><span class="s2">());</span>
+    <span class="s2">}</span>
+
+    <span class="s4">// Allow student to edit form after it was flagged</span>
+    <span class="s0">public </span><span class="s1">ApplicationFormDTO saveEditedApplicationForm</span><span class="s2">(</span><span class="s1">Long applicationId</span><span class="s2">, </span><span class="s1">ApplicationFormDTO applicationFormDTO</span><span class="s2">) {</span>
+        <span class="s4">// Check whether application exists</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">applicationId </span><span class="s2">== </span><span class="s0">null</span><span class="s2">) {</span>
+            <span class="s0">return null</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s1">ApplicationForm applicationForm </span><span class="s2">= </span><span class="s1">mapDTOToEntity</span><span class="s2">(</span><span class="s1">applicationFormDTO</span><span class="s2">);</span>
+
+        <span class="s4">// Check whether application is flagged</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">applicationFormRepository</span><span class="s2">.</span><span class="s1">findStatusByApplicationId</span><span class="s2">(</span><span class="s1">applicationId</span><span class="s2">) == </span><span class="s1">ApplicationStatus</span><span class="s2">.</span><span class="s1">FLAGGED</span><span class="s2">) {</span>
+            <span class="s4">// Status changes from 'FLAGGED'</span>
+            <span class="s1">applicationForm</span><span class="s2">.</span><span class="s1">setStatus</span><span class="s2">(</span><span class="s1">ApplicationStatus</span><span class="s2">.</span><span class="s1">RECEIVED</span><span class="s2">);</span>
+            <span class="s4">// Updated form is saved</span>
+            <span class="s1">applicationFormRepository</span><span class="s2">.</span><span class="s1">save</span><span class="s2">(</span><span class="s1">applicationForm</span><span class="s2">);</span>
+        <span class="s2">}</span>
+        <span class="s0">return </span><span class="s1">mapEntityToDTO</span><span class="s2">(</span><span class="s1">applicationForm</span><span class="s2">);</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>

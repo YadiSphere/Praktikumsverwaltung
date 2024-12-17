@@ -1,0 +1,139 @@
+<html>
+<head>
+<title>UserTests.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #7a7e85;}
+.s4 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+UserTests.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">controller</span><span class="s2">.</span><span class="s1">UserController</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">dto</span><span class="s2">.</span><span class="s1">UserDTO</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">entities</span><span class="s2">.</span><span class="s1">User</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">enums</span><span class="s2">.</span><span class="s1">UserRole</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">repositories</span><span class="s2">.</span><span class="s1">UserRepository</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">services</span><span class="s2">.</span><span class="s1">UserService</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">junit</span><span class="s2">.</span><span class="s1">jupiter</span><span class="s2">.</span><span class="s1">api</span><span class="s2">.</span><span class="s1">Test</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">mockito</span><span class="s2">.</span><span class="s1">InjectMocks</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">mockito</span><span class="s2">.</span><span class="s1">Mock</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">mockito</span><span class="s2">.</span><span class="s1">MockitoAnnotations</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">beans</span><span class="s2">.</span><span class="s1">factory</span><span class="s2">.</span><span class="s1">annotation</span><span class="s2">.</span><span class="s1">Autowired</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">boot</span><span class="s2">.</span><span class="s1">test</span><span class="s2">.</span><span class="s1">context</span><span class="s2">.</span><span class="s1">SpringBootTest</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">test</span><span class="s2">.</span><span class="s1">web</span><span class="s2">.</span><span class="s1">servlet</span><span class="s2">.</span><span class="s1">MockMvc</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">PreparedStatement</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">List</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">Optional</span><span class="s2">;</span>
+
+<span class="s0">import static </span><span class="s1">org</span><span class="s2">.</span><span class="s1">junit</span><span class="s2">.</span><span class="s1">jupiter</span><span class="s2">.</span><span class="s1">api</span><span class="s2">.</span><span class="s1">Assertions</span><span class="s2">.</span><span class="s1">assertEquals</span><span class="s2">;</span>
+<span class="s0">import static </span><span class="s1">org</span><span class="s2">.</span><span class="s1">junit</span><span class="s2">.</span><span class="s1">jupiter</span><span class="s2">.</span><span class="s1">api</span><span class="s2">.</span><span class="s1">Assertions</span><span class="s2">.</span><span class="s1">assertThrows</span><span class="s2">;</span>
+<span class="s0">import static </span><span class="s1">org</span><span class="s2">.</span><span class="s1">mockito</span><span class="s2">.</span><span class="s1">Mockito</span><span class="s2">.</span><span class="s1">when</span><span class="s2">;</span>
+
+<span class="s3">//@WebMvcTest(UserController.class)</span>
+<span class="s1">@SpringBootTest</span>
+<span class="s0">class </span><span class="s1">UserTests </span><span class="s2">{</span>
+    <span class="s1">@Mock</span>
+    <span class="s0">private </span><span class="s1">UserService userService_mock</span><span class="s2">;</span>
+
+    <span class="s1">@InjectMocks</span>
+    <span class="s0">private </span><span class="s1">UserController userController_mock</span><span class="s2">;</span>
+
+    <span class="s1">@Mock</span>
+    <span class="s0">private </span><span class="s1">UserRepository userRepository_mock</span><span class="s2">;</span>
+
+    <span class="s1">@Autowired</span>
+    <span class="s0">private </span><span class="s1">UserService userService</span><span class="s2">;</span>
+
+    <span class="s1">@Autowired</span>
+    <span class="s0">private </span><span class="s1">UserRepository userRepository</span><span class="s2">;</span>
+
+    <span class="s0">private </span><span class="s1">MockMvc mockMvc</span><span class="s2">;</span>
+    <span class="s0">public </span><span class="s1">UserTests</span><span class="s2">() {</span>
+        <span class="s3">// mockMvc = MockMvcBuilders.standaloneSetup(userController).build();</span>
+        <span class="s3">// Initializing Mockito mocks</span>
+        <span class="s1">MockitoAnnotations</span><span class="s2">.</span><span class="s1">openMocks</span><span class="s2">(</span><span class="s0">this</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Test</span>
+    <span class="s0">void </span><span class="s1">testUserCreation</span><span class="s2">() {</span>
+        <span class="s1">User user </span><span class="s2">= </span><span class="s0">new </span><span class="s1">User</span><span class="s2">(</span><span class="s4">&quot;test.student@student.htw-berlin.de&quot;</span><span class="s2">, </span><span class="s4">&quot;password&quot;</span><span class="s2">, </span><span class="s1">UserRole</span><span class="s2">.</span><span class="s1">STUDENT</span><span class="s2">);</span>
+
+        <span class="s1">assertEquals</span><span class="s2">(</span><span class="s4">&quot;test.student@student.htw-berlin.de&quot;</span><span class="s2">, </span><span class="s1">user</span><span class="s2">.</span><span class="s1">getEmail</span><span class="s2">());</span>
+        <span class="s1">assertEquals</span><span class="s2">(</span><span class="s4">&quot;password&quot;</span><span class="s2">, </span><span class="s1">user</span><span class="s2">.</span><span class="s1">getPassword</span><span class="s2">());</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Test</span>
+    <span class="s0">void </span><span class="s1">testUserCreationStudent</span><span class="s2">() {</span>
+        <span class="s1">UserDTO user </span><span class="s2">= </span><span class="s0">new </span><span class="s1">UserDTO</span><span class="s2">(</span><span class="s4">&quot;test.student@student.htw-berlin.de&quot;</span><span class="s2">, </span><span class="s4">&quot;password&quot;</span><span class="s2">);</span>
+
+        <span class="s1">assertEquals</span><span class="s2">(</span><span class="s4">&quot;test.student@student.htw-berlin.de&quot;</span><span class="s2">, </span><span class="s1">user</span><span class="s2">.</span><span class="s1">getEmail</span><span class="s2">());</span>
+        <span class="s1">assertEquals</span><span class="s2">(</span><span class="s4">&quot;password&quot;</span><span class="s2">, </span><span class="s1">user</span><span class="s2">.</span><span class="s1">getPassword</span><span class="s2">());</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Test</span>
+    <span class="s0">void </span><span class="s1">testUserCreationStudentEmail</span><span class="s2">(){</span>
+        <span class="s1">UserDTO user </span><span class="s2">= </span><span class="s0">new </span><span class="s1">UserDTO</span><span class="s2">(</span><span class="s4">&quot;test.student@student.htw-berlin.de&quot;</span><span class="s2">, </span><span class="s4">&quot;password&quot;</span><span class="s2">);</span>
+        <span class="s1">assertEquals</span><span class="s2">(</span><span class="s1">UserRole</span><span class="s2">.</span><span class="s1">STUDENT</span><span class="s2">, </span><span class="s1">user</span><span class="s2">.</span><span class="s1">getUserRole</span><span class="s2">());</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Test</span>
+    <span class="s0">void </span><span class="s1">testUserCreationSupervisorEmail</span><span class="s2">(){</span>
+        <span class="s1">UserDTO user </span><span class="s2">= </span><span class="s0">new </span><span class="s1">UserDTO</span><span class="s2">(</span><span class="s4">&quot;test.student@htw-berlin.de&quot;</span><span class="s2">, </span><span class="s4">&quot;password&quot;</span><span class="s2">);</span>
+        <span class="s1">assertEquals</span><span class="s2">(</span><span class="s1">UserRole</span><span class="s2">.</span><span class="s1">SUPERVISOR</span><span class="s2">, </span><span class="s1">user</span><span class="s2">.</span><span class="s1">getUserRole</span><span class="s2">());</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Test</span>
+    <span class="s0">void </span><span class="s1">testUserCreationInvalidEmail</span><span class="s2">(){</span>
+        <span class="s1">Exception exception </span><span class="s2">= </span><span class="s1">assertThrows</span><span class="s2">(</span><span class="s1">IllegalArgumentException</span><span class="s2">.</span><span class="s0">class</span><span class="s2">, () </span><span class="s1">-&gt; </span><span class="s2">{</span>
+            <span class="s0">new </span><span class="s1">UserDTO</span><span class="s2">(</span><span class="s4">&quot;test@test.de&quot;</span><span class="s2">, </span><span class="s4">&quot;password&quot;</span><span class="s2">);</span>
+        <span class="s2">});</span>
+
+        <span class="s1">assertEquals</span><span class="s2">(</span><span class="s4">&quot;Bitte gib eine gültige HTW-Mailadresse an.&quot;</span><span class="s2">, </span><span class="s1">exception</span><span class="s2">.</span><span class="s1">getMessage</span><span class="s2">());</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Test</span>
+    <span class="s0">void </span><span class="s1">testUserCreation_UserAlreadyExists</span><span class="s2">() {</span>
+        <span class="s1">String emailExistingUser </span><span class="s2">= </span><span class="s4">&quot;student@student.htw-berlin.de&quot;</span><span class="s2">;</span>
+        <span class="s1">UserDTO userDTO </span><span class="s2">= </span><span class="s0">new </span><span class="s1">UserDTO</span><span class="s2">();</span>
+        <span class="s1">userDTO</span><span class="s2">.</span><span class="s1">setEmail</span><span class="s2">(</span><span class="s1">emailExistingUser</span><span class="s2">);</span>
+
+        <span class="s1">when</span><span class="s2">(</span><span class="s1">userRepository_mock</span><span class="s2">.</span><span class="s1">findByEmail</span><span class="s2">(</span><span class="s1">emailExistingUser</span><span class="s2">)).</span><span class="s1">thenReturn</span><span class="s2">(</span><span class="s1">Optional</span><span class="s2">.</span><span class="s1">of</span><span class="s2">(</span><span class="s0">new </span><span class="s1">User</span><span class="s2">()));</span>
+
+        <span class="s1">IllegalStateException exception </span><span class="s2">= </span><span class="s1">assertThrows</span><span class="s2">(</span><span class="s1">IllegalStateException</span><span class="s2">.</span><span class="s0">class</span><span class="s2">, () </span><span class="s1">-&gt; </span><span class="s2">{</span>
+            <span class="s1">userController_mock</span><span class="s2">.</span><span class="s1">createUser</span><span class="s2">(</span><span class="s1">userDTO</span><span class="s2">);</span>
+        <span class="s2">});</span>
+
+        <span class="s1">assertEquals</span><span class="s2">(</span><span class="s4">&quot;User existiert  bereits. Bitte logge dich stattdessen ein, um auf deinen Account zuzugreifen.&quot;</span><span class="s2">, </span><span class="s1">exception</span><span class="s2">.</span><span class="s1">getMessage</span><span class="s2">());</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Test</span>
+    <span class="s0">void </span><span class="s1">testGetAllUsers_integrationTest</span><span class="s2">() {</span>
+        <span class="s1">String user1Email </span><span class="s2">= </span><span class="s4">&quot;student@student.htw-berlin.de&quot;</span><span class="s2">;</span>
+        <span class="s1">String user2Email </span><span class="s2">= </span><span class="s4">&quot;supervisor@htw-berlin.de&quot;</span><span class="s2">;</span>
+
+        <span class="s1">UserDTO user1 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">UserDTO</span><span class="s2">(</span><span class="s1">user1Email</span><span class="s2">, </span><span class="s4">&quot;password&quot;</span><span class="s2">);</span>
+        <span class="s1">UserDTO user2 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">UserDTO</span><span class="s2">(</span><span class="s1">user2Email</span><span class="s2">, </span><span class="s4">&quot;password&quot;</span><span class="s2">);</span>
+        <span class="s1">userService</span><span class="s2">.</span><span class="s1">saveUser</span><span class="s2">(</span><span class="s1">user1</span><span class="s2">);</span>
+        <span class="s1">userService</span><span class="s2">.</span><span class="s1">saveUser</span><span class="s2">(</span><span class="s1">user2</span><span class="s2">);</span>
+        <span class="s3">//userService.saveUser(userService.mapUserToDTO(user2));</span>
+
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">UserDTO</span><span class="s2">&gt; </span><span class="s1">userDTOs </span><span class="s2">= </span><span class="s1">userService</span><span class="s2">.</span><span class="s1">getAllUsers</span><span class="s2">();</span>
+
+        <span class="s1">assertEquals</span><span class="s2">(</span><span class="s1">user1Email</span><span class="s2">, </span><span class="s1">user1</span><span class="s2">.</span><span class="s1">getEmail</span><span class="s2">(), </span><span class="s4">&quot;Email addresses match.&quot;</span><span class="s2">);</span>
+        <span class="s1">assertEquals</span><span class="s2">(</span><span class="s1">user2Email</span><span class="s2">, </span><span class="s1">user2</span><span class="s2">.</span><span class="s1">getEmail</span><span class="s2">(), </span><span class="s4">&quot;Email addresses match.&quot;</span><span class="s2">);</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>

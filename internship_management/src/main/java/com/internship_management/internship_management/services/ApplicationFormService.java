@@ -69,7 +69,7 @@ public class ApplicationFormService {
                 applicationFormDTO.getEmailCompany(),
                 applicationFormDTO.getBeginningOfInternshipDate(),
                 applicationFormDTO.getEndOfInternshipDate(),
-                applicationFormDTO.getWorkMode(),
+                applicationFormDTO.getEmploymentStructure(),
                 applicationFormDTO.getHrsPerWeek(),
                 applicationFormDTO.getFieldOfApplication(),
                 applicationFormDTO.getScopeOfDuties());
@@ -101,7 +101,7 @@ public class ApplicationFormService {
                 applicationForm.getEmailCompany(),
                 applicationForm.getBeginningOfInternshipDate(),
                 applicationForm.getEndOfInternshipDate(),
-                applicationForm.getWorkMode(),
+                applicationForm.getEmploymentStructure(),
                 applicationForm.getHrsPerWeek(),
                 applicationForm.getFieldOfApplication(),
                 applicationForm.getScopeOfDuties(),

@@ -105,7 +105,7 @@ public class ApplicationFormController {
     }
 
     // Saving edited application form after student adjusted it was flagged by the supervisor
-    @PutMapping("/{id}")
+    @PutMapping("/{applicationId}")
     public ResponseEntity<ApplicationFormDTO> updateFlaggedApplicationForm(@PathVariable Long applicationId, @RequestBody ApplicationFormDTO applicationFormDTO) {
         try {
             applicationFormService.saveEditedApplicationForm(applicationId, applicationFormDTO);
@@ -113,7 +113,7 @@ public class ApplicationFormController {
             // Return response entity
             URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
-                    .path("/{id}")
+                    .path("/{applicationId}")
                     .buildAndExpand(applicationFormDTO.getApplicationId())
                     .toUri();
 
@@ -122,6 +122,5 @@ public class ApplicationFormController {
             // When application is not found, return 400 bad request
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
         }
-
     }
 }

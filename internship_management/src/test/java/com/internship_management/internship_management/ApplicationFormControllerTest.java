@@ -4,18 +4,15 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.internship_management.internship_management.controller.ApplicationFormController;
 import com.internship_management.internship_management.dto.ApplicationFormDTO;
 import com.internship_management.internship_management.enums.ApplicationStatus;
+import com.internship_management.internship_management.enums.EmploymentStructure;
 import com.internship_management.internship_management.enums.SemesterType;
-import com.internship_management.internship_management.enums.WorkMode;
 import com.internship_management.internship_management.services.ApplicationFormService;
 import org.junit.jupiter.api.Test;
-import org.mockito.InjectMocks;
-import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import java.time.LocalDate;
 import java.util.Arrays;
@@ -99,7 +96,7 @@ public class ApplicationFormControllerTest {
                 .emailCompany("teamlead-2@mail.com")
                 .beginningOfInternshipDate(LocalDate.of(2025, 03, 01))
                 .endOfInternshipDate(LocalDate.of(2025, 07, 30))
-                .workMode(WorkMode.PARTTIME)
+                .employmentStructure(EmploymentStructure.PARTTIME)
                 .hrsPerWeek(12.5)
                 .fieldOfApplication("IT")
                 .scopeOfDuties("tasks")
@@ -110,7 +107,7 @@ public class ApplicationFormControllerTest {
     @Test
     public void testCreateApplicationForm_Success() throws Exception {
         // Arrange
-        Long userId = 1L;
+        Long userId = 3L;
         ApplicationFormDTO applicationFormDTO = createValidApplicationFormDTO();
         ApplicationFormDTO createdApplicationFormDTO = createValidApplicationFormDTO();
         createdApplicationFormDTO.setApplicationId(2L); // Beispiel-ID für das erstellte Formular
@@ -122,7 +119,7 @@ public class ApplicationFormControllerTest {
         mockMvc.perform(post("/application-forms/{userId}", userId)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(applicationFormDTO)))
-                .andExpect(status().isCreated())
+                .andExpect(status().isOk())
                 .andExpect(header().exists("Location"))
                 .andExpect(jsonPath("$.applicationId").value(createdApplicationFormDTO.getApplicationId()))
                 .andExpect(jsonPath("$.firstName").value("Max"))

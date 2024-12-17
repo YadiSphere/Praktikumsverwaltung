@@ -1,0 +1,2296 @@
+<html>
+<head>
+<title>shelved.patch</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #bcbec4;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+shelved.patch</font>
+</center></td></tr></table>
+<pre><span class="s0">Index: ../untitled/internship_management/src/main/java/com/internship_management/internship_management/dto/LoginResponseDTO.java 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;UTF-8 
+=================================================================== 
+diff --git a/../untitled/internship_management/src/main/java/com/internship_management/internship_management/dto/LoginResponseDTO.java b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/dto/LoginResponseDTO.java 
+new file mode 100644 
+--- /dev/null   (date 1733855811531) 
++++ b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/dto/LoginResponseDTO.java (date 1733855811531) 
+@@ -0,0 +1,23 @@ 
++package com.internship_management.internship_management.dto; 
++ 
++/* 
++ DTO for login response data. 
++  Contains details of the authenticated user and a success message. 
++ */ 
++import lombok.Getter; 
++import lombok.Setter; 
++ 
++@Getter 
++@Setter 
++public class LoginResponseDTO { 
++ 
++    private String email; // The email of the authenticated user 
++    private String role; // The role of the user (e.g., STUDENT, SUPERVISOR) 
++    private String message; // A message indicating successful login 
++ 
++    public LoginResponseDTO(String email, String role, String message) { 
++        this.email = email; 
++        this.role = role; 
++        this.message = message; 
++    } 
++} 
+\ No newline at end of file 
+Index: ../untitled/internship_management/src/main/java/com/internship_management/internship_management/dto/LoginRequestDTO.java 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;UTF-8 
+=================================================================== 
+diff --git a/../untitled/internship_management/src/main/java/com/internship_management/internship_management/dto/LoginRequestDTO.java b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/dto/LoginRequestDTO.java 
+new file mode 100644 
+--- /dev/null   (date 1733855811531) 
++++ b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/dto/LoginRequestDTO.java  (date 1733855811531) 
+@@ -0,0 +1,36 @@ 
++package com.internship_management.internship_management.dto; 
++ 
++/* 
++  DTO for login request data. 
++ Contains the user's email and password fields. 
++ */ 
++import lombok.Getter; 
++import lombok.Setter; 
++ 
++@Setter 
++@Getter 
++ 
++public class LoginRequestDTO { 
++ 
++ 
++    private String email; // The user's email address 
++    private String password; //The user's password 
++ 
++    public LoginRequestDTO() { 
++    } 
++ 
++    public LoginRequestDTO(String email, String password) { 
++        this.email = email; 
++        this.password = password; 
++    } 
++ 
++    @Override 
++    public String toString() { 
++        return &quot;LoginDTO{&quot; + 
++                &quot;email='&quot; + email + '\'' + 
++                &quot;, password='&quot; + password + '\'' + 
++                '}'; 
++    } 
++ 
++ 
++} 
+Index: ../untitled/internship_management/src/main/java/com/internship_management/internship_management/dto/ApplicationFormDTO.java 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;UTF-8 
+=================================================================== 
+diff --git a/../untitled/internship_management/src/main/java/com/internship_management/internship_management/dto/ApplicationFormDTO.java b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/dto/ApplicationFormDTO.java 
+new file mode 100644 
+--- /dev/null   (date 1733943489020) 
++++ b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/dto/ApplicationFormDTO.java   (date 1733943489020) 
+@@ -0,0 +1,56 @@ 
++package com.internship_management.internship_management.dto; 
++ 
++import com.internship_management.internship_management.enums.ApplicationStatus; 
++import com.internship_management.internship_management.enums.SemesterType; 
++import com.internship_management.internship_management.enums.WorkMode; 
++import jakarta.persistence.Enumerated; 
++import lombok.AllArgsConstructor; 
++import lombok.Builder; 
++import lombok.Data; 
++import lombok.NoArgsConstructor; 
++ 
++import java.time.LocalDate; 
++ 
++ 
++@Data 
++@Builder 
++@AllArgsConstructor 
++@NoArgsConstructor 
++public class ApplicationFormDTO { 
++ 
++    private Long applicationId; 
++ 
++    private String firstName; 
++    private String lastName; 
++    private String matriculationNumber; 
++    private LocalDate birthDate; 
++    private String addressStudent; 
++    private String postalCodeAndCityStudent; 
++    private String phoneNumberStudent; 
++    private String emailStudent; 
++    private String supervisor; 
++    private Integer semester; 
++    @Enumerated 
++    private SemesterType typeOfSemester; // Enum: SUMMER or WINTER 
++    private String titleOfPracticalCourses; 
++    private Boolean declarationOfCompletePerformanceRecords; 
++    private String missingPerformanceRecords; 
++    private Boolean applicationForExceptionalApproval; 
++    private String internshipCompany; 
++    private String addressCompany; 
++    private String postalCodeAndCityCompany; 
++    private String personOfContact; 
++    private String phoneNumberCompany; 
++    private String emailCompany; 
++    private LocalDate beginningOfInternshipDate; 
++    private LocalDate endOfInternshipDate; 
++    @Enumerated 
++    private WorkMode workMode; 
++    private Double hrsPerWeek; 
++    private String fieldOfApplication; 
++    private String scopeOfDuties; 
++ 
++    @Enumerated 
++    private ApplicationStatus status; 
++ 
++} 
+Index: ../untitled/internship_management/src/main/java/com/internship_management/internship_management/dto/UserDTO.java 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;UTF-8 
+=================================================================== 
+diff --git a/../untitled/internship_management/src/main/java/com/internship_management/internship_management/dto/UserDTO.java b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/dto/UserDTO.java 
+new file mode 100644 
+--- /dev/null   (date 1733576318721) 
++++ b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/dto/UserDTO.java  (date 1733576318721) 
+@@ -0,0 +1,47 @@ 
++package com.internship_management.internship_management.dto; 
++ 
++import com.internship_management.internship_management.enums.UserRole; 
++import jakarta.persistence.EnumType; 
++import jakarta.persistence.Enumerated; 
++import jakarta.validation.constraints.Email; 
++import jakarta.validation.constraints.NotBlank; 
++import lombok.Getter; 
++import lombok.Setter; 
++ 
++@Getter 
++@Setter 
++public class UserDTO { 
++    Long user_id; 
++ 
++    @NotBlank 
++    @Email 
++    private String email; 
++ 
++    @NotBlank 
++    private String password; 
++ 
++    @Enumerated(EnumType.STRING) 
++    private UserRole userRole; 
++ 
++    public UserDTO(String email, String password){ 
++        this.email = email; 
++        this.password = password; 
++        this.userRole = determineUserRole(this.email); 
++    } 
++ 
++    public UserRole determineUserRole(String email) throws IllegalArgumentException { 
++        /* Roles are automatically assigned based on email address. The system automatically does this to avoid users assigning themselves incorrectly. 
++        If the email address has the HTW's student email format, the role STUDENT is assigned; otherwise, they become a SUPERVISOR.*/ 
++        if (email.contains(&quot;student.htw-berlin&quot;)) { 
++            return UserRole.STUDENT; 
++        } 
++        else if (email.contains(&quot;@htw-berlin&quot;)) { 
++            return UserRole.SUPERVISOR; 
++        } 
++        else { 
++            // Usage of HTW address is enforced, because without one the roles can't be automatically assigned. 
++            throw new IllegalArgumentException(&quot;Bitte gib eine gültige HTW-Mailadresse an.&quot;); 
++        } 
++    } 
++} 
++ 
+Index: ../untitled/internship_management/src/main/java/com/internship_management/internship_management/entities/User.java 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;UTF-8 
+=================================================================== 
+diff --git a/../untitled/internship_management/src/main/java/com/internship_management/internship_management/entities/User.java b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/entities/User.java 
+new file mode 100644 
+--- /dev/null   (date 1733860314590) 
++++ b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/entities/User.java    (date 1733860314590) 
+@@ -0,0 +1,51 @@ 
++package com.internship_management.internship_management.entities; 
++ 
++ 
++import com.internship_management.internship_management.enums.UserRole; 
++import jakarta.persistence.*; 
++import lombok.Getter; 
++import lombok.NoArgsConstructor; 
++import lombok.Setter; 
++ 
++@Entity 
++@Getter 
++@Setter 
++@Table(name = &quot;user_accounts&quot;) 
++@NoArgsConstructor 
++public class User { 
++ 
++    //Primary Key solution: ID gets allocated automatically counting up from 1. 
++    @Id 
++    @SequenceGenerator( 
++            name = &quot;user_Id&quot;, 
++            sequenceName = &quot;user_sequence&quot;, 
++            allocationSize = 1 
++    ) 
++    @GeneratedValue( 
++            strategy = GenerationType.SEQUENCE, 
++            generator = &quot;user_Id&quot; 
++    ) 
++ 
++    private Long userId; 
++    private String email; 
++    private String password; 
++    @Enumerated(EnumType.STRING) 
++    private UserRole role; 
++ 
++    public User(String email, String password, UserRole role) { 
++        this.email = email; 
++        this.password = password; 
++        this.role = role; 
++    } 
++ 
++    // Constructor for mapping UserDTO to User in the service layer. 
++    public User(Long userId, String email, String password, UserRole role) { 
++        this.userId = userId; 
++        this.email = email; 
++        this.password = password; 
++        this.role = role; 
++    } 
++ 
++} 
++ 
++ 
+Index: ../untitled/internship_management/src/main/java/com/internship_management/internship_management/entities/ApplicationForm.java 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;UTF-8 
+=================================================================== 
+diff --git a/../untitled/internship_management/src/main/java/com/internship_management/internship_management/entities/ApplicationForm.java b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/entities/ApplicationForm.java 
+new file mode 100644 
+--- /dev/null   (date 1733943488954) 
++++ b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/entities/ApplicationForm.java (date 1733943488954) 
+@@ -0,0 +1,146 @@ 
++package com.internship_management.internship_management.entities; 
++import com.internship_management.internship_management.enums.ApplicationStatus; 
++import com.internship_management.internship_management.enums.SemesterType; 
++import com.internship_management.internship_management.enums.WorkMode; 
++import jakarta.persistence.*; 
++import lombok.*; 
++ 
++import java.time.LocalDate; 
++import java.time.temporal.ChronoUnit; 
++ 
++@Setter 
++@Getter 
++@NoArgsConstructor 
++@Entity 
++@Table(name = &quot;internship_application&quot;) 
++public class ApplicationForm { 
++ 
++    @Id 
++    @SequenceGenerator( 
++            name = &quot;application_id&quot;, 
++            sequenceName = &quot;application_sequence&quot;, 
++            allocationSize = 1 
++    ) 
++ 
++    @GeneratedValue( 
++            strategy = GenerationType.SEQUENCE, 
++            generator = &quot;application_sequence&quot; 
++    ) 
++ 
++    private Long applicationId; 
++ 
++    @OneToOne 
++    @JoinColumn(name = &quot;user_id&quot;, unique = true) 
++    private User user; 
++ 
++    private String firstName; 
++    private String lastName; 
++    private String matriculationNumber; 
++    private LocalDate birthDate; 
++    private String addressStudent; 
++    private String postalCodeAndCityStudent; 
++    private String phoneNumberStudent; 
++    private String emailStudent; 
++    private String supervisor; 
++    private Integer semester; 
++ 
++    @Enumerated(EnumType.STRING) 
++    private SemesterType typeOfSemester; //Enum: SUMMER or WINTER 
++ 
++    private String titleOfPracticalCourses; 
++    private Boolean declarationOfCompletePerformanceRecords; 
++    private String missingPerformanceRecords; 
++    private Boolean applicationForExceptionalApproval; 
++    private String internshipCompany; 
++    private String addressCompany; 
++    private String postalCodeAndCityCompany; 
++    private String personOfContact; 
++    private String phoneNumberCompany; 
++    private String emailCompany; 
++    private LocalDate beginningOfInternshipDate; 
++    private LocalDate endOfInternshipDate; 
++    @Transient 
++    private Long weeks = getWeeks(); 
++    @Enumerated 
++    private WorkMode workMode; 
++    private Double hrsPerWeek; 
++    private String fieldOfApplication; 
++    private String scopeOfDuties; 
++ 
++    @Enumerated(EnumType.STRING) 
++    private ApplicationStatus status; 
++ 
++    public ApplicationForm(String firstName, 
++                           String lastName, 
++                           String matriculationNumber, 
++                           LocalDate birthDate, 
++                           String addressStudent, 
++                           String postalCodeAndCityStudent, 
++                           String phoneNumberStudent, 
++                           String emailStudent, 
++                           String supervisor, 
++                           Integer semester, 
++                           SemesterType typeOfSemester, 
++                           String titleOfPracticalCourses, 
++                           Boolean declarationOfCompletePerformanceRecords, 
++                           String missingPerformanceRecords, 
++                           Boolean applicationForExceptionalApproval, 
++                           String internshipCompany, 
++                           String addressCompany, 
++                           String postalCodeAndCityCompany, 
++                           String personOfContact, 
++                           String phoneNumberCompany, 
++                           String emailCompany, 
++                           LocalDate beginningOfInternshipDate, 
++                           LocalDate endOfInternshipDate, 
++                           WorkMode workMode, 
++                           Double hrsPerWeek, 
++                           String fieldOfApplication, 
++                           String scopeOfDuties) { 
++ 
++        this.firstName = firstName; 
++        this.lastName = lastName; 
++        this.matriculationNumber = matriculationNumber; 
++        this.birthDate = birthDate; 
++        this.addressStudent = addressStudent; 
++        this.postalCodeAndCityStudent = postalCodeAndCityStudent; 
++        this.phoneNumberStudent = phoneNumberStudent; 
++        this.emailStudent = emailStudent; 
++        this.supervisor = supervisor; 
++        this.semester = semester; 
++        this.typeOfSemester = typeOfSemester; 
++        this.titleOfPracticalCourses = titleOfPracticalCourses; 
++        this.declarationOfCompletePerformanceRecords = declarationOfCompletePerformanceRecords; 
++        this.missingPerformanceRecords = missingPerformanceRecords; 
++        this.applicationForExceptionalApproval = applicationForExceptionalApproval; 
++        this.internshipCompany = internshipCompany; 
++        this.addressCompany = addressCompany; 
++        this.postalCodeAndCityCompany = postalCodeAndCityCompany; 
++        this.personOfContact = personOfContact; 
++        this.phoneNumberCompany = phoneNumberCompany; 
++        this.emailCompany = emailCompany; 
++        this.beginningOfInternshipDate = beginningOfInternshipDate; 
++        this.endOfInternshipDate = endOfInternshipDate; 
++        this.weeks = getWeeks(); 
++        this.workMode = workMode; 
++        this.hrsPerWeek = hrsPerWeek; 
++        this.fieldOfApplication = fieldOfApplication; 
++        this.scopeOfDuties = scopeOfDuties; 
++    } 
++ 
++ 
++    public long getWeeks() { 
++        if (beginningOfInternshipDate != null &amp;&amp; endOfInternshipDate != null) { 
++            long weeks = ChronoUnit.WEEKS.between(beginningOfInternshipDate, endOfInternshipDate); 
++ 
++            long daysRemainder = ChronoUnit.DAYS.between(beginningOfInternshipDate, endOfInternshipDate) % 7; 
++            if (daysRemainder &gt; 0) { 
++                weeks++; 
++            } 
++            return weeks; 
++        } else { 
++            return 0; 
++        } 
++    } 
++ 
++} 
+Index: ../untitled/internship_management/src/main/java/com/internship_management/internship_management/enums/WorkMode.java 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;UTF-8 
+=================================================================== 
+diff --git a/../untitled/internship_management/src/main/java/com/internship_management/internship_management/enums/WorkMode.java b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/enums/WorkMode.java 
+new file mode 100644 
+--- /dev/null   (date 1733943489032) 
++++ b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/enums/WorkMode.java   (date 1733943489032) 
+@@ -0,0 +1,6 @@ 
++package com.internship_management.internship_management.enums; 
++ 
++public enum WorkMode { 
++    FULLTIME, 
++    PARTTIME 
++} 
+Index: ../untitled/internship_management/src/main/java/com/internship_management/internship_management/enums/UserRole.java 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;UTF-8 
+=================================================================== 
+diff --git a/../untitled/internship_management/src/main/java/com/internship_management/internship_management/enums/UserRole.java b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/enums/UserRole.java 
+new file mode 100644 
+--- /dev/null   (date 1733576318721) 
++++ b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/enums/UserRole.java   (date 1733576318721) 
+@@ -0,0 +1,6 @@ 
++package com.internship_management.internship_management.enums; 
++ 
++public enum UserRole { 
++        STUDENT,        // hands in internship applications 
++        SUPERVISOR,     // accepts/denies internship applications, usually a HTW professor 
++} 
+Index: ../untitled/internship_management/src/main/java/com/internship_management/internship_management/enums/ApplicationStatus.java 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;UTF-8 
+=================================================================== 
+diff --git a/../untitled/internship_management/src/main/java/com/internship_management/internship_management/enums/ApplicationStatus.java b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/enums/ApplicationStatus.java 
+new file mode 100644 
+--- /dev/null   (date 1733857101273) 
++++ b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/enums/ApplicationStatus.java  (date 1733857101273) 
+@@ -0,0 +1,10 @@ 
++package com.internship_management.internship_management.enums; 
++ 
++public enum ApplicationStatus { 
++    RECEIVED,       //eingegangen 
++    IN_PROGRESS,    //in Bearbeitung 
++    ACCEPTED,       //angenommen 
++    DECLINED,       //abgelehnt 
++    FLAGGED,      //bemängelt 
++    DELETED         //gelöscht 
++} 
+Index: ../untitled/internship_management/src/main/java/com/internship_management/internship_management/enums/SemesterType.java 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;UTF-8 
+=================================================================== 
+diff --git a/../untitled/internship_management/src/main/java/com/internship_management/internship_management/enums/SemesterType.java b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/enums/SemesterType.java 
+new file mode 100644 
+--- /dev/null   (date 1733160753933) 
++++ b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/enums/SemesterType.java   (date 1733160753933) 
+@@ -0,0 +1,6 @@ 
++package com.internship_management.internship_management.enums; 
++ 
++public enum SemesterType { 
++    SUMMER, 
++    WINTER 
++} 
+Index: ../untitled/internship_management/src/main/java/com/internship_management/internship_management/controller/LoginAndLogoutUserController.java 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;UTF-8 
+=================================================================== 
+diff --git a/../untitled/internship_management/src/main/java/com/internship_management/internship_management/controller/LoginAndLogoutUserController.java b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/controller/LoginAndLogoutUserController.java 
+new file mode 100644 
+--- /dev/null   (date 1733950846374) 
++++ b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/controller/LoginAndLogoutUserController.java  (date 1733950846374) 
+@@ -0,0 +1,71 @@ 
++package com.internship_management.internship_management.controller; 
++ 
++ 
++ 
++import com.internship_management.internship_management.dto.LoginRequestDTO; 
++import com.internship_management.internship_management.services.UserService; 
++import jakarta.servlet.http.HttpSession; 
++import org.springframework.beans.factory.annotation.Autowired; 
++import org.springframework.http.HttpStatus; 
++import org.springframework.http.ResponseEntity; 
++import org.springframework.web.bind.annotation.*; 
++ 
++@RestController 
++@RequestMapping(&quot;/auth&quot;) 
++public class LoginAndLogoutUserController { 
++ 
++    private final UserService userService; 
++ 
++    @Autowired 
++    public LoginAndLogoutUserController(UserService userService) { 
++        this.userService = userService; 
++    } 
++ 
++    /** 
++     * Handles login requests. 
++     * Checks the user's email and password, assigns a role, and returns a success message. 
++     * 
++     * @param loginRequestDTO contains the user's email and password. 
++     * @param session the HttpSession object to store session data. 
++     * @return a success message with the assigned role or an error message if login fails. 
++     */ 
++    @PostMapping(&quot;/login&quot;) 
++    public ResponseEntity&lt;?&gt; loginUser(@RequestBody LoginRequestDTO loginRequestDTO, HttpSession session) { 
++        try { 
++            String message = userService.login(loginRequestDTO, session); 
++            String role = (String) session.getAttribute(&quot;userRole&quot;); 
++            return ResponseEntity.ok(message + &quot; Rolle zugewiesen: &quot; + role); 
++        } catch (IllegalArgumentException e) { 
++            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage()); 
++        } 
++    } 
++ 
++    /** 
++     * Gets the details of the currently logged-in user. 
++     * 
++     * @param session the HttpSession containing user session data. 
++     * @return the user's email and role if logged in. 
++     */ 
++    @GetMapping(&quot;/currentUser&quot;) 
++    public ResponseEntity&lt;?&gt; getCurrentUser(HttpSession session) { 
++        String userEmail = (String) session.getAttribute(&quot;userEmail&quot;); 
++        String userRole = (String) session.getAttribute(&quot;userRole&quot;); 
++ 
++        if (userEmail == null || userRole == null) { 
++            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(&quot;Kein Benutzer ist eingeloggt.&quot;); 
++        } 
++        return ResponseEntity.ok(&quot;Eingeloggt als: &quot; + userEmail + &quot;, Rolle: &quot; + userRole); 
++    } 
++ 
++    /** 
++     * Logs out the user by clearing their session data. 
++     * 
++     * @param session the HttpSession to invalidate. 
++     * @return a message confirming the logout. 
++     */ 
++    @PostMapping(&quot;/logout&quot;) 
++    public ResponseEntity&lt;?&gt; logoutUser(HttpSession session) { 
++        userService.logout(session); 
++        return ResponseEntity.ok(&quot;Abmeldung erfolgreich. Sitzung beendet.&quot;); 
++    } 
++} 
+Index: ../untitled/internship_management/src/main/java/com/internship_management/internship_management/controller/ApplicationFormController.java 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;UTF-8 
+=================================================================== 
+diff --git a/../untitled/internship_management/src/main/java/com/internship_management/internship_management/controller/ApplicationFormController.java b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/controller/ApplicationFormController.java 
+new file mode 100644 
+--- /dev/null   (date 1733951403017) 
++++ b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/controller/ApplicationFormController.java (date 1733951403017) 
+@@ -0,0 +1,98 @@ 
++package com.internship_management.internship_management.controller; 
++ 
++import com.internship_management.internship_management.dto.ApplicationFormDTO; 
++import com.internship_management.internship_management.entities.ApplicationForm; 
++import com.internship_management.internship_management.repositories.ApplicationFormRepository; 
++import com.internship_management.internship_management.repositories.UserRepository; 
++import com.internship_management.internship_management.services.ApplicationFormService; 
++import org.springframework.beans.factory.annotation.Autowired; 
++import org.springframework.http.HttpStatus; 
++import org.springframework.http.ResponseEntity; 
++import org.springframework.web.bind.annotation.*; 
++import org.springframework.web.servlet.support.ServletUriComponentsBuilder; 
++ 
++import java.net.URI; 
++ 
++@RestController 
++@RequestMapping(path=&quot;/application-forms&quot;) 
++public class ApplicationFormController { 
++ 
++    private final ApplicationFormService applicationFormService; 
++    private final ApplicationFormRepository applicationFormRepository; 
++ 
++ 
++    @Autowired 
++    public ApplicationFormController(ApplicationFormService applicationFormService, ApplicationFormRepository applicationFormRepository, UserRepository userRepository) { 
++        this.applicationFormService = applicationFormService; 
++        this.applicationFormRepository = applicationFormRepository; 
++    } 
++ 
++    @PostMapping(&quot;/{userId}&quot;) 
++    public ResponseEntity&lt;ApplicationFormDTO&gt; createApplicationForm(@RequestBody ApplicationFormDTO applicationFormDTO, @PathVariable Long userId) { 
++ 
++       try { 
++            ApplicationFormDTO createdApplicationFormDTO = applicationFormService.saveApplicationForm(applicationFormDTO, userId); 
++            URI location = ServletUriComponentsBuilder 
++                   .fromCurrentRequest() 
++                   .path(&quot;/{id}&quot;) 
++                   .buildAndExpand(createdApplicationFormDTO.getApplicationId()) 
++                   .toUri(); 
++ 
++           // Erfolgreiche Antwort zurückgeben 
++           return ResponseEntity.created(location).body(createdApplicationFormDTO); 
++       } catch (IllegalStateException e) { 
++           // Fehlerbehandlung, wenn bereits ein Antrag existiert 
++           return ResponseEntity.status(HttpStatus.CONFLICT).body(applicationFormDTO); 
++       } catch (IllegalArgumentException e) { 
++           // Fehlerbehandlung, wenn der Benutzer nicht gefunden wurde 
++           return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO); 
++       } 
++   } 
++ 
++ 
++    @DeleteMapping(&quot;/{id}&quot;) 
++    public ResponseEntity&lt;ApplicationFormDTO&gt; deleteApplicationForm(@PathVariable Long id, @RequestParam Long userId) { 
++        ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByUserId(userId); 
++        try { 
++            ApplicationForm updatedApplicationForm = applicationFormRepository.findByApplicationId(id); 
++            if (updatedApplicationForm == null) { 
++                // Return BAD_REQUEST if the application form is not found 
++                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO); 
++            } 
++            applicationFormService.deleteApplicationForm(updatedApplicationForm); 
++            applicationFormDTO = applicationFormService.entityToDTO(updatedApplicationForm); 
++            URI location = ServletUriComponentsBuilder 
++                    .fromCurrentRequest() 
++                    .path(&quot;/{id}&quot;) 
++                    .buildAndExpand(applicationFormDTO.getApplicationId()) 
++                    .toUri(); 
++            return ResponseEntity.created(location).body(applicationFormDTO); 
++        } catch (IllegalStateException e) { 
++            // Error handling when the user is not found 
++            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO); 
++        } 
++    } 
++ 
++ 
++    @GetMapping(&quot;/user/{userId}&quot;) 
++   // MIT LARA besprechen: Explizite Nutzer-ID im Request? 
++   // assuming that the User ID is handed down from the frontend 
++   public ResponseEntity&lt;ApplicationFormDTO&gt; getMyApplicationForm(@PathVariable Long userId) { 
++       ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByUserId(userId); 
++ 
++       // check whether form is valid 
++       if (applicationFormDTO == null) { 
++           return ResponseEntity.status(HttpStatus.NOT_FOUND).build(); 
++       } 
++ 
++       // Return a response entity with HTTP status 200 (okay) and set the location header to the application form's ID. 
++       // Include the created applicationFormDTO in the response body. 
++       URI location = ServletUriComponentsBuilder 
++               .fromCurrentRequest() 
++               .path(&quot;/{id}&quot;) 
++               .buildAndExpand(applicationFormDTO.getApplicationId()) 
++               .toUri(); 
++       return ResponseEntity.created(location).body(applicationFormDTO); 
++    } 
++ 
++} 
+Index: ../untitled/internship_management/src/main/java/com/internship_management/internship_management/repositories/UserRepository.java 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;UTF-8 
+=================================================================== 
+diff --git a/../untitled/internship_management/src/main/java/com/internship_management/internship_management/repositories/UserRepository.java b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/repositories/UserRepository.java 
+new file mode 100644 
+--- /dev/null   (date 1733859683956) 
++++ b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/repositories/UserRepository.java  (date 1733859683956) 
+@@ -0,0 +1,20 @@ 
++package com.internship_management.internship_management.repositories; 
++ 
++ 
++import com.internship_management.internship_management.entities.User; 
++import org.springframework.data.jpa.repository.JpaRepository; 
++import org.springframework.stereotype.Repository; 
++ 
++import java.util.Optional; 
++ 
++// This interface represents the data access layer of the user management. It connects the service layer with the database, enabling the storing of new users there. 
++ 
++@Repository 
++public interface UserRepository extends JpaRepository&lt;User, Long&gt; { 
++    // This operation enables the search for a specific email in the database to prevent the storage of an already existing user (see UserController class). 
++    Optional&lt;User&gt; findByEmail(String email); 
++ 
++    Optional&lt;User&gt; findById(Long userId); 
++ 
++} 
++ 
+Index: ../untitled/internship_management/src/main/java/com/internship_management/internship_management/services/ApplicationFormService.java 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;UTF-8 
+=================================================================== 
+diff --git a/../untitled/internship_management/src/main/java/com/internship_management/internship_management/services/ApplicationFormService.java b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/services/ApplicationFormService.java 
+new file mode 100644 
+--- /dev/null   (date 1733944775791) 
++++ b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/services/ApplicationFormService.java  (date 1733944775791) 
+@@ -0,0 +1,137 @@ 
++package com.internship_management.internship_management.services; 
++ 
++import com.internship_management.internship_management.dto.ApplicationFormDTO; 
++import com.internship_management.internship_management.entities.ApplicationForm; 
++import com.internship_management.internship_management.entities.User; 
++import com.internship_management.internship_management.enums.ApplicationStatus; 
++import com.internship_management.internship_management.repositories.ApplicationFormRepository; 
++import com.internship_management.internship_management.repositories.UserRepository; 
++import org.springframework.beans.factory.annotation.Autowired; 
++import org.springframework.stereotype.Service; 
++import org.springframework.transaction.annotation.Transactional; 
++ 
++import java.util.List; 
++import java.util.Optional; 
++import java.util.stream.Collectors; 
++ 
++@Service 
++public class ApplicationFormService { 
++ 
++    private final ApplicationFormRepository applicationFormRepository; 
++    private final UserRepository userRepository; 
++ 
++    @Autowired 
++    public ApplicationFormService(ApplicationFormRepository applicationFormRepository, UserRepository userRepository) { 
++        this.applicationFormRepository = applicationFormRepository; 
++        this.userRepository = userRepository; 
++    } 
++ 
++    @Transactional 
++    public ApplicationFormDTO saveApplicationForm(ApplicationFormDTO applicationFormDTO, Long user_id){ 
++ 
++        User user = userRepository.findById(user_id) 
++                .orElseThrow(() -&gt; new IllegalArgumentException(&quot;Benutzer nicht gefunden&quot;)); 
++ 
++        if (applicationFormRepository.findByUser_UserId(user_id).isPresent()) { 
++            throw new IllegalStateException(&quot;Ein aktueller Antrag existiert bereits.&quot;); 
++        } 
++ 
++        ApplicationForm applicationForm = mapDTOToEntity(applicationFormDTO); 
++        applicationForm.setStatus(ApplicationStatus.RECEIVED); 
++        applicationForm.setUser(user); 
++ 
++        ApplicationForm savedApplicationForm = applicationFormRepository.save(applicationForm); 
++        return entityToDTO(savedApplicationForm); 
++    } 
++ 
++    public ApplicationForm mapDTOToEntity(ApplicationFormDTO applicationFormDTO) { 
++        return new ApplicationForm( 
++                applicationFormDTO.getFirstName(), 
++                applicationFormDTO.getLastName(), 
++                applicationFormDTO.getMatriculationNumber(), 
++                applicationFormDTO.getBirthDate(), 
++                applicationFormDTO.getAddressStudent(), 
++                applicationFormDTO.getPostalCodeAndCityStudent(), 
++                applicationFormDTO.getPhoneNumberStudent(), 
++                applicationFormDTO.getEmailStudent(), 
++                applicationFormDTO.getSupervisor(), 
++                applicationFormDTO.getSemester(), 
++                applicationFormDTO.getTypeOfSemester(), 
++                applicationFormDTO.getTitleOfPracticalCourses(), 
++                applicationFormDTO.getDeclarationOfCompletePerformanceRecords(), 
++                applicationFormDTO.getMissingPerformanceRecords(), 
++                applicationFormDTO.getApplicationForExceptionalApproval(), 
++                applicationFormDTO.getInternshipCompany(), 
++                applicationFormDTO.getAddressCompany(), 
++                applicationFormDTO.getPostalCodeAndCityCompany(), 
++                applicationFormDTO.getPersonOfContact(), 
++                applicationFormDTO.getPhoneNumberCompany(), 
++                applicationFormDTO.getEmailCompany(), 
++                applicationFormDTO.getBeginningOfInternshipDate(), 
++                applicationFormDTO.getEndOfInternshipDate(), 
++                applicationFormDTO.getWorkMode(), 
++                applicationFormDTO.getHrsPerWeek(), 
++                applicationFormDTO.getFieldOfApplication(), 
++                applicationFormDTO.getScopeOfDuties()); 
++    } 
++ 
++    public ApplicationFormDTO entityToDTO(ApplicationForm applicationForm) { 
++        return new ApplicationFormDTO( 
++                applicationForm.getApplicationId(), 
++                applicationForm.getFirstName(), 
++                applicationForm.getLastName(), 
++                applicationForm.getMatriculationNumber(), 
++                applicationForm.getBirthDate(), 
++                applicationForm.getAddressStudent(), 
++                applicationForm.getPostalCodeAndCityStudent(), 
++                applicationForm.getPhoneNumberStudent(), 
++                applicationForm.getEmailStudent(), 
++                applicationForm.getSupervisor(), 
++                applicationForm.getSemester(), 
++                applicationForm.getTypeOfSemester(), 
++                applicationForm.getTitleOfPracticalCourses(), 
++                applicationForm.getDeclarationOfCompletePerformanceRecords(), 
++                applicationForm.getMissingPerformanceRecords(), 
++                applicationForm.getApplicationForExceptionalApproval(), 
++                applicationForm.getInternshipCompany(), 
++                applicationForm.getAddressCompany(), 
++                applicationForm.getPostalCodeAndCityCompany(), 
++                applicationForm.getPersonOfContact(), 
++                applicationForm.getPhoneNumberCompany(), 
++                applicationForm.getEmailCompany(), 
++                applicationForm.getBeginningOfInternshipDate(), 
++                applicationForm.getEndOfInternshipDate(), 
++                applicationForm.getWorkMode(), 
++                applicationForm.getHrsPerWeek(), 
++                applicationForm.getFieldOfApplication(), 
++                applicationForm.getScopeOfDuties(), 
++                applicationForm.getStatus()); 
++    } 
++ 
++    @Transactional(readOnly = true) 
++    public ApplicationFormDTO getApplicationFormByUserId(Long user_id){ 
++        Optional&lt;ApplicationForm&gt; applicationForm = applicationFormRepository.findByUser_UserId(user_id); 
++        if (applicationForm.isEmpty()) { 
++            return null; 
++        } 
++        return entityToDTO(applicationForm.orElse(null)); 
++    } 
++ 
++    @Transactional 
++    public void deleteApplicationForm(ApplicationForm updatedApplicationForm) { 
++        applicationFormRepository.delete(updatedApplicationForm); 
++    } 
++ 
++    // Method allows supervisor to see all relevant applications. 
++    // Relevant applications have either one of these statuses: received, flagged, declined 
++    public List&lt;ApplicationFormDTO&gt; getAllApplicationForms(){ 
++        List&lt;ApplicationForm&gt; applicationForms = applicationFormRepository.findAll(); 
++        return applicationForms.stream() 
++                .filter(applicationForm -&gt; applicationForm.getStatus() == ApplicationStatus.RECEIVED 
++                || applicationForm.getStatus() == ApplicationStatus.FLAGGED 
++                || applicationForm.getStatus() == ApplicationStatus.DECLINED 
++                ) 
++                .map(applicationForm -&gt; entityToDTO(applicationForm)) 
++                .collect(Collectors.toList()); 
++    } 
++} 
+Index: ../untitled/internship_management/src/main/java/com/internship_management/internship_management/services/UserService.java 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;UTF-8 
+=================================================================== 
+diff --git a/../untitled/internship_management/src/main/java/com/internship_management/internship_management/services/UserService.java b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/services/UserService.java 
+new file mode 100644 
+--- /dev/null   (date 1733860314606) 
++++ b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/services/UserService.java (date 1733860314606) 
+@@ -0,0 +1,150 @@ 
++package com.internship_management.internship_management.services; 
++ 
++import com.internship_management.internship_management.dto.LoginRequestDTO; 
++import com.internship_management.internship_management.dto.LoginResponseDTO; 
++import com.internship_management.internship_management.entities.User; 
++ 
++import com.internship_management.internship_management.dto.UserDTO; 
++import com.internship_management.internship_management.enums.UserRole; 
++import com.internship_management.internship_management.repositories.UserRepository; 
++import jakarta.servlet.http.HttpSession; 
++import jakarta.validation.Valid; 
++import org.springframework.beans.factory.annotation.Autowired; 
++import org.springframework.stereotype.Service; 
++ 
++import java.util.List; 
++import java.util.Optional; 
++import java.util.stream.Collectors; 
++ 
++/* This class represents the service layer of user management and handles the actual User entity objects. It is able to map a DTO to an entity and vice versa. 
++It's wired into the data access layer because it needs to be able to store new users in the database via UserRepository.*/ 
++ 
++@Service 
++public class UserService { 
++ 
++    private final UserRepository userRepository; 
++ 
++    @Autowired 
++    public UserService(UserRepository userRepository) { 
++        this.userRepository = userRepository; 
++    } 
++ 
++    // Convert User to User DTO. 
++    private UserDTO mapUserToDTO(User user){ 
++        UserDTO userDTO = new UserDTO(user.getEmail(), user.getPassword()); 
++        userDTO.setUser_id(user.getUserId()); 
++        userDTO.setUserRole(user.getRole()); 
++        return userDTO; 
++    } 
++ 
++    // Convert User DTO to User. 
++    private User mapDtoToEntity(UserDTO userDTO){ 
++        return new User(userDTO.getEmail(), userDTO.getPassword(), userDTO.getUserRole()); 
++    } 
++ 
++    public List&lt;UserDTO&gt; getAllUsers() { 
++        return userRepository.findAll().stream() 
++                .map(this::mapUserToDTO) 
++                .collect(Collectors.toList()); 
++    }; 
++ 
++    // Method saves a user object to the database and returns a DTO object to the controller layer. 
++    // If the user's email already exists, the user can't be saved to the database again. 
++    public UserDTO saveUser(@Valid UserDTO userDTO) { 
++        User user = mapDtoToEntity(userDTO); 
++        User savedUser = userRepository.save(user); 
++        return mapUserToDTO(savedUser); 
++    } 
++ 
++    /** 
++     * Handles user login. 
++     * Checks email and password, assigns a role, and saves session data. 
++     * 
++     * @param loginRequestDTO contains the user's email and password. 
++     * @param session the HttpSession object to store session data. 
++     * @return a message confirming login success. 
++     */ 
++    public String login(LoginRequestDTO loginRequestDTO, HttpSession session) { 
++        LoginResponseDTO response = authenticateUser(loginRequestDTO); 
++        createSession(session, response); 
++        return &quot;Erfolgreich eingeloggt! Die Sitzung wird hergestellt für: &quot; + response.getEmail(); 
++    } 
++ 
++    /** 
++     * Checks if the user's email and password are correct. 
++     * Dynamically assigns a role based on the email. 
++     * 
++     * @param loginRequestDTO contains the user's email and password. 
++     * @return LoginResponseDTO with user details. 
++     * @throws IllegalArgumentException if login fails. 
++     */ 
++    public LoginResponseDTO authenticateUser(LoginRequestDTO loginRequestDTO) { 
++        Optional&lt;User&gt; userOptional = userRepository.findByEmail(loginRequestDTO.getEmail()); 
++ 
++        if (userOptional.isPresent()) { 
++            User user = userOptional.get(); 
++ 
++            // Check if the password is correct 
++            if (user.getPassword().equals(loginRequestDTO.getPassword())) { 
++                // Assign a role based on the email address 
++                UserRole role = determineUserRole(user.getEmail()); 
++                user.setRole(role); 
++ 
++                return new LoginResponseDTO( 
++                        user.getEmail(), 
++                        role.name(), 
++                        &quot;Login erfolgreich!&quot; 
++                ); 
++            } else { 
++                throw new IllegalArgumentException(&quot;Ungültiges Passwort.&quot;); 
++            } 
++        } else { 
++            throw new IllegalArgumentException(&quot;Benutzer existiert nicht.&quot;); 
++        } 
++    } 
++ 
++    /** 
++     * Saves the user's email and role in the session. 
++     * 
++     * @param session the HttpSession object. 
++     * @param response contains the user's email and role. 
++     */ 
++    public void createSession(HttpSession session, LoginResponseDTO response) { 
++        session.setAttribute(&quot;userEmail&quot;, response.getEmail()); 
++        session.setAttribute(&quot;userRole&quot;, response.getRole()); 
++    } 
++ 
++    /** 
++     * Assigns a role based on the user's email address. 
++     * 
++     * - Emails with &quot;student.htw-berlin&quot; get the STUDENT role. 
++     * - Emails with &quot;@htw-berlin&quot; (but not &quot;student&quot;) get the SUPERVISOR role. 
++     * 
++     * @param email the user's email address. 
++     * @return the assigned UserRole. 
++     * @throws IllegalArgumentException if the email does not match the expected pattern. 
++     */ 
++    private UserRole determineUserRole(String email) { 
++        if (email.contains(&quot;student.htw-berlin&quot;)) { 
++            return UserRole.STUDENT; 
++        } else if (email.contains(&quot;@htw-berlin&quot;)) { 
++            return UserRole.SUPERVISOR; 
++        } else { 
++            throw new IllegalArgumentException(&quot;Bitte gib eine gültige HTW-Mailadresse an.&quot;); 
++        } 
++    } 
++ 
++    /** 
++     * Logs out the user by invalidating their session. 
++     * 
++     * @param session the HttpSession object to invalidate. 
++     */ 
++    public void logout(HttpSession session) { 
++        if (session != null) { 
++            session.invalidate(); 
++        } 
++    } 
++ 
++ 
++} 
++ 
+Index: ../untitled/internship_management/src/main/java/com/internship_management/internship_management/controller/UserController.java 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;UTF-8 
+=================================================================== 
+diff --git a/../untitled/internship_management/src/main/java/com/internship_management/internship_management/controller/UserController.java b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/controller/UserController.java 
+new file mode 100644 
+--- /dev/null   (date 1733947414582) 
++++ b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/controller/UserController.java    (date 1733947414582) 
+@@ -0,0 +1,74 @@ 
++package com.internship_management.internship_management.controller; 
++ 
++ 
++import com.internship_management.internship_management.dto.UserDTO; 
++import com.internship_management.internship_management.repositories.UserRepository; 
++import com.internship_management.internship_management.services.UserService; 
++import jakarta.validation.Valid; 
++import org.springframework.beans.factory.annotation.Autowired; 
++import org.springframework.http.HttpStatus; 
++import org.springframework.http.ResponseEntity; 
++import org.springframework.web.bind.annotation.*; 
++import org.springframework.web.servlet.support.ServletUriComponentsBuilder; 
++ 
++import java.net.URI; 
++import java.util.List; 
++ 
++/* After new users complete the signup part in the frontend, the HTTP request as well as their information (email, password) 
++come into the backend through this controller layer for the user management.*/ 
++ 
++@RestController 
++@RequestMapping(&quot;/users&quot;) 
++public class UserController { 
++ 
++    private final UserRepository userRepository; 
++    private final UserService userService; 
++ 
++    /* This method handles HTTP POST requests for /registration. To save new users, POST request for path /registration is called on. 
++    The request's content gets automatically tranformed into a UserDTO object. This object is handed over to the JpaRepository and saved to the database table 
++    where we store the users.*/ 
++    @PostMapping(&quot;/registration&quot;) 
++    public ResponseEntity&lt;?&gt; createUser(@Valid @RequestBody UserDTO userDTO) throws IllegalAccessException { 
++        /* If the user's email address doesn't already exist in database, the new user will be assumed to be unregistered up until now and their information 
++        (email, password) will be saved to the database via the service layer by calling on that layer's saveUser() method and passing the DTO into it.*/ 
++        if(!userAlreadyExists(userDTO.getEmail())) { 
++            UserDTO createdUserDTO = userService.saveUser(userDTO); 
++            URI location = ServletUriComponentsBuilder 
++                    .fromCurrentRequest() 
++                    .path(&quot;/{user_id}&quot;) 
++                    .buildAndExpand(createdUserDTO.getUser_id()) 
++                    .toUri(); 
++            //If the new user is added to the database, the backend informs the frontend by sending a CREATED HTTP response. 
++            return ResponseEntity.status(HttpStatus.CREATED).body(createdUserDTO); 
++        } 
++        //Otherwise, it sends a CONFLICT response. 
++        else { 
++            return ResponseEntity.status(HttpStatus.CONFLICT) 
++                    .body(&quot;User existiert  bereits. Bitte logge dich stattdessen ein, um auf deinen Account zuzugreifen.&quot;); 
++        } 
++    } 
++ 
++    // Check, whether the user already exists in the database by checking for duplicate email addresses before saving new user to the database. 
++    public boolean userAlreadyExists(String email) { 
++        return userRepository.findByEmail(email).isPresent(); 
++    } 
++ 
++    @Autowired 
++    public UserController(UserService userService, UserRepository userRepository) { 
++        this.userService = userService; 
++        this.userRepository = userRepository; 
++    } 
++ 
++    // Method returns the existing users. 
++    @GetMapping 
++    public ResponseEntity&lt;List&lt;UserDTO&gt;&gt; getUsers() { 
++        List&lt;UserDTO&gt; users = userService.getAllUsers(); 
++        if(users.isEmpty()){ 
++            return ResponseEntity.status(HttpStatus.NO_CONTENT).build(); 
++        } 
++        return ResponseEntity.status(HttpStatus.OK).body(users); 
++    } 
++ 
++} 
++ 
++ 
+Index: ../untitled/internship_management/src/main/java/com/internship_management/internship_management/InternshipManagementApplication.java 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;UTF-8 
+=================================================================== 
+diff --git a/../untitled/internship_management/src/main/java/com/internship_management/internship_management/InternshipManagementApplication.java b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/InternshipManagementApplication.java 
+new file mode 100644 
+--- /dev/null   (date 1733946361171) 
++++ b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/InternshipManagementApplication.java  (date 1733946361171) 
+@@ -0,0 +1,14 @@ 
++package com.internship_management.internship_management; 
++ 
++import org.springframework.boot.SpringApplication; 
++import org.springframework.boot.autoconfigure.SpringBootApplication; 
++ 
++ 
++@SpringBootApplication 
++public class InternshipManagementApplication { 
++ 
++   public static void main(String[] args) { 
++       SpringApplication.run(InternshipManagementApplication.class, args); 
++   } 
++ 
++} 
+Index: ../untitled/internship_management/src/main/java/com/internship_management/internship_management/repositories/ApplicationFormRepository.java 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;UTF-8 
+=================================================================== 
+diff --git a/../untitled/internship_management/src/main/java/com/internship_management/internship_management/repositories/ApplicationFormRepository.java b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/repositories/ApplicationFormRepository.java 
+new file mode 100644 
+--- /dev/null   (date 1733943488942) 
++++ b/../untitled/internship_management/src/main/java/com/internship_management/internship_management/repositories/ApplicationFormRepository.java   (date 1733943488942) 
+@@ -0,0 +1,22 @@ 
++package com.internship_management.internship_management.repositories; 
++ 
++import com.internship_management.internship_management.entities.ApplicationForm; 
++import jakarta.transaction.Transactional; 
++import org.springframework.data.jpa.repository.JpaRepository; 
++import org.springframework.stereotype.Repository; 
++ 
++import java.util.Optional; 
++ 
++ 
++ 
++@Repository 
++public interface ApplicationFormRepository extends JpaRepository&lt;ApplicationForm, Long&gt; { 
++ 
++    ApplicationForm findByApplicationId(Long applicationId); 
++ 
++    @Transactional 
++    Optional&lt;ApplicationForm&gt; findByUser_UserId(Long userId); 
++ 
++    Optional&lt;ApplicationForm&gt; findAllByStatus(Enum applicationStatus); 
++ 
++} 
+Index: ../untitled/internship_management/.gitattributes 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;UTF-8 
+=================================================================== 
+diff --git a/../untitled/internship_management/.gitattributes b/../untitled/internship_management/.gitattributes 
+new file mode 100644 
+--- /dev/null   (date 1731845823861) 
++++ b/../untitled/internship_management/.gitattributes  (date 1731845823861) 
+@@ -0,0 +1,2 @@ 
++/mvnw text eol=lf 
++*.cmd text eol=crlf 
+Index: ../untitled/internship_management/src/main/resources/application.properties 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;ISO-8859-1 
+=================================================================== 
+diff --git a/../untitled/internship_management/src/main/resources/application.properties b/../untitled/internship_management/src/main/resources/application.properties 
+new file mode 100644 
+--- /dev/null   (date 1733947454260) 
++++ b/../untitled/internship_management/src/main/resources/application.properties   (date 1733947454260) 
+@@ -0,0 +1,10 @@ 
++spring.application.name=internship_management 
++spring.datasource.url=jdbc:postgresql://psql.f4.htw-berlin.de:5432/praktikumsantrag 
++spring.datasource.username=s0592899 
++spring.datasource.password=Ostsee:123!?? 
++spring.jpa.hibernate.ddl-auto=update 
++spring.jpa.show-sql=true 
++spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect 
++spring.jpa.properties.hibernate.format_sql=true 
++server.servlet.context-path=/api 
++management.endpoints.web.exposure.include=* 
+Index: ../untitled/internship_management/.gitignore 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;UTF-8 
+=================================================================== 
+diff --git a/../untitled/internship_management/.gitignore b/../untitled/internship_management/.gitignore 
+new file mode 100644 
+--- /dev/null   (date 1731845823861) 
++++ b/../untitled/internship_management/.gitignore  (date 1731845823861) 
+@@ -0,0 +1,33 @@ 
++HELP.md 
++target/ 
++!.mvn/wrapper/maven-wrapper.jar 
++!**/src/main/**/target/ 
++!**/src/test/**/target/ 
++ 
++### STS ### 
++.apt_generated 
++.classpath 
++.factorypath 
++.project 
++.settings 
++.springBeans 
++.sts4-cache 
++ 
++### IntelliJ IDEA ### 
++.idea 
++*.iws 
++*.iml 
++*.ipr 
++ 
++### NetBeans ### 
++/nbproject/private/ 
++/nbbuild/ 
++/dist/ 
++/nbdist/ 
++/.nb-gradle/ 
++build/ 
++!**/src/main/**/build/ 
++!**/src/test/**/build/ 
++ 
++### VS Code ### 
++.vscode/ 
+Index: ../untitled/internship_management/http-request.http 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;UTF-8 
+=================================================================== 
+diff --git a/../untitled/internship_management/http-request.http b/../untitled/internship_management/http-request.http 
+new file mode 100644 
+--- /dev/null   (date 1733950862101) 
++++ b/../untitled/internship_management/http-request.http   (date 1733950862101) 
+@@ -0,0 +1,46 @@ 
++ 
++POST http://localhost:8080/api/application-forms/2 
++Content-Type: application/json 
++ 
++    { 
++  &quot;firstName&quot;: &quot;John&quot;, 
++  &quot;lastName&quot;: &quot;Doe&quot;, 
++  &quot;matriculationNumber&quot;: &quot;123456&quot;, 
++  &quot;birthDate&quot;: &quot;2000-01-01&quot;, 
++  &quot;addressStudent&quot;: &quot;Example Street 1&quot;, 
++  &quot;postalCodeAndCityStudent&quot;: &quot;12345 Berlin&quot;, 
++  &quot;phoneNumberStudent&quot;: &quot;+49 123 4567890&quot;, 
++  &quot;emailStudent&quot;: &quot;john.doe@student.htw-berlin.de&quot;, 
++  &quot;supervisor&quot;: &quot;Prof. Schmidt&quot;, 
++  &quot;semester&quot;: 5, 
++  &quot;typeOfSemester&quot;: &quot;WINTER&quot;, 
++  &quot;titleOfPracticalCourses&quot;: &quot;Advanced Java Programming&quot;, 
++  &quot;declarationOfCompletePerformanceRecords&quot;: true, 
++  &quot;missingPerformanceRecords&quot;: &quot;None&quot;, 
++  &quot;applicationForExceptionalApproval&quot;: false, 
++  &quot;internshipCompany&quot;: &quot;TechCorp GmbH&quot;, 
++  &quot;addressCompany&quot;: &quot;Innovation Alley 3&quot;, 
++  &quot;postalCodeAndCityCompany&quot;: &quot;56789 Hamburg&quot;, 
++  &quot;personOfContact&quot;: &quot;Anna Müller&quot;, 
++  &quot;phoneNumberCompany&quot;: &quot;+49 321 9876543&quot;, 
++  &quot;emailCompany&quot;: &quot;contact@techcorp.de&quot;, 
++  &quot;beginningOfInternshipDate&quot;: &quot;2025-02-01&quot;, 
++  &quot;endOfInternshipDate&quot;: &quot;2025-07-31&quot;, 
++  &quot;workMode&quot;: &quot;FULLTIME&quot;, 
++  &quot;hrsPerWeek&quot;: 40.0, 
++  &quot;fieldOfApplication&quot;: &quot;Software Development&quot;, 
++  &quot;scopeOfDuties&quot;: &quot;Backend development and database management&quot; 
++ 
++ 
++} 
++ 
++### 
++ 
++DELETE http://localhost:8080/api/application-forms/1?userId=2 
++Content-Type: application/json 
++ 
++### 
++POST http://localhost:8080/api/auth/login 
++Content-Type: application/json 
++ 
++ 
+Index: ../untitled/internship_management/src/main/java/target/classes/application.properties 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;ISO-8859-1 
+=================================================================== 
+diff --git a/../untitled/internship_management/src/main/java/target/classes/application.properties b/../untitled/internship_management/src/main/java/target/classes/application.properties 
+new file mode 100644 
+--- /dev/null   (date 1732534848005) 
++++ b/../untitled/internship_management/src/main/java/target/classes/application.properties (date 1732534848005) 
+@@ -0,0 +1,8 @@ 
++spring.application.name=internship_management 
++spring.datasource.url=jdbc:postgresql://localhost:5432/application_form 
++spring.datasource.username=sophia 
++spring.datasource.password=hallo 
++spring.jpa.hibernate.ddl-auto=create-drop 
++spring.jpa.show-sql=true 
++spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect 
++spring.jpa.properties.hibernate.format_sql=true 
+Index: ../untitled/internship_management/mvnw.cmd 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;UTF-8 
+=================================================================== 
+diff --git a/../untitled/internship_management/mvnw.cmd b/../untitled/internship_management/mvnw.cmd 
+new file mode 100644 
+--- /dev/null   (date 1731845823863) 
++++ b/../untitled/internship_management/mvnw.cmd    (date 1731845823863) 
+@@ -0,0 +1,149 @@ 
++&lt;# : batch portion 
++@REM ---------------------------------------------------------------------------- 
++@REM Licensed to the Apache Software Foundation (ASF) under one 
++@REM or more contributor license agreements.  See the NOTICE file 
++@REM distributed with this work for additional information 
++@REM regarding copyright ownership.  The ASF licenses this file 
++@REM to you under the Apache License, Version 2.0 (the 
++@REM &quot;License&quot;); you may not use this file except in compliance 
++@REM with the License.  You may obtain a copy of the License at 
++@REM 
++@REM    http://www.apache.org/licenses/LICENSE-2.0 
++@REM 
++@REM Unless required by applicable law or agreed to in writing, 
++@REM software distributed under the License is distributed on an 
++@REM &quot;AS IS&quot; BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY 
++@REM KIND, either express or implied.  See the License for the 
++@REM specific language governing permissions and limitations 
++@REM under the License. 
++@REM ---------------------------------------------------------------------------- 
++ 
++@REM ---------------------------------------------------------------------------- 
++@REM Apache Maven Wrapper startup batch script, version 3.3.2 
++@REM 
++@REM Optional ENV vars 
++@REM   MVNW_REPOURL - repo url base for downloading maven distribution 
++@REM   MVNW_USERNAME/MVNW_PASSWORD - user and password for downloading maven 
++@REM   MVNW_VERBOSE - true: enable verbose log; others: silence the output 
++@REM ---------------------------------------------------------------------------- 
++ 
++@IF &quot;%__MVNW_ARG0_NAME__%&quot;==&quot;&quot; (SET __MVNW_ARG0_NAME__=%~nx0) 
++@SET __MVNW_CMD__= 
++@SET __MVNW_ERROR__= 
++@SET __MVNW_PSMODULEP_SAVE=%PSModulePath% 
++@SET PSModulePath= 
++@FOR /F &quot;usebackq tokens=1* delims==&quot; %%A IN (`powershell -noprofile &quot;&amp; {$scriptDir='%~dp0'; $script='%__MVNW_ARG0_NAME__%'; icm -ScriptBlock ([Scriptblock]::Create((Get-Content -Raw '%~f0'))) -NoNewScope}&quot;`) DO @( 
++  IF &quot;%%A&quot;==&quot;MVN_CMD&quot; (set __MVNW_CMD__=%%B) ELSE IF &quot;%%B&quot;==&quot;&quot; (echo %%A) ELSE (echo %%A=%%B) 
++) 
++@SET PSModulePath=%__MVNW_PSMODULEP_SAVE% 
++@SET __MVNW_PSMODULEP_SAVE= 
++@SET __MVNW_ARG0_NAME__= 
++@SET MVNW_USERNAME= 
++@SET MVNW_PASSWORD= 
++@IF NOT &quot;%__MVNW_CMD__%&quot;==&quot;&quot; (%__MVNW_CMD__% %*) 
++@echo Cannot start maven from wrapper &gt;&amp;2 &amp;&amp; exit /b 1 
++@GOTO :EOF 
++: end batch / begin powershell #&gt; 
++ 
++$ErrorActionPreference = &quot;Stop&quot; 
++if ($env:MVNW_VERBOSE -eq &quot;true&quot;) { 
++  $VerbosePreference = &quot;Continue&quot; 
++} 
++ 
++# calculate distributionUrl, requires .mvn/wrapper/maven-wrapper.properties 
++$distributionUrl = (Get-Content -Raw &quot;$scriptDir/.mvn/wrapper/maven-wrapper.properties&quot; | ConvertFrom-StringData).distributionUrl 
++if (!$distributionUrl) { 
++  Write-Error &quot;cannot read distributionUrl property in $scriptDir/.mvn/wrapper/maven-wrapper.properties&quot; 
++} 
++ 
++switch -wildcard -casesensitive ( $($distributionUrl -replace '^.*/','') ) { 
++  &quot;maven-mvnd-*&quot; { 
++    $USE_MVND = $true 
++    $distributionUrl = $distributionUrl -replace '-bin\.[^.]*$',&quot;-windows-amd64.zip&quot; 
++    $MVN_CMD = &quot;mvnd.cmd&quot; 
++    break 
++  } 
++  default { 
++    $USE_MVND = $false 
++    $MVN_CMD = $script -replace '^mvnw','mvn' 
++    break 
++  } 
++} 
++ 
++# apply MVNW_REPOURL and calculate MAVEN_HOME 
++# maven home pattern: ~/.m2/wrapper/dists/{apache-maven-&lt;version&gt;,maven-mvnd-&lt;version&gt;-&lt;platform&gt;}/&lt;hash&gt; 
++if ($env:MVNW_REPOURL) { 
++  $MVNW_REPO_PATTERN = if ($USE_MVND) { &quot;/org/apache/maven/&quot; } else { &quot;/maven/mvnd/&quot; } 
++  $distributionUrl = &quot;$env:MVNW_REPOURL$MVNW_REPO_PATTERN$($distributionUrl -replace '^.*'+$MVNW_REPO_PATTERN,'')&quot; 
++} 
++$distributionUrlName = $distributionUrl -replace '^.*/','' 
++$distributionUrlNameMain = $distributionUrlName -replace '\.[^.]*$','' -replace '-bin$','' 
++$MAVEN_HOME_PARENT = &quot;$HOME/.m2/wrapper/dists/$distributionUrlNameMain&quot; 
++if ($env:MAVEN_USER_HOME) { 
++  $MAVEN_HOME_PARENT = &quot;$env:MAVEN_USER_HOME/wrapper/dists/$distributionUrlNameMain&quot; 
++} 
++$MAVEN_HOME_NAME = ([System.Security.Cryptography.MD5]::Create().ComputeHash([byte[]][char[]]$distributionUrl) | ForEach-Object {$_.ToString(&quot;x2&quot;)}) -join '' 
++$MAVEN_HOME = &quot;$MAVEN_HOME_PARENT/$MAVEN_HOME_NAME&quot; 
++ 
++if (Test-Path -Path &quot;$MAVEN_HOME&quot; -PathType Container) { 
++  Write-Verbose &quot;found existing MAVEN_HOME at $MAVEN_HOME&quot; 
++  Write-Output &quot;MVN_CMD=$MAVEN_HOME/bin/$MVN_CMD&quot; 
++  exit $? 
++} 
++ 
++if (! $distributionUrlNameMain -or ($distributionUrlName -eq $distributionUrlNameMain)) { 
++  Write-Error &quot;distributionUrl is not valid, must end with *-bin.zip, but found $distributionUrl&quot; 
++} 
++ 
++# prepare tmp dir 
++$TMP_DOWNLOAD_DIR_HOLDER = New-TemporaryFile 
++$TMP_DOWNLOAD_DIR = New-Item -Itemtype Directory -Path &quot;$TMP_DOWNLOAD_DIR_HOLDER.dir&quot; 
++$TMP_DOWNLOAD_DIR_HOLDER.Delete() | Out-Null 
++trap { 
++  if ($TMP_DOWNLOAD_DIR.Exists) { 
++    try { Remove-Item $TMP_DOWNLOAD_DIR -Recurse -Force | Out-Null } 
++    catch { Write-Warning &quot;Cannot remove $TMP_DOWNLOAD_DIR&quot; } 
++  } 
++} 
++ 
++New-Item -Itemtype Directory -Path &quot;$MAVEN_HOME_PARENT&quot; -Force | Out-Null 
++ 
++# Download and Install Apache Maven 
++Write-Verbose &quot;Couldn't find MAVEN_HOME, downloading and installing it ...&quot; 
++Write-Verbose &quot;Downloading from: $distributionUrl&quot; 
++Write-Verbose &quot;Downloading to: $TMP_DOWNLOAD_DIR/$distributionUrlName&quot; 
++ 
++$webclient = New-Object System.Net.WebClient 
++if ($env:MVNW_USERNAME -and $env:MVNW_PASSWORD) { 
++  $webclient.Credentials = New-Object System.Net.NetworkCredential($env:MVNW_USERNAME, $env:MVNW_PASSWORD) 
++} 
++[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 
++$webclient.DownloadFile($distributionUrl, &quot;$TMP_DOWNLOAD_DIR/$distributionUrlName&quot;) | Out-Null 
++ 
++# If specified, validate the SHA-256 sum of the Maven distribution zip file 
++$distributionSha256Sum = (Get-Content -Raw &quot;$scriptDir/.mvn/wrapper/maven-wrapper.properties&quot; | ConvertFrom-StringData).distributionSha256Sum 
++if ($distributionSha256Sum) { 
++  if ($USE_MVND) { 
++    Write-Error &quot;Checksum validation is not supported for maven-mvnd. `nPlease disable validation by removing 'distributionSha256Sum' from your maven-wrapper.properties.&quot; 
++  } 
++  Import-Module $PSHOME\Modules\Microsoft.PowerShell.Utility -Function Get-FileHash 
++  if ((Get-FileHash &quot;$TMP_DOWNLOAD_DIR/$distributionUrlName&quot; -Algorithm SHA256).Hash.ToLower() -ne $distributionSha256Sum) { 
++    Write-Error &quot;Error: Failed to validate Maven distribution SHA-256, your Maven distribution might be compromised. If you updated your Maven version, you need to update the specified distributionSha256Sum property.&quot; 
++  } 
++} 
++ 
++# unzip and move 
++Expand-Archive &quot;$TMP_DOWNLOAD_DIR/$distributionUrlName&quot; -DestinationPath &quot;$TMP_DOWNLOAD_DIR&quot; | Out-Null 
++Rename-Item -Path &quot;$TMP_DOWNLOAD_DIR/$distributionUrlNameMain&quot; -NewName $MAVEN_HOME_NAME | Out-Null 
++try { 
++  Move-Item -Path &quot;$TMP_DOWNLOAD_DIR/$MAVEN_HOME_NAME&quot; -Destination $MAVEN_HOME_PARENT | Out-Null 
++} catch { 
++  if (! (Test-Path -Path &quot;$MAVEN_HOME&quot; -PathType Container)) { 
++    Write-Error &quot;fail to move MAVEN_HOME&quot; 
++  } 
++} finally { 
++  try { Remove-Item $TMP_DOWNLOAD_DIR -Recurse -Force | Out-Null } 
++  catch { Write-Warning &quot;Cannot remove $TMP_DOWNLOAD_DIR&quot; } 
++} 
++ 
++Write-Output &quot;MVN_CMD=$MAVEN_HOME/bin/$MVN_CMD&quot; 
+Index: ../untitled/internship_management/pom.xml 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;UTF-8 
+=================================================================== 
+diff --git a/../untitled/internship_management/pom.xml b/../untitled/internship_management/pom.xml 
+new file mode 100644 
+--- /dev/null   (date 1733947640334) 
++++ b/../untitled/internship_management/pom.xml (date 1733947640334) 
+@@ -0,0 +1,101 @@ 
++&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt; 
++&lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; 
++   xsi:schemaLocation=&quot;http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd&quot;&gt; 
++   &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt; 
++   &lt;parent&gt; 
++       &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt; 
++       &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt; 
++       &lt;version&gt;3.3.5&lt;/version&gt; 
++       &lt;relativePath/&gt; &lt;!-- lookup parent from repository --&gt; 
++   &lt;/parent&gt; 
++   &lt;groupId&gt;com.internship_management&lt;/groupId&gt; 
++   &lt;artifactId&gt;internship_management&lt;/artifactId&gt; 
++   &lt;version&gt;0.0.1-SNAPSHOT&lt;/version&gt; 
++   &lt;name&gt;internship_management&lt;/name&gt; 
++   &lt;description&gt;Tool to manage and submit internship applications.&lt;/description&gt; 
++   &lt;url/&gt; 
++   &lt;licenses&gt; 
++       &lt;license/&gt; 
++   &lt;/licenses&gt; 
++   &lt;developers&gt; 
++       &lt;developer/&gt; 
++   &lt;/developers&gt; 
++   &lt;scm&gt; 
++       &lt;connection/&gt; 
++       &lt;developerConnection/&gt; 
++       &lt;tag/&gt; 
++       &lt;url/&gt; 
++   &lt;/scm&gt; 
++   &lt;properties&gt; 
++       &lt;java.version&gt;17&lt;/java.version&gt; 
++   &lt;/properties&gt; 
++   &lt;dependencies&gt; 
++       &lt;dependency&gt; 
++           &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt; 
++           &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt; 
++       &lt;/dependency&gt; 
++ 
++       &lt;dependency&gt; 
++           &lt;groupId&gt;org.postgresql&lt;/groupId&gt; 
++           &lt;artifactId&gt;postgresql&lt;/artifactId&gt; 
++           &lt;scope&gt;runtime&lt;/scope&gt; 
++       &lt;/dependency&gt; 
++ 
++       &lt;dependency&gt; 
++           &lt;groupId&gt;org.projectlombok&lt;/groupId&gt; 
++           &lt;artifactId&gt;lombok&lt;/artifactId&gt; 
++           &lt;optional&gt;true&lt;/optional&gt; 
++       &lt;/dependency&gt; 
++       &lt;dependency&gt; 
++           &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt; 
++           &lt;artifactId&gt;spring-boot-starter-test&lt;/artifactId&gt; 
++           &lt;scope&gt;test&lt;/scope&gt; 
++       &lt;/dependency&gt; 
++       &lt;dependency&gt; 
++           &lt;groupId&gt;jakarta.validation&lt;/groupId&gt; 
++           &lt;artifactId&gt;jakarta.validation-api&lt;/artifactId&gt; 
++           &lt;version&gt;3.0.2&lt;/version&gt; 
++       &lt;/dependency&gt; 
++       &lt;dependency&gt; 
++           &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt; 
++           &lt;artifactId&gt;spring-boot-starter-data-jpa&lt;/artifactId&gt; 
++       &lt;/dependency&gt; 
++       &lt;dependency&gt; 
++           &lt;groupId&gt;org.mapstruct&lt;/groupId&gt; 
++           &lt;artifactId&gt;mapstruct&lt;/artifactId&gt; 
++           &lt;version&gt;1.6.3&lt;/version&gt; 
++       &lt;/dependency&gt; 
++        &lt;dependency&gt; 
++            &lt;groupId&gt;junit&lt;/groupId&gt; 
++            &lt;artifactId&gt;junit&lt;/artifactId&gt; 
++            &lt;scope&gt;test&lt;/scope&gt; 
++        &lt;/dependency&gt; 
++       &lt;dependency&gt; 
++           &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt; 
++           &lt;artifactId&gt;spring-boot-starter-actuator&lt;/artifactId&gt; 
++       &lt;/dependency&gt; 
++ 
++ 
++ 
++ 
++ 
++   &lt;/dependencies&gt; 
++ 
++   &lt;build&gt; 
++       &lt;plugins&gt; 
++           &lt;plugin&gt; 
++               &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt; 
++               &lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt; 
++               &lt;configuration&gt; 
++                   &lt;excludes&gt; 
++                       &lt;exclude&gt; 
++                           &lt;groupId&gt;org.projectlombok&lt;/groupId&gt; 
++                           &lt;artifactId&gt;lombok&lt;/artifactId&gt; 
++                       &lt;/exclude&gt; 
++                   &lt;/excludes&gt; 
++               &lt;/configuration&gt; 
++           &lt;/plugin&gt; 
++       &lt;/plugins&gt; 
++   &lt;/build&gt; 
++ 
++&lt;/project&gt; 
+Index: ../untitled/internship_management/src/test/java/com/internship_management/internship_management/UserTests.java 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;UTF-8 
+=================================================================== 
+diff --git a/../untitled/internship_management/src/test/java/com/internship_management/internship_management/UserTests.java b/../untitled/internship_management/src/test/java/com/internship_management/internship_management/UserTests.java 
+new file mode 100644 
+--- /dev/null   (date 1733951403018) 
++++ b/../untitled/internship_management/src/test/java/com/internship_management/internship_management/UserTests.java    (date 1733951403018) 
+@@ -0,0 +1,124 @@ 
++package com.internship_management.internship_management; 
++ 
++import com.internship_management.internship_management.controller.UserController; 
++import com.internship_management.internship_management.dto.UserDTO; 
++import com.internship_management.internship_management.entities.User; 
++import com.internship_management.internship_management.enums.UserRole; 
++import com.internship_management.internship_management.repositories.UserRepository; 
++import com.internship_management.internship_management.services.UserService; 
++import org.junit.jupiter.api.Test; 
++import org.mockito.InjectMocks; 
++import org.mockito.Mock; 
++import org.mockito.MockitoAnnotations; 
++import org.springframework.test.web.servlet.MockMvc; 
++ 
++import java.util.List; 
++ 
++import static org.junit.jupiter.api.Assertions.assertEquals; 
++import static org.junit.jupiter.api.Assertions.assertThrows; 
++import static org.mockito.Mockito.when; 
++ 
++//@WebMvcTest(UserController.class) 
++//@SpringBootTest 
++class UserTests { 
++    @Mock 
++    private UserService userService; 
++ 
++    @InjectMocks 
++    private UserController userController; 
++ 
++    @Mock 
++    private UserRepository userRepository; 
++ 
++    private MockMvc mockMvc; 
++    public UserTests() { 
++       // mockMvc = MockMvcBuilders.standaloneSetup(userController).build(); 
++        // Initializing Mockito mocks 
++        MockitoAnnotations.openMocks(this); 
++    } 
++ 
++    @Test 
++    void testUserCreation() { 
++        User user = new User(&quot;test.student@student.htw-berlin.de&quot;, &quot;password&quot;, UserRole.STUDENT); 
++ 
++        assertEquals(&quot;test.student@student.htw-berlin.de&quot;, user.getEmail()); 
++        assertEquals(&quot;password&quot;, user.getPassword()); 
++    } 
++ 
++    @Test 
++    void testUserCreationStudent() { 
++        UserDTO user = new UserDTO(&quot;test.student@student.htw-berlin.de&quot;, &quot;password&quot;); 
++ 
++        assertEquals(&quot;test.student@student.htw-berlin.de&quot;, user.getEmail()); 
++        assertEquals(&quot;password&quot;, user.getPassword()); 
++    } 
++ 
++    @Test 
++    void testUserCreationStudentEmail(){ 
++        UserDTO user = new UserDTO(&quot;test.student@student.htw-berlin.de&quot;, &quot;password&quot;); 
++        assertEquals(UserRole.STUDENT, user.getUserRole()); 
++    } 
++ 
++    @Test 
++    void testUserCreationSupervisorEmail(){ 
++        UserDTO user = new UserDTO(&quot;test.student@htw-berlin.de&quot;, &quot;password&quot;); 
++        assertEquals(UserRole.SUPERVISOR, user.getUserRole()); 
++    } 
++ 
++    @Test 
++    void testUserCreationInvalidEmail(){ 
++        Exception exception = assertThrows(IllegalArgumentException.class, () -&gt; { 
++            new UserDTO(&quot;test@test.de&quot;, &quot;password&quot;); 
++        }); 
++ 
++        assertEquals(&quot;Bitte gib eine gültige HTW-Mailadresse an.&quot;, exception.getMessage()); 
++    } 
++ 
++    /* 
++    @Test 
++    void testSuccessfulUserCreation() throws Exception { 
++        UserDTO userDTO = new UserDTO(&quot;test.student@student.htw-berlin.de&quot;, &quot;password&quot;); 
++        when(userService.saveUser(userDTO)).thenReturn(userDTO); 
++ 
++        mockMvc.perform(post(&quot;/registration/{user_id}&quot;, 1) 
++                // content type of this request 
++                .contentType(&quot;application/json&quot;) 
++                // request body 
++                .content(&quot;{\&quot;email\&quot;: \&quot;test.student@student.htw-berlin.de\&quot;, \&quot;password\&quot;: \&quot;password\&quot;}&quot;) 
++                // expected http status (201) 
++                .andExpect(status().isCreated()) 
++                .andExpect(jsonPath(&quot;$.email&quot;).value(&quot;test.student@student.htw-berlin.de&quot;)) 
++                .andExpect(jsonPath(&quot;$.password&quot;).value(&quot;password&quot;)) 
++ 
++        ); 
++    } 
++     */ 
++ 
++    @Test 
++    void testUserCreation_UserAlreadyExists() { 
++        UserDTO userDTO = new UserDTO(&quot;test.student@student.htw-berlin.de&quot;, &quot;password&quot;); 
++        when(userService.saveUser(userDTO)).thenThrow(new IllegalStateException(&quot;User existiert  bereits. Bitte logge dich stattdessen ein, um auf deinen Account zuzugreifen.&quot;)); 
++ 
++        Exception exception = assertThrows(IllegalStateException.class, () -&gt; { 
++            userController.createUser(userDTO); 
++        }); 
++ 
++        assertEquals(&quot;User existiert  bereits. Bitte logge dich stattdessen ein, um auf deinen Account zuzugreifen.&quot;, exception.getMessage()); 
++    } 
++ 
++    @Test 
++    void testGetAllUsers() throws IllegalAccessException { 
++        UserDTO userDTO1 = new UserDTO(&quot;student@student.htw-berlin.de&quot;, &quot;password&quot;); 
++        UserDTO userDTO2 = new UserDTO(&quot;supervisor@htw-berlin.de&quot;, &quot;password&quot;); 
++        userService.saveUser(userDTO1); 
++        userService.saveUser(userDTO2); 
++ 
++        userService.getAllUsers(); 
++ 
++        List&lt;UserDTO&gt; userDTOs = userService.getAllUsers(); 
++        System.out.println(&quot;Retrieved users: &quot; + userDTOs); 
++ 
++        assertEquals(&quot;student@student.htw-berlin.de&quot;, userDTOs.get(0).getEmail()); 
++        assertEquals(&quot;supervisor@htw-berlin.de&quot;, userDTOs.get(1).getEmail()); 
++    } 
++} 
+Index: ../untitled/internship_management/src/test/java/com/internship_management/internship_management/controller/UserControllerTest.java 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;UTF-8 
+=================================================================== 
+diff --git a/../untitled/internship_management/src/test/java/com/internship_management/internship_management/controller/UserControllerTest.java b/../untitled/internship_management/src/test/java/com/internship_management/internship_management/controller/UserControllerTest.java 
+new file mode 100644 
+--- /dev/null   (date 1733946647833) 
++++ b/../untitled/internship_management/src/test/java/com/internship_management/internship_management/controller/UserControllerTest.java    (date 1733946647833) 
+@@ -0,0 +1,20 @@ 
++package com.internship_management.internship_management.controller; 
++ 
++import org.junit.jupiter.api.Test; 
++ 
++import static org.junit.jupiter.api.Assertions.*; 
++ 
++class UserControllerTest { 
++ 
++    @Test 
++    void createUser() { 
++    } 
++ 
++    @Test 
++    void userAlreadyExists() { 
++    } 
++ 
++    @Test 
++    void getUsers() { 
++    } 
++} 
+\ No newline at end of file 
+Index: ../untitled/internship_management/src/test/java/com/internship_management/internship_management/ApplicationFormControllerTest.java 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;UTF-8 
+=================================================================== 
+diff --git a/../untitled/internship_management/src/test/java/com/internship_management/internship_management/ApplicationFormControllerTest.java b/../untitled/internship_management/src/test/java/com/internship_management/internship_management/ApplicationFormControllerTest.java 
+new file mode 100644 
+--- /dev/null   (date 1733951403018) 
++++ b/../untitled/internship_management/src/test/java/com/internship_management/internship_management/ApplicationFormControllerTest.java    (date 1733951403018) 
+@@ -0,0 +1,88 @@ 
++package com.internship_management.internship_management; 
++ 
++import com.fasterxml.jackson.databind.ObjectMapper; 
++import com.internship_management.internship_management.controller.ApplicationFormController; 
++import com.internship_management.internship_management.dto.ApplicationFormDTO; 
++import com.internship_management.internship_management.enums.SemesterType; 
++import com.internship_management.internship_management.services.ApplicationFormService; 
++import org.junit.jupiter.api.Test; 
++import org.mockito.Mockito; 
++import org.springframework.beans.factory.annotation.Autowired; 
++import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest; 
++import org.springframework.boot.test.mock.mockito.MockBean; 
++import org.springframework.http.MediaType; 
++import org.springframework.test.web.servlet.MockMvc; 
++ 
++import java.time.LocalDate; 
++ 
++import static org.mockito.ArgumentMatchers.any; 
++import static org.mockito.ArgumentMatchers.eq; 
++import static org.mockito.Mockito.when; 
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post; 
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*; 
++ 
++@WebMvcTest(ApplicationFormController.class) 
++public class ApplicationFormControllerTest { 
++ 
++    @Autowired 
++    private MockMvc mockMvc; 
++ 
++    @Autowired 
++    private ObjectMapper objectMapper; 
++ 
++    @MockBean 
++    private ApplicationFormService applicationFormService; 
++ 
++    @Test 
++    public void testCreateApplicationForm_Success() throws Exception { 
++        // Arrange 
++        Long userId = 1L; 
++ 
++        ApplicationFormDTO applicationFormDTO = createValidApplicationFormDTO(); 
++        ApplicationFormDTO createdApplicationFormDTO = createValidApplicationFormDTO(); 
++        createdApplicationFormDTO.setApplicationId(2L); // Beispiel-ID für das erstellte Formular 
++ 
++        when(applicationFormService.saveApplicationForm(any(ApplicationFormDTO.class), eq(userId))) 
++                .thenReturn(createdApplicationFormDTO); 
++ 
++        // Act &amp; Assert 
++        mockMvc.perform(post(&quot;/application-forms/{userId}&quot;, userId) 
++                        .contentType(MediaType.APPLICATION_JSON) 
++                        .content(objectMapper.writeValueAsString(applicationFormDTO))) 
++                .andExpect(status().isCreated()) 
++                .andExpect(header().exists(&quot;Location&quot;)) 
++                .andExpect(jsonPath(&quot;$.applicationId&quot;).value(createdApplicationFormDTO.getApplicationId())) 
++                .andExpect(jsonPath(&quot;$.firstName&quot;).value(&quot;Max&quot;)) 
++                .andExpect(jsonPath(&quot;$.lastName&quot;).value(&quot;Mustermann&quot;)); 
++    } 
++ 
++    private ApplicationFormDTO createValidApplicationFormDTO() { 
++        return ApplicationFormDTO.builder() 
++                .firstName(&quot;Max&quot;) 
++                .lastName(&quot;Mustermann&quot;) 
++                .matriculationNumber(&quot;123456&quot;) 
++                .birthDate(LocalDate.parse(&quot;1990-01-01&quot;)) 
++                .addressStudent(&quot;Musterstraße 1&quot;) 
++                .postalCodeAndCityStudent(&quot;12345 Musterstadt&quot;) 
++                .phoneNumberStudent(&quot;+491234567890&quot;) 
++                .emailStudent(&quot;max.mustermann@example.com&quot;) 
++                .supervisor(&quot;Dr. Supervisor&quot;) 
++                .semester(5) 
++                .typeOfSemester(SemesterType.SUMMER) 
++                .titleOfPracticalCourses(&quot;Praktikum&quot;) 
++                .declarationOfCompletePerformanceRecords(true) 
++                .missingPerformanceRecords(&quot;Keine&quot;) 
++                .applicationForExceptionalApproval(false) 
++                .internshipCompany(&quot;Musterfirma GmbH&quot;) 
++                .addressCompany(&quot;Firmenstraße 2&quot;) 
++                .postalCodeAndCityCompany(&quot;54321 Firmenstadt&quot;) 
++                .personOfContact(&quot;Herr Kontakt&quot;) 
++                .phoneNumberCompany(&quot;+49987654321&quot;) 
++                .emailCompany(&quot;kontakt@musterfirma.de&quot;) 
++                .beginningOfInternshipDate(LocalDate.parse(&quot;2024-01-01&quot;)) 
++                .endOfInternshipDate(LocalDate.parse(&quot;2024-06-30&quot;)) 
++                .fieldOfApplication(&quot;Softwareentwicklung&quot;) 
++                .scopeOfDuties(&quot;Entwicklung von Software&quot;) 
++                .build(); 
++    } 
++} 
+Index: ../untitled/internship_management/src/test/java/com/internship_management/internship_management/LoginAndLogoutUserTests.java 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;UTF-8 
+=================================================================== 
+diff --git a/../untitled/internship_management/src/test/java/com/internship_management/internship_management/LoginAndLogoutUserTests.java b/../untitled/internship_management/src/test/java/com/internship_management/internship_management/LoginAndLogoutUserTests.java 
+new file mode 100644 
+--- /dev/null   (date 1733943488651) 
++++ b/../untitled/internship_management/src/test/java/com/internship_management/internship_management/LoginAndLogoutUserTests.java  (date 1733943488651) 
+@@ -0,0 +1,115 @@ 
++package com.internship_management.internship_management; 
++ 
++ 
++import com.internship_management.internship_management.controller.LoginAndLogoutUserController; 
++import com.internship_management.internship_management.dto.LoginRequestDTO; 
++import com.internship_management.internship_management.entities.User; 
++import com.internship_management.internship_management.enums.UserRole; 
++import com.internship_management.internship_management.repositories.UserRepository; 
++import com.internship_management.internship_management.services.UserService; 
++import jakarta.servlet.http.HttpSession; 
++import org.junit.jupiter.api.BeforeEach; 
++import org.junit.jupiter.api.Test; 
++ 
++import org.mockito.InjectMocks; 
++import org.mockito.Mock; 
++import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest; 
++import org.springframework.http.ResponseEntity; 
++ 
++import java.util.Optional; 
++ 
++import static org.junit.Assert.assertThrows; 
++import static org.junit.jupiter.api.Assertions.assertEquals; 
++import static org.junit.jupiter.api.Assertions.assertTrue; 
++import static org.mockito.Mockito.mock; 
++import static org.mockito.Mockito.when; 
++ 
++ 
++@WebMvcTest(LoginAndLogoutUserController.class) 
++public class LoginAndLogoutUserTests { 
++    @Mock 
++    private UserService userService; 
++ 
++    @Mock 
++    private UserRepository userRepository; 
++ 
++    @InjectMocks 
++ 
++    private LoginAndLogoutUserController loginAndLogoutUserController; 
++    private HttpSession session; 
++ 
++    @BeforeEach 
++    void setUp() { 
++        userRepository = mock(UserRepository.class); 
++        session = mock(HttpSession.class); 
++        userService = new UserService(userRepository); 
++        loginAndLogoutUserController = new LoginAndLogoutUserController(userService); 
++    } 
++ 
++    @Test 
++    void testLoginUserSuccess() { 
++        // Setup 
++        LoginRequestDTO loginRequestDTO = new LoginRequestDTO(&quot;student@student.htw-berlin.de&quot;, &quot;password123&quot;); 
++        User user = new User(&quot;student@student.htw-berlin.de&quot;, &quot;password123&quot;, UserRole.STUDENT); 
++ 
++        when(userRepository.findByEmail(&quot;student@student.htw-berlin.de&quot;)).thenReturn(Optional.of(user)); 
++        when(session.getAttribute(&quot;userRole&quot;)).thenReturn(&quot;STUDENT&quot;); 
++ 
++        // Action 
++        ResponseEntity&lt;?&gt; response = loginAndLogoutUserController.loginUser(loginRequestDTO, session); 
++ 
++        // Assert 
++        assertEquals(200, response.getStatusCodeValue()); 
++        assertTrue(response.toString().contains(&quot;Rolle zugewiesen: STUDENT&quot;)); 
++    } 
++ 
++    @Test 
++    void testLoginUserNotFound() { 
++        // Setup 
++        LoginRequestDTO loginRequestDTO = new LoginRequestDTO(&quot;unknown@student.htw-berlin.de&quot;, &quot;password123&quot;); 
++        when(userRepository.findByEmail(&quot;unknown@student.htw-berlin.de&quot;)).thenReturn(Optional.empty()); 
++ 
++        // Action &amp; Assert 
++        Exception exception = assertThrows(IllegalArgumentException.class, () -&gt; userService.login(loginRequestDTO, session)); 
++        assertEquals(&quot;Benutzer existiert nicht.&quot;, exception.getMessage()); 
++    } 
++ 
++    @Test 
++    void testGetCurrentUserLoggedIn() { 
++        // Setup 
++        when(session.getAttribute(&quot;userEmail&quot;)).thenReturn(&quot;student@student.htw-berlin.de&quot;); 
++        when(session.getAttribute(&quot;userRole&quot;)).thenReturn(&quot;STUDENT&quot;); 
++ 
++        // Action 
++        ResponseEntity&lt;?&gt; response = loginAndLogoutUserController.getCurrentUser(session); 
++ 
++        // Assert 
++        assertEquals(200, response.getStatusCodeValue()); 
++        assertTrue(response.toString().contains(&quot;Eingeloggt als: student@student.htw-berlin.de&quot;)); 
++    } 
++ 
++    @Test 
++    void testGetCurrentUserNotLoggedIn() { 
++        // Setup 
++        when(session.getAttribute(&quot;userEmail&quot;)).thenReturn(null); 
++        when(session.getAttribute(&quot;userRole&quot;)).thenReturn(null); 
++ 
++        // Action 
++        ResponseEntity&lt;?&gt; response = loginAndLogoutUserController.getCurrentUser(session); 
++ 
++        // Assert 
++        assertEquals(401, response.getStatusCodeValue()); 
++        assertEquals(&quot;Kein Benutzer ist eingeloggt.&quot;, response.getBody()); 
++    } 
++ 
++    @Test 
++    void testLogoutUser() { 
++        // Action 
++        ResponseEntity&lt;?&gt; response = loginAndLogoutUserController.logoutUser(session); 
++ 
++        // Assert 
++        assertEquals(200, response.getStatusCodeValue()); 
++        assertTrue(response.toString().contains(&quot;Abmeldung erfolgreich. Sitzung beendet.&quot;)); 
++    } 
++ 
++ } 
+\ No newline at end of file 
+Index: ../untitled/internship_management/mvnw 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;UTF-8 
+=================================================================== 
+diff --git a/../untitled/internship_management/mvnw b/../untitled/internship_management/mvnw 
+new file mode 100755 
+--- /dev/null   (date 1731845823862) 
++++ b/../untitled/internship_management/mvnw    (date 1731845823862) 
+@@ -0,0 +1,259 @@ 
++#!/bin/sh 
++# ---------------------------------------------------------------------------- 
++# Licensed to the Apache Software Foundation (ASF) under one 
++# or more contributor license agreements.  See the NOTICE file 
++# distributed with this work for additional information 
++# regarding copyright ownership.  The ASF licenses this file 
++# to you under the Apache License, Version 2.0 (the 
++# &quot;License&quot;); you may not use this file except in compliance 
++# with the License.  You may obtain a copy of the License at 
++# 
++#    http://www.apache.org/licenses/LICENSE-2.0 
++# 
++# Unless required by applicable law or agreed to in writing, 
++# software distributed under the License is distributed on an 
++# &quot;AS IS&quot; BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY 
++# KIND, either express or implied.  See the License for the 
++# specific language governing permissions and limitations 
++# under the License. 
++# ---------------------------------------------------------------------------- 
++ 
++# ---------------------------------------------------------------------------- 
++# Apache Maven Wrapper startup batch script, version 3.3.2 
++# 
++# Optional ENV vars 
++# ----------------- 
++#   JAVA_HOME - location of a JDK home dir, required when download maven via java source 
++#   MVNW_REPOURL - repo url base for downloading maven distribution 
++#   MVNW_USERNAME/MVNW_PASSWORD - user and password for downloading maven 
++#   MVNW_VERBOSE - true: enable verbose log; debug: trace the mvnw script; others: silence the output 
++# ---------------------------------------------------------------------------- 
++ 
++set -euf 
++[ &quot;${MVNW_VERBOSE-}&quot; != debug ] || set -x 
++ 
++# OS specific support. 
++native_path() { printf %s\\n &quot;$1&quot;; } 
++case &quot;$(uname)&quot; in 
++CYGWIN* | MINGW*) 
++  [ -z &quot;${JAVA_HOME-}&quot; ] || JAVA_HOME=&quot;$(cygpath --unix &quot;$JAVA_HOME&quot;)&quot; 
++  native_path() { cygpath --path --windows &quot;$1&quot;; } 
++  ;; 
++esac 
++ 
++# set JAVACMD and JAVACCMD 
++set_java_home() { 
++  # For Cygwin and MinGW, ensure paths are in Unix format before anything is touched 
++  if [ -n &quot;${JAVA_HOME-}&quot; ]; then 
++    if [ -x &quot;$JAVA_HOME/jre/sh/java&quot; ]; then 
++      # IBM's JDK on AIX uses strange locations for the executables 
++      JAVACMD=&quot;$JAVA_HOME/jre/sh/java&quot; 
++      JAVACCMD=&quot;$JAVA_HOME/jre/sh/javac&quot; 
++    else 
++      JAVACMD=&quot;$JAVA_HOME/bin/java&quot; 
++      JAVACCMD=&quot;$JAVA_HOME/bin/javac&quot; 
++ 
++      if [ ! -x &quot;$JAVACMD&quot; ] || [ ! -x &quot;$JAVACCMD&quot; ]; then 
++        echo &quot;The JAVA_HOME environment variable is not defined correctly, so mvnw cannot run.&quot; &gt;&amp;2 
++        echo &quot;JAVA_HOME is set to \&quot;$JAVA_HOME\&quot;, but \&quot;\$JAVA_HOME/bin/java\&quot; or \&quot;\$JAVA_HOME/bin/javac\&quot; does not exist.&quot; &gt;&amp;2 
++        return 1 
++      fi 
++    fi 
++  else 
++    JAVACMD=&quot;$( 
++      'set' +e 
++      'unset' -f command 2&gt;/dev/null 
++      'command' -v java 
++    )&quot; || : 
++    JAVACCMD=&quot;$( 
++      'set' +e 
++      'unset' -f command 2&gt;/dev/null 
++      'command' -v javac 
++    )&quot; || : 
++ 
++    if [ ! -x &quot;${JAVACMD-}&quot; ] || [ ! -x &quot;${JAVACCMD-}&quot; ]; then 
++      echo &quot;The java/javac command does not exist in PATH nor is JAVA_HOME set, so mvnw cannot run.&quot; &gt;&amp;2 
++      return 1 
++    fi 
++  fi 
++} 
++ 
++# hash string like Java String::hashCode 
++hash_string() { 
++  str=&quot;${1:-}&quot; h=0 
++  while [ -n &quot;$str&quot; ]; do 
++    char=&quot;${str%&quot;${str#?}&quot;}&quot; 
++    h=$(((h * 31 + $(LC_CTYPE=C printf %d &quot;'$char&quot;)) % 4294967296)) 
++    str=&quot;${str#?}&quot; 
++  done 
++  printf %x\\n $h 
++} 
++ 
++verbose() { :; } 
++[ &quot;${MVNW_VERBOSE-}&quot; != true ] || verbose() { printf %s\\n &quot;${1-}&quot;; } 
++ 
++die() { 
++  printf %s\\n &quot;$1&quot; &gt;&amp;2 
++  exit 1 
++} 
++ 
++trim() { 
++  # MWRAPPER-139: 
++  #   Trims trailing and leading whitespace, carriage returns, tabs, and linefeeds. 
++  #   Needed for removing poorly interpreted newline sequences when running in more 
++  #   exotic environments such as mingw bash on Windows. 
++  printf &quot;%s&quot; &quot;${1}&quot; | tr -d '[:space:]' 
++} 
++ 
++# parse distributionUrl and optional distributionSha256Sum, requires .mvn/wrapper/maven-wrapper.properties 
++while IFS=&quot;=&quot; read -r key value; do 
++  case &quot;${key-}&quot; in 
++  distributionUrl) distributionUrl=$(trim &quot;${value-}&quot;) ;; 
++  distributionSha256Sum) distributionSha256Sum=$(trim &quot;${value-}&quot;) ;; 
++  esac 
++done &lt;&quot;${0%/*}/.mvn/wrapper/maven-wrapper.properties&quot; 
++[ -n &quot;${distributionUrl-}&quot; ] || die &quot;cannot read distributionUrl property in ${0%/*}/.mvn/wrapper/maven-wrapper.properties&quot; 
++ 
++case &quot;${distributionUrl##*/}&quot; in 
++maven-mvnd-*bin.*) 
++  MVN_CMD=mvnd.sh _MVNW_REPO_PATTERN=/maven/mvnd/ 
++  case &quot;${PROCESSOR_ARCHITECTURE-}${PROCESSOR_ARCHITEW6432-}:$(uname -a)&quot; in 
++  *AMD64:CYGWIN* | *AMD64:MINGW*) distributionPlatform=windows-amd64 ;; 
++  :Darwin*x86_64) distributionPlatform=darwin-amd64 ;; 
++  :Darwin*arm64) distributionPlatform=darwin-aarch64 ;; 
++  :Linux*x86_64*) distributionPlatform=linux-amd64 ;; 
++  *) 
++    echo &quot;Cannot detect native platform for mvnd on $(uname)-$(uname -m), use pure java version&quot; &gt;&amp;2 
++    distributionPlatform=linux-amd64 
++    ;; 
++  esac 
++  distributionUrl=&quot;${distributionUrl%-bin.*}-$distributionPlatform.zip&quot; 
++  ;; 
++maven-mvnd-*) MVN_CMD=mvnd.sh _MVNW_REPO_PATTERN=/maven/mvnd/ ;; 
++*) MVN_CMD=&quot;mvn${0##*/mvnw}&quot; _MVNW_REPO_PATTERN=/org/apache/maven/ ;; 
++esac 
++ 
++# apply MVNW_REPOURL and calculate MAVEN_HOME 
++# maven home pattern: ~/.m2/wrapper/dists/{apache-maven-&lt;version&gt;,maven-mvnd-&lt;version&gt;-&lt;platform&gt;}/&lt;hash&gt; 
++[ -z &quot;${MVNW_REPOURL-}&quot; ] || distributionUrl=&quot;$MVNW_REPOURL$_MVNW_REPO_PATTERN${distributionUrl#*&quot;$_MVNW_REPO_PATTERN&quot;}&quot; 
++distributionUrlName=&quot;${distributionUrl##*/}&quot; 
++distributionUrlNameMain=&quot;${distributionUrlName%.*}&quot; 
++distributionUrlNameMain=&quot;${distributionUrlNameMain%-bin}&quot; 
++MAVEN_USER_HOME=&quot;${MAVEN_USER_HOME:-${HOME}/.m2}&quot; 
++MAVEN_HOME=&quot;${MAVEN_USER_HOME}/wrapper/dists/${distributionUrlNameMain-}/$(hash_string &quot;$distributionUrl&quot;)&quot; 
++ 
++exec_maven() { 
++  unset MVNW_VERBOSE MVNW_USERNAME MVNW_PASSWORD MVNW_REPOURL || : 
++  exec &quot;$MAVEN_HOME/bin/$MVN_CMD&quot; &quot;$@&quot; || die &quot;cannot exec $MAVEN_HOME/bin/$MVN_CMD&quot; 
++} 
++ 
++if [ -d &quot;$MAVEN_HOME&quot; ]; then 
++  verbose &quot;found existing MAVEN_HOME at $MAVEN_HOME&quot; 
++  exec_maven &quot;$@&quot; 
++fi 
++ 
++case &quot;${distributionUrl-}&quot; in 
++*?-bin.zip | *?maven-mvnd-?*-?*.zip) ;; 
++*) die &quot;distributionUrl is not valid, must match *-bin.zip or maven-mvnd-*.zip, but found '${distributionUrl-}'&quot; ;; 
++esac 
++ 
++# prepare tmp dir 
++if TMP_DOWNLOAD_DIR=&quot;$(mktemp -d)&quot; &amp;&amp; [ -d &quot;$TMP_DOWNLOAD_DIR&quot; ]; then 
++  clean() { rm -rf -- &quot;$TMP_DOWNLOAD_DIR&quot;; } 
++  trap clean HUP INT TERM EXIT 
++else 
++  die &quot;cannot create temp dir&quot; 
++fi 
++ 
++mkdir -p -- &quot;${MAVEN_HOME%/*}&quot; 
++ 
++# Download and Install Apache Maven 
++verbose &quot;Couldn't find MAVEN_HOME, downloading and installing it ...&quot; 
++verbose &quot;Downloading from: $distributionUrl&quot; 
++verbose &quot;Downloading to: $TMP_DOWNLOAD_DIR/$distributionUrlName&quot; 
++ 
++# select .zip or .tar.gz 
++if ! command -v unzip &gt;/dev/null; then 
++  distributionUrl=&quot;${distributionUrl%.zip}.tar.gz&quot; 
++  distributionUrlName=&quot;${distributionUrl##*/}&quot; 
++fi 
++ 
++# verbose opt 
++__MVNW_QUIET_WGET=--quiet __MVNW_QUIET_CURL=--silent __MVNW_QUIET_UNZIP=-q __MVNW_QUIET_TAR='' 
++[ &quot;${MVNW_VERBOSE-}&quot; != true ] || __MVNW_QUIET_WGET='' __MVNW_QUIET_CURL='' __MVNW_QUIET_UNZIP='' __MVNW_QUIET_TAR=v 
++ 
++# normalize http auth 
++case &quot;${MVNW_PASSWORD:+has-password}&quot; in 
++'') MVNW_USERNAME='' MVNW_PASSWORD='' ;; 
++has-password) [ -n &quot;${MVNW_USERNAME-}&quot; ] || MVNW_USERNAME='' MVNW_PASSWORD='' ;; 
++esac 
++ 
++if [ -z &quot;${MVNW_USERNAME-}&quot; ] &amp;&amp; command -v wget &gt;/dev/null; then 
++  verbose &quot;Found wget ... using wget&quot; 
++  wget ${__MVNW_QUIET_WGET:+&quot;$__MVNW_QUIET_WGET&quot;} &quot;$distributionUrl&quot; -O &quot;$TMP_DOWNLOAD_DIR/$distributionUrlName&quot; || die &quot;wget: Failed to fetch $distributionUrl&quot; 
++elif [ -z &quot;${MVNW_USERNAME-}&quot; ] &amp;&amp; command -v curl &gt;/dev/null; then 
++  verbose &quot;Found curl ... using curl&quot; 
++  curl ${__MVNW_QUIET_CURL:+&quot;$__MVNW_QUIET_CURL&quot;} -f -L -o &quot;$TMP_DOWNLOAD_DIR/$distributionUrlName&quot; &quot;$distributionUrl&quot; || die &quot;curl: Failed to fetch $distributionUrl&quot; 
++elif set_java_home; then 
++  verbose &quot;Falling back to use Java to download&quot; 
++  javaSource=&quot;$TMP_DOWNLOAD_DIR/Downloader.java&quot; 
++  targetZip=&quot;$TMP_DOWNLOAD_DIR/$distributionUrlName&quot; 
++  cat &gt;&quot;$javaSource&quot; &lt;&lt;-END 
++   public class Downloader extends java.net.Authenticator 
++   { 
++     protected java.net.PasswordAuthentication getPasswordAuthentication() 
++     { 
++       return new java.net.PasswordAuthentication( System.getenv( &quot;MVNW_USERNAME&quot; ), System.getenv( &quot;MVNW_PASSWORD&quot; ).toCharArray() ); 
++     } 
++     public static void main( String[] args ) throws Exception 
++     { 
++       setDefault( new Downloader() ); 
++       java.nio.file.Files.copy( java.net.URI.create( args[0] ).toURL().openStream(), java.nio.file.Paths.get( args[1] ).toAbsolutePath().normalize() ); 
++     } 
++   } 
++   END 
++  # For Cygwin/MinGW, switch paths to Windows format before running javac and java 
++  verbose &quot; - Compiling Downloader.java ...&quot; 
++  &quot;$(native_path &quot;$JAVACCMD&quot;)&quot; &quot;$(native_path &quot;$javaSource&quot;)&quot; || die &quot;Failed to compile Downloader.java&quot; 
++  verbose &quot; - Running Downloader.java ...&quot; 
++  &quot;$(native_path &quot;$JAVACMD&quot;)&quot; -cp &quot;$(native_path &quot;$TMP_DOWNLOAD_DIR&quot;)&quot; Downloader &quot;$distributionUrl&quot; &quot;$(native_path &quot;$targetZip&quot;)&quot; 
++fi 
++ 
++# If specified, validate the SHA-256 sum of the Maven distribution zip file 
++if [ -n &quot;${distributionSha256Sum-}&quot; ]; then 
++  distributionSha256Result=false 
++  if [ &quot;$MVN_CMD&quot; = mvnd.sh ]; then 
++    echo &quot;Checksum validation is not supported for maven-mvnd.&quot; &gt;&amp;2 
++    echo &quot;Please disable validation by removing 'distributionSha256Sum' from your maven-wrapper.properties.&quot; &gt;&amp;2 
++    exit 1 
++  elif command -v sha256sum &gt;/dev/null; then 
++    if echo &quot;$distributionSha256Sum  $TMP_DOWNLOAD_DIR/$distributionUrlName&quot; | sha256sum -c &gt;/dev/null 2&gt;&amp;1; then 
++      distributionSha256Result=true 
++    fi 
++  elif command -v shasum &gt;/dev/null; then 
++    if echo &quot;$distributionSha256Sum  $TMP_DOWNLOAD_DIR/$distributionUrlName&quot; | shasum -a 256 -c &gt;/dev/null 2&gt;&amp;1; then 
++      distributionSha256Result=true 
++    fi 
++  else 
++    echo &quot;Checksum validation was requested but neither 'sha256sum' or 'shasum' are available.&quot; &gt;&amp;2 
++    echo &quot;Please install either command, or disable validation by removing 'distributionSha256Sum' from your maven-wrapper.properties.&quot; &gt;&amp;2 
++    exit 1 
++  fi 
++  if [ $distributionSha256Result = false ]; then 
++    echo &quot;Error: Failed to validate Maven distribution SHA-256, your Maven distribution might be compromised.&quot; &gt;&amp;2 
++    echo &quot;If you updated your Maven version, you need to update the specified distributionSha256Sum property.&quot; &gt;&amp;2 
++    exit 1 
++  fi 
++fi 
++ 
++# unzip and move 
++if command -v unzip &gt;/dev/null; then 
++  unzip ${__MVNW_QUIET_UNZIP:+&quot;$__MVNW_QUIET_UNZIP&quot;} &quot;$TMP_DOWNLOAD_DIR/$distributionUrlName&quot; -d &quot;$TMP_DOWNLOAD_DIR&quot; || die &quot;failed to unzip&quot; 
++else 
++  tar xzf${__MVNW_QUIET_TAR:+&quot;$__MVNW_QUIET_TAR&quot;} &quot;$TMP_DOWNLOAD_DIR/$distributionUrlName&quot; -C &quot;$TMP_DOWNLOAD_DIR&quot; || die &quot;failed to untar&quot; 
++fi 
++printf %s\\n &quot;$distributionUrl&quot; &gt;&quot;$TMP_DOWNLOAD_DIR/$distributionUrlNameMain/mvnw.url&quot; 
++mv -- &quot;$TMP_DOWNLOAD_DIR/$distributionUrlNameMain&quot; &quot;$MAVEN_HOME&quot; || [ -d &quot;$MAVEN_HOME&quot; ] || die &quot;fail to move MAVEN_HOME&quot; 
++ 
++clean || : 
++exec_maven &quot;$@&quot; 
+Index: ../untitled/internship_management/src/test/java/com/internship_management/internship_management/InternshipManagementApplicationTests.java 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;UTF-8 
+=================================================================== 
+diff --git a/../untitled/internship_management/src/test/java/com/internship_management/internship_management/InternshipManagementApplicationTests.java b/../untitled/internship_management/src/test/java/com/internship_management/internship_management/InternshipManagementApplicationTests.java 
+new file mode 100644 
+--- /dev/null   (date 1733157624364) 
++++ b/../untitled/internship_management/src/test/java/com/internship_management/internship_management/InternshipManagementApplicationTests.java (date 1733157624364) 
+@@ -0,0 +1,9 @@ 
++package com.internship_management.internship_management; 
++ 
++import org.junit.jupiter.api.Test; 
++import org.springframework.boot.test.context.SpringBootTest; 
++ 
++@SpringBootTest 
++class InternshipManagementApplicationTests { 
++ 
++} 
+Index: ../untitled/internship_management/.mvn/wrapper/maven-wrapper.properties 
+IDEA additional info: 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP 
+&lt;+&gt;ISO-8859-1 
+=================================================================== 
+diff --git a/../untitled/internship_management/.mvn/wrapper/maven-wrapper.properties b/../untitled/internship_management/.mvn/wrapper/maven-wrapper.properties 
+new file mode 100644 
+--- /dev/null   (date 1731845823862) 
++++ b/../untitled/internship_management/.mvn/wrapper/maven-wrapper.properties   (date 1731845823862) 
+@@ -0,0 +1,19 @@ 
++# Licensed to the Apache Software Foundation (ASF) under one 
++# or more contributor license agreements.  See the NOTICE file 
++# distributed with this work for additional information 
++# regarding copyright ownership.  The ASF licenses this file 
++# to you under the Apache License, Version 2.0 (the 
++# &quot;License&quot;); you may not use this file except in compliance 
++# with the License.  You may obtain a copy of the License at 
++# 
++#   http://www.apache.org/licenses/LICENSE-2.0 
++# 
++# Unless required by applicable law or agreed to in writing, 
++# software distributed under the License is distributed on an 
++# &quot;AS IS&quot; BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY 
++# KIND, either express or implied.  See the License for the 
++# specific language governing permissions and limitations 
++# under the License. 
++wrapperVersion=3.3.2 
++distributionType=only-script 
++distributionUrl=https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.9/apache-maven-3.9.9-bin.zip 
+</span></pre>
+</body>
+</html>
