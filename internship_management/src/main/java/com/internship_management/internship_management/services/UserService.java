@@ -81,6 +81,8 @@ public class UserService {
      * @return LoginResponseDTO with user details.
      * @throws IllegalArgumentException if login fails.
      */
+
+    @Transactional
     public LoginResponseDTO authenticateUser(LoginRequestDTO loginRequestDTO) {
         Optional<User> userOptional = userRepository.findByEmail(loginRequestDTO.getEmail());
 
