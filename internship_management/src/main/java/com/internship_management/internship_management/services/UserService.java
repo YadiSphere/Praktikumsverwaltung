@@ -8,6 +8,7 @@ import com.internship_management.internship_management.dto.UserDTO;
 import com.internship_management.internship_management.enums.UserRole;
 import com.internship_management.internship_management.repositories.UserRepository;
 import jakarta.servlet.http.HttpSession;
+import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -20,6 +21,7 @@ import java.util.stream.Collectors;
 It's wired into the data access layer because it needs to be able to store new users in the database via UserRepository.*/
 
 @Service
+
 public class UserService {
 
     private final UserRepository userRepository;
@@ -41,6 +43,7 @@ public class UserService {
     private User mapDtoToEntity(UserDTO userDTO){
         return new User(userDTO.getEmail(), userDTO.getPassword(), userDTO.getUserRole());
     }
+
 
     public List<UserDTO> getAllUsers() {
         return userRepository.findAll().stream()
