@@ -31,7 +31,7 @@ public class UserDTO {
     public UserRole determineUserRole(String email) throws IllegalArgumentException {
         /* Roles are automatically assigned based on email address. The system automatically does this to avoid users assigning themselves incorrectly.
         If the email address has the HTW's student email format, the role STUDENT is assigned; otherwise, they become a SUPERVISOR.*/
-        if (email.contains("student.htw-berlin")) {
+        if (email.contains("@student.htw-berlin")) {
             return UserRole.STUDENT;
         }
         else if (email.contains("@htw-berlin")) {
@@ -43,4 +43,3 @@ public class UserDTO {
         }
     }
 }
-

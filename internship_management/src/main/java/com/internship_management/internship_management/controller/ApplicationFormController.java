@@ -127,11 +127,11 @@ public class ApplicationFormController {
     }
 
     /*
- Retrieves the status of a specific application form for a given user.
- * @param id the unique identifier of the application form
- * @param userId the unique identifier of the user requesting the status
- * @return ResponseEntity containing the application status or an appropriate error message
- */
+     Retrieves the status of a specific application form for a given user.
+     * @param id the unique identifier of the application form
+     * @param userId the unique identifier of the user requesting the status
+     * @return ResponseEntity containing the application status or an appropriate error message
+     */
     @GetMapping("/{id}/status")
     public ResponseEntity<String> getApplicationStatus(@PathVariable Long id, @RequestParam Long userId) {
         try {
@@ -152,6 +152,23 @@ public class ApplicationFormController {
         }
     }
 
+    // Application is accepted by supervisor which leads to a change in the application form status.
+    @PostMapping("/{id}/status")
+    public ResponseEntity<String> acceptApplication(@PathVariable Long userId, @RequestBody ApplicationFormDTO applicationFormDTO) {
+        try {
+            // Call on service method
+            applicationFormService.acceptApplication(userId);
 
+            // Return a success message
+            URI location = ServletUriComponentsBuilder
+                    .fromCurrentRequest()
+                    .path("/{id}")
+                    .buildAndExpand(applicationFormDTO.getApplicationId())
+                    .toUri();
+            return ResponseEntity.created(location).body("Der Antrag wurde erfolgreich genehmigt.");
+        } catch (IllegalStateException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
+    }
 
 }
