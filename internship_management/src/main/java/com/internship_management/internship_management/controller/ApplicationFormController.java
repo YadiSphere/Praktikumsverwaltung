@@ -2,6 +2,7 @@ package com.internship_management.internship_management.controller;
 
 import com.internship_management.internship_management.dto.ApplicationFormDTO;
 import com.internship_management.internship_management.entities.ApplicationForm;
+import com.internship_management.internship_management.enums.ApplicationStatus;
 import com.internship_management.internship_management.repositories.ApplicationFormRepository;
 import com.internship_management.internship_management.repositories.UserRepository;
 import com.internship_management.internship_management.services.ApplicationFormService;
@@ -59,14 +60,15 @@ public class ApplicationFormController {
                 // Return BAD_REQUEST if the application form is not found
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
             }
-            applicationFormService.deleteApplicationForm(updatedApplicationForm);
-            applicationFormDTO = applicationFormService.mapEntityToDTO(updatedApplicationForm);
-            URI location = ServletUriComponentsBuilder
-                    .fromCurrentRequest()
-                    .path("/{id}")
-                    .buildAndExpand(applicationFormDTO.getApplicationId())
-                    .toUri();
-            return ResponseEntity.created(location).body(applicationFormDTO);
+                applicationFormService.deleteApplicationForm(updatedApplicationForm);
+                applicationFormDTO = applicationFormService.mapEntityToDTO(updatedApplicationForm);
+                URI location = ServletUriComponentsBuilder
+                        .fromCurrentRequest()
+                        .path("/{id}")
+                        .buildAndExpand(applicationFormDTO.getApplicationId())
+                        .toUri();
+                return ResponseEntity.created(location).body(applicationFormDTO);
+
         } catch (IllegalStateException e) {
             // Error handling when the user is not found
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
