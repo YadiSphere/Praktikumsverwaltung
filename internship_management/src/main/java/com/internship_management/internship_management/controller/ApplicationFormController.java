@@ -123,4 +123,33 @@ public class ApplicationFormController {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
         }
     }
+
+    /*
+ Retrieves the status of a specific application form for a given user.
+ * @param id the unique identifier of the application form
+ * @param userId the unique identifier of the user requesting the status
+ * @return ResponseEntity containing the application status or an appropriate error message
+ */
+    @GetMapping("/{id}/status")
+    public ResponseEntity<String> getApplicationStatus(@PathVariable Long id, @RequestParam Long userId) {
+        try {
+            // Call the service to get the status of the application form
+            String status = applicationFormService.getApplicationStatus(id, userId);
+
+            // Return the status with HTTP 200 OK
+            return ResponseEntity.ok(status);
+        } catch (IllegalArgumentException e) {
+            // If the application form is not found, return HTTP 404 Not Found
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+        } catch (IllegalStateException e) {
+            // If the user is not allowed to see the application form, return HTTP 403 Forbidden
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(e.getMessage());
+        } catch (Exception e) {
+            // For any unexpected errors, return HTTP 500 Internal Server Error
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Interner Server-Fehler");
+        }
+    }
+
+
+
 }

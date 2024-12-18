@@ -153,4 +153,28 @@ public class ApplicationFormService {
         }
         return mapEntityToDTO(applicationForm);
     }
+    /*
+     Retrieves the status of an application form for a specific user.
+     * @param formId the unique identifier of the application form
+     * @param userId the unique identifier of the user requesting the status
+     * @return the status of the application form as a string
+     * @throws IllegalArgumentException if the application form is not found
+     * @throws IllegalStateException if the application form does not belong to the given user
+     */
+    public String getApplicationStatus(Long formId, Long userId) {
+        // Get the application form from the repository using its ID
+        ApplicationForm applicationForm = applicationFormRepository.findById(formId)
+                .orElseThrow(() -> new IllegalArgumentException("Antragsformular wurde nicht gefunden."));
+
+        // Check if the application form belongs to the given user
+        if (!applicationForm.getUser().getUserId().equals(userId)) {
+            throw new IllegalStateException("Dieses Antragsformular ist nicht Eigentum des Nutzers");
+        }
+
+        // Return the status of the application form
+        return applicationForm.getStatus().name();
+    }
+
 }
+
+

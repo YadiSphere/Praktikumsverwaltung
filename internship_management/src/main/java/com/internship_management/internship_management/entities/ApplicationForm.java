@@ -1,4 +1,5 @@
 package com.internship_management.internship_management.entities;
+import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.internship_management.internship_management.enums.ApplicationStatus;
 import com.internship_management.internship_management.enums.SemesterType;
 import com.internship_management.internship_management.enums.EmploymentStructure;
@@ -142,5 +143,6 @@ public class ApplicationForm {
             return 0;
         }
     }
+
 
 }
