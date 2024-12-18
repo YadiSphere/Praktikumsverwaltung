@@ -193,6 +193,9 @@ public class ApplicationFormService {
         if (applicationForm.getStatus() == ApplicationStatus.ACCEPTED) {
             throw new IllegalArgumentException("Der Praktikumsantrag wurde bereits genehmigt.");
         }
+        else if (applicationForm.getStatus() == ApplicationStatus.DECLINED) {
+            throw new IllegalArgumentException("Der Praktikumsantrag wurde bereits abgelehnt.");
+        }
         else {
             applicationForm.setStatus(ApplicationStatus.ACCEPTED);
             return mapEntityToDTO(applicationForm);
