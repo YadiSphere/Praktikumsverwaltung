@@ -203,6 +203,7 @@ public class ApplicationFormService {
             applicationForm.setStatus(ApplicationStatus.ACCEPTED);
             return mapEntityToDTO(applicationForm);
         }
+        throw new UnsupportedOperationException("Die Anfrage konnte nicht verarbeitet werden.");
     }
 }
 
