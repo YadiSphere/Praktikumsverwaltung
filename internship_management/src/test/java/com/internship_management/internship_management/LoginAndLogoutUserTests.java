@@ -111,4 +111,4 @@ public class LoginAndLogoutUserTests {
         assertEquals(200, response.getStatusCodeValue());
         assertTrue(response.toString().contains("Abmeldung erfolgreich. Sitzung beendet."));
     }
- }
+}
