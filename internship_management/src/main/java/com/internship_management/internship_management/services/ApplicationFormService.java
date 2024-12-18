@@ -26,24 +26,6 @@ public class ApplicationFormService {
         this.userRepository = userRepository;
     }
 
-    @Transactional
-    public ApplicationFormDTO saveApplicationForm(ApplicationFormDTO applicationFormDTO, Long user_id){
-
-        User user = userRepository.findById(user_id)
-                .orElseThrow(() -> new IllegalArgumentException("Benutzer nicht gefunden"));
-
-        if (applicationFormRepository.findByUser_UserId(user_id).isPresent()) {
-            throw new IllegalStateException("Ein aktueller Antrag existiert bereits.");
-        }
-
-        ApplicationForm applicationForm = mapDTOToEntity(applicationFormDTO);
-        applicationForm.setStatus(ApplicationStatus.RECEIVED);
-        applicationForm.setUser(user);
-
-        ApplicationForm savedApplicationForm = applicationFormRepository.save(applicationForm);
-        return mapEntityToDTO(savedApplicationForm);
-    }
-
     public ApplicationForm mapDTOToEntity(ApplicationFormDTO applicationFormDTO) {
         return new ApplicationForm(
                 applicationFormDTO.getFirstName(),
@@ -119,9 +101,27 @@ public class ApplicationFormService {
         );
     }
 
+    @Transactional
+    public ApplicationFormDTO saveApplicationForm(ApplicationFormDTO applicationFormDTO, Long user_id){
+
+        User user = userRepository.findById(user_id)
+                .orElseThrow(() -> new IllegalArgumentException("Benutzer nicht gefunden"));
+
+        if (applicationFormRepository.findByUserId(user_id).isPresent()) {
+            throw new IllegalStateException("Ein aktueller Antrag existiert bereits.");
+        }
+
+        ApplicationForm applicationForm = mapDTOToEntity(applicationFormDTO);
+        applicationForm.setStatus(ApplicationStatus.RECEIVED);
+        applicationForm.setUser(user);
+
+        ApplicationForm savedApplicationForm = applicationFormRepository.save(applicationForm);
+        return mapEntityToDTO(savedApplicationForm);
+    }
+
     @Transactional(readOnly = true)
     public ApplicationFormDTO getApplicationFormByUserId(Long user_id){
-        Optional<ApplicationForm> applicationForm = applicationFormRepository.findByUser_UserId(user_id);
+        Optional<ApplicationForm> applicationForm = applicationFormRepository.findByUserId(user_id);
         if (applicationForm.isEmpty()) {
             return null;
         }
@@ -186,6 +186,13 @@ public class ApplicationFormService {
         return applicationForm.getStatus().name();
     }
 
+    // This method changes the application status to 'accepted' after the supervisor clicked on the
+    // corresponding button in the frontend.
+    public ApplicationFormDTO acceptApplication(Long userId) {
+        ApplicationForm applicationForm = applicationFormRepository.findByUserID(userId);
+        applicationForm.setStatus(ApplicationStatus.ACCEPTED);
+        return mapEntityToDTO(applicationForm);
+    }
 }
 
 
