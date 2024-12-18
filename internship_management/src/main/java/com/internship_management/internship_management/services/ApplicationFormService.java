@@ -150,7 +150,7 @@ public class ApplicationFormService {
     public ApplicationFormDTO saveEditedApplicationForm(Long applicationId, ApplicationFormDTO applicationFormDTO) {
         // Check whether application exists
         if (applicationId == null) {
-            return null;
+            throw new IllegalArgumentException("Antragsformular wurde nicht gefunden");
         }
 
         ApplicationForm applicationForm = mapDTOToEntity(applicationFormDTO);
