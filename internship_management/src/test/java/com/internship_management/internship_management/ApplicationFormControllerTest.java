@@ -18,13 +18,14 @@ import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.List;
 
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.when;
+import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.Mockito.*;
+import static org.springframework.http.MediaType.APPLICATION_JSON;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 
 @WebMvcTest(ApplicationFormController.class)
 public class ApplicationFormControllerTest {
@@ -117,7 +118,7 @@ public class ApplicationFormControllerTest {
 
         // Act & Assert
         mockMvc.perform(post("/application-forms/{userId}", userId)
-                        .contentType(MediaType.APPLICATION_JSON)
+                        .contentType(APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(applicationFormDTO)))
                 .andExpect(status().isOk())
                 .andExpect(header().exists("Location"))
@@ -137,7 +138,7 @@ public class ApplicationFormControllerTest {
 
         // Act & assert
         mockMvc.perform(get("/application-forms/applications-overview")
-                        .contentType(MediaType.APPLICATION_JSON))
+                        .contentType(APPLICATION_JSON))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].applicationId").value(1L))
