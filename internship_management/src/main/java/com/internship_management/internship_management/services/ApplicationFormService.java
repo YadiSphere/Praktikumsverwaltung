@@ -190,8 +190,13 @@ public class ApplicationFormService {
     // corresponding button in the frontend.
     public ApplicationFormDTO acceptApplication(Long userId) {
         ApplicationForm applicationForm = applicationFormRepository.findByUserID(userId);
-        applicationForm.setStatus(ApplicationStatus.ACCEPTED);
-        return mapEntityToDTO(applicationForm);
+        if (applicationForm.getStatus() == ApplicationStatus.ACCEPTED) {
+            throw new IllegalArgumentException("Der Praktikumsantrag wurde bereits genehmigt.");
+        }
+        else {
+            applicationForm.setStatus(ApplicationStatus.ACCEPTED);
+            return mapEntityToDTO(applicationForm);
+        }
     }
 }
 
