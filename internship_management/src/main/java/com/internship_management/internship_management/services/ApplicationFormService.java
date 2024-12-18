@@ -197,7 +197,7 @@ public class ApplicationFormService {
             throw new IllegalArgumentException("Der Praktikumsantrag wurde bereits abgelehnt.");
         }
         else if (applicationForm.getStatus() == ApplicationStatus.DELETED) {
-            throw new IllegalArgumentException("Der Praktikumsantrag wurde von der antragsstellenden Person gelöscht und kann nicht mehr genehmigt werden.")
+            throw new IllegalArgumentException("Der Praktikumsantrag wurde von der antragsstellenden Person gelöscht und kann nicht mehr genehmigt werden.");
         }
         else if (applicationForm.getStatus() == ApplicationStatus.RECEIVED || applicationForm.getStatus() == ApplicationStatus.IN_PROGRESS) {
             applicationForm.setStatus(ApplicationStatus.ACCEPTED);
