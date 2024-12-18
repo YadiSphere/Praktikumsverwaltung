@@ -108,6 +108,16 @@ public class ApplicationFormService {
                 applicationForm.getStatus());
     }
 
+    public ApplicationFormDTO mapEntityToSmallerDTO(ApplicationForm applicationForm) {
+        return new ApplicationFormDTO(
+                applicationForm.getFirstName(),
+                applicationForm.getLastName(),
+                applicationForm.getMatriculationNumber(),
+                applicationForm.getSemester(),
+                applicationForm.getStatus()
+        );
+    }
+
     @Transactional(readOnly = true)
     public ApplicationFormDTO getApplicationFormByUserId(Long user_id){
         Optional<ApplicationForm> applicationForm = applicationFormRepository.findByUser_UserId(user_id);
@@ -124,14 +134,14 @@ public class ApplicationFormService {
 
     // Method allows supervisor to see all relevant applications.
     // Relevant applications have either one of these statuses: received, flagged, declined
+    // Overview included: name, matriculation no., status of application, semester
     public List<ApplicationFormDTO> getAllApplicationForms(){
         List<ApplicationForm> applicationForms = applicationFormRepository.findAll();
         return applicationForms.stream()
                 .filter(applicationForm -> applicationForm.getStatus() == ApplicationStatus.RECEIVED
                 || applicationForm.getStatus() == ApplicationStatus.FLAGGED
-                || applicationForm.getStatus() == ApplicationStatus.DECLINED
-                )
-                .map(applicationForm -> mapEntityToDTO(applicationForm))
+                || applicationForm.getStatus() == ApplicationStatus.DECLINED)
+                .map(this::mapEntityToSmallerDTO)
                 .collect(Collectors.toList());
     }
 
