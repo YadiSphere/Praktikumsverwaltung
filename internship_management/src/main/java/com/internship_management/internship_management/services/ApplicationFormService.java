@@ -108,6 +108,7 @@ public class ApplicationFormService {
                 applicationForm.getStatus());
     }
 
+    // Returns a lightweight DTO
     public ApplicationFormDTO mapEntityToSmallerDTO(ApplicationForm applicationForm) {
         return new ApplicationFormDTO(
                 applicationForm.getFirstName(),
