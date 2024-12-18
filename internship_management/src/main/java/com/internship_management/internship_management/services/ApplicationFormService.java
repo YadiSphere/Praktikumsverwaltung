@@ -199,7 +199,7 @@ public class ApplicationFormService {
         else if (applicationForm.getStatus() == ApplicationStatus.DELETED) {
             throw new IllegalArgumentException("Der Praktikumsantrag wurde von der antragsstellenden Person gelöscht und kann nicht mehr genehmigt werden.")
         }
-        else {
+        else if (applicationForm.getStatus() == ApplicationStatus.RECEIVED || applicationForm.getStatus() == ApplicationStatus.IN_PROGRESS) {
             applicationForm.setStatus(ApplicationStatus.ACCEPTED);
             return mapEntityToDTO(applicationForm);
         }
