@@ -2,7 +2,7 @@ package com.internship_management.internship_management.dto;
 
 import com.internship_management.internship_management.enums.ApplicationStatus;
 import com.internship_management.internship_management.enums.SemesterType;
-import com.internship_management.internship_management.enums.WorkMode;
+import com.internship_management.internship_management.enums.EmploymentStructure;
 import jakarta.persistence.Enumerated;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -45,7 +45,7 @@ public class ApplicationFormDTO {
     private LocalDate beginningOfInternshipDate;
     private LocalDate endOfInternshipDate;
     @Enumerated
-    private WorkMode workMode;
+    private EmploymentStructure employmentStructure;
     private Double hrsPerWeek;
     private String fieldOfApplication;
     private String scopeOfDuties;

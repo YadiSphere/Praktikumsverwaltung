@@ -1,0 +1,90 @@
+<html>
+<head>
+<title>LoginAndLogoutUserController.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #5f826b; font-style: italic;}
+.s5 { color: #67a37c; font-style: italic;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+LoginAndLogoutUserController.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">controller</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">dto</span><span class="s2">.</span><span class="s1">LoginRequestDTO</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">services</span><span class="s2">.</span><span class="s1">UserService</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">jakarta</span><span class="s2">.</span><span class="s1">servlet</span><span class="s2">.</span><span class="s1">http</span><span class="s2">.</span><span class="s1">HttpSession</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">beans</span><span class="s2">.</span><span class="s1">factory</span><span class="s2">.</span><span class="s1">annotation</span><span class="s2">.</span><span class="s1">Autowired</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">http</span><span class="s2">.</span><span class="s1">HttpStatus</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">http</span><span class="s2">.</span><span class="s1">ResponseEntity</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">web</span><span class="s2">.</span><span class="s1">bind</span><span class="s2">.</span><span class="s1">annotation</span><span class="s2">.*;</span>
+
+<span class="s1">@RestController</span>
+<span class="s1">@RequestMapping</span><span class="s2">(</span><span class="s3">&quot;/auth&quot;</span><span class="s2">)</span>
+<span class="s0">public class </span><span class="s1">LoginAndLogoutUserController </span><span class="s2">{</span>
+
+    <span class="s0">private final </span><span class="s1">UserService userService</span><span class="s2">;</span>
+
+    <span class="s1">@Autowired</span>
+    <span class="s0">public </span><span class="s1">LoginAndLogoutUserController</span><span class="s2">(</span><span class="s1">UserService userService</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">userService </span><span class="s2">= </span><span class="s1">userService</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s4">/**</span>
+     <span class="s4">* Handles login requests.</span>
+     <span class="s4">* Checks the user's email and password, assigns a role, and returns a success message.</span>
+     <span class="s4">*</span>
+     <span class="s4">* </span><span class="s5">@param </span><span class="s4">loginRequestDTO contains the user's email and password.</span>
+     <span class="s4">* </span><span class="s5">@param </span><span class="s4">session the HttpSession object to store session data.</span>
+     <span class="s4">* </span><span class="s5">@return </span><span class="s4">a success message with the assigned role or an error message if login fails.</span>
+     <span class="s4">*/</span>
+    <span class="s1">@PostMapping</span><span class="s2">(</span><span class="s3">&quot;/login&quot;</span><span class="s2">)</span>
+    <span class="s0">public </span><span class="s1">ResponseEntity</span><span class="s2">&lt;?&gt; </span><span class="s1">loginUser</span><span class="s2">(</span><span class="s1">@RequestBody LoginRequestDTO loginRequestDTO</span><span class="s2">, </span><span class="s1">HttpSession session</span><span class="s2">) {</span>
+        <span class="s0">try </span><span class="s2">{</span>
+            <span class="s1">String message </span><span class="s2">= </span><span class="s1">userService</span><span class="s2">.</span><span class="s1">login</span><span class="s2">(</span><span class="s1">loginRequestDTO</span><span class="s2">, </span><span class="s1">session</span><span class="s2">);</span>
+            <span class="s1">String role </span><span class="s2">= (</span><span class="s1">String</span><span class="s2">) </span><span class="s1">session</span><span class="s2">.</span><span class="s1">getAttribute</span><span class="s2">(</span><span class="s3">&quot;userRole&quot;</span><span class="s2">);</span>
+            <span class="s0">return </span><span class="s1">ResponseEntity</span><span class="s2">.</span><span class="s1">ok</span><span class="s2">(</span><span class="s1">message </span><span class="s2">+ </span><span class="s3">&quot; Rolle zugewiesen: &quot; </span><span class="s2">+ </span><span class="s1">role</span><span class="s2">);</span>
+        <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">IllegalArgumentException e</span><span class="s2">) {</span>
+            <span class="s0">return </span><span class="s1">ResponseEntity</span><span class="s2">.</span><span class="s1">status</span><span class="s2">(</span><span class="s1">HttpStatus</span><span class="s2">.</span><span class="s1">BAD_REQUEST</span><span class="s2">).</span><span class="s1">body</span><span class="s2">(</span><span class="s1">e</span><span class="s2">.</span><span class="s1">getMessage</span><span class="s2">());</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s4">/**</span>
+     <span class="s4">* Gets the details of the currently logged-in user.</span>
+     <span class="s4">*</span>
+     <span class="s4">* </span><span class="s5">@param </span><span class="s4">session the HttpSession containing user session data.</span>
+     <span class="s4">* </span><span class="s5">@return </span><span class="s4">the user's email and role if logged in.</span>
+     <span class="s4">*/</span>
+    <span class="s1">@GetMapping</span><span class="s2">(</span><span class="s3">&quot;/currentUser&quot;</span><span class="s2">)</span>
+    <span class="s0">public </span><span class="s1">ResponseEntity</span><span class="s2">&lt;?&gt; </span><span class="s1">getCurrentUser</span><span class="s2">(</span><span class="s1">HttpSession session</span><span class="s2">) {</span>
+        <span class="s1">String userEmail </span><span class="s2">= (</span><span class="s1">String</span><span class="s2">) </span><span class="s1">session</span><span class="s2">.</span><span class="s1">getAttribute</span><span class="s2">(</span><span class="s3">&quot;userEmail&quot;</span><span class="s2">);</span>
+        <span class="s1">String userRole </span><span class="s2">= (</span><span class="s1">String</span><span class="s2">) </span><span class="s1">session</span><span class="s2">.</span><span class="s1">getAttribute</span><span class="s2">(</span><span class="s3">&quot;userRole&quot;</span><span class="s2">);</span>
+
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">userEmail </span><span class="s2">== </span><span class="s0">null </span><span class="s2">|| </span><span class="s1">userRole </span><span class="s2">== </span><span class="s0">null</span><span class="s2">) {</span>
+            <span class="s0">return </span><span class="s1">ResponseEntity</span><span class="s2">.</span><span class="s1">status</span><span class="s2">(</span><span class="s1">HttpStatus</span><span class="s2">.</span><span class="s1">UNAUTHORIZED</span><span class="s2">).</span><span class="s1">body</span><span class="s2">(</span><span class="s3">&quot;Kein Benutzer ist eingeloggt.&quot;</span><span class="s2">);</span>
+        <span class="s2">}</span>
+        <span class="s0">return </span><span class="s1">ResponseEntity</span><span class="s2">.</span><span class="s1">ok</span><span class="s2">(</span><span class="s3">&quot;Eingeloggt als: &quot; </span><span class="s2">+ </span><span class="s1">userEmail </span><span class="s2">+ </span><span class="s3">&quot;, Rolle: &quot; </span><span class="s2">+ </span><span class="s1">userRole</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s4">/**</span>
+     <span class="s4">* Logs out the user by clearing their session data.</span>
+     <span class="s4">*</span>
+     <span class="s4">* </span><span class="s5">@param </span><span class="s4">session the HttpSession to invalidate.</span>
+     <span class="s4">* </span><span class="s5">@return </span><span class="s4">a message confirming the logout.</span>
+     <span class="s4">*/</span>
+    <span class="s1">@PostMapping</span><span class="s2">(</span><span class="s3">&quot;/logout&quot;</span><span class="s2">)</span>
+    <span class="s0">public </span><span class="s1">ResponseEntity</span><span class="s2">&lt;?&gt; </span><span class="s1">logoutUser</span><span class="s2">(</span><span class="s1">HttpSession session</span><span class="s2">) {</span>
+        <span class="s1">userService</span><span class="s2">.</span><span class="s1">logout</span><span class="s2">(</span><span class="s1">session</span><span class="s2">);</span>
+        <span class="s0">return </span><span class="s1">ResponseEntity</span><span class="s2">.</span><span class="s1">ok</span><span class="s2">(</span><span class="s3">&quot;Abmeldung erfolgreich. Sitzung beendet.&quot;</span><span class="s2">);</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

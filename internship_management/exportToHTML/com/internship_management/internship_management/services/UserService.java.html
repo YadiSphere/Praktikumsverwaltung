@@ -1,0 +1,169 @@
+<html>
+<head>
+<title>UserService.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #7a7e85;}
+.s4 { color: #5f826b; font-style: italic;}
+.s5 { color: #67a37c; font-style: italic;}
+.s6 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+UserService.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">services</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">dto</span><span class="s2">.</span><span class="s1">LoginRequestDTO</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">dto</span><span class="s2">.</span><span class="s1">LoginResponseDTO</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">entities</span><span class="s2">.</span><span class="s1">User</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">dto</span><span class="s2">.</span><span class="s1">UserDTO</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">enums</span><span class="s2">.</span><span class="s1">UserRole</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">internship_management</span><span class="s2">.</span><span class="s1">repositories</span><span class="s2">.</span><span class="s1">UserRepository</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">jakarta</span><span class="s2">.</span><span class="s1">servlet</span><span class="s2">.</span><span class="s1">http</span><span class="s2">.</span><span class="s1">HttpSession</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">jakarta</span><span class="s2">.</span><span class="s1">validation</span><span class="s2">.</span><span class="s1">Valid</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">beans</span><span class="s2">.</span><span class="s1">factory</span><span class="s2">.</span><span class="s1">annotation</span><span class="s2">.</span><span class="s1">Autowired</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">stereotype</span><span class="s2">.</span><span class="s1">Service</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">List</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">Optional</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">stream</span><span class="s2">.</span><span class="s1">Collectors</span><span class="s2">;</span>
+
+<span class="s3">/* This class represents the service layer of user management and handles the actual User entity objects. It is able to map a DTO to an entity and vice versa. 
+It's wired into the data access layer because it needs to be able to store new users in the database via UserRepository.*/</span>
+
+<span class="s1">@Service</span>
+<span class="s0">public class </span><span class="s1">UserService </span><span class="s2">{</span>
+
+    <span class="s0">private final </span><span class="s1">UserRepository userRepository</span><span class="s2">;</span>
+
+    <span class="s1">@Autowired</span>
+    <span class="s0">public </span><span class="s1">UserService</span><span class="s2">(</span><span class="s1">UserRepository userRepository</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">userRepository </span><span class="s2">= </span><span class="s1">userRepository</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s3">// Convert User to User DTO.</span>
+    <span class="s0">public </span><span class="s1">UserDTO mapUserToDTO</span><span class="s2">(</span><span class="s1">User user</span><span class="s2">){</span>
+        <span class="s1">UserDTO userDTO </span><span class="s2">= </span><span class="s0">new </span><span class="s1">UserDTO</span><span class="s2">(</span><span class="s1">user</span><span class="s2">.</span><span class="s1">getEmail</span><span class="s2">(), </span><span class="s1">user</span><span class="s2">.</span><span class="s1">getPassword</span><span class="s2">());</span>
+        <span class="s1">userDTO</span><span class="s2">.</span><span class="s1">setUserId</span><span class="s2">(</span><span class="s1">user</span><span class="s2">.</span><span class="s1">getUserId</span><span class="s2">());</span>
+        <span class="s1">userDTO</span><span class="s2">.</span><span class="s1">setUserRole</span><span class="s2">(</span><span class="s1">user</span><span class="s2">.</span><span class="s1">getRole</span><span class="s2">());</span>
+        <span class="s0">return </span><span class="s1">userDTO</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s3">// Convert User DTO to User.</span>
+    <span class="s0">private </span><span class="s1">User mapDtoToEntity</span><span class="s2">(</span><span class="s1">UserDTO userDTO</span><span class="s2">){</span>
+        <span class="s0">return new </span><span class="s1">User</span><span class="s2">(</span><span class="s1">userDTO</span><span class="s2">.</span><span class="s1">getEmail</span><span class="s2">(), </span><span class="s1">userDTO</span><span class="s2">.</span><span class="s1">getPassword</span><span class="s2">(), </span><span class="s1">userDTO</span><span class="s2">.</span><span class="s1">getUserRole</span><span class="s2">());</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">UserDTO</span><span class="s2">&gt; </span><span class="s1">getAllUsers</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">userRepository</span><span class="s2">.</span><span class="s1">findAll</span><span class="s2">().</span><span class="s1">stream</span><span class="s2">()</span>
+                <span class="s2">.</span><span class="s1">map</span><span class="s2">(</span><span class="s0">this</span><span class="s1">::mapUserToDTO</span><span class="s2">)</span>
+                <span class="s2">.</span><span class="s1">collect</span><span class="s2">(</span><span class="s1">Collectors</span><span class="s2">.</span><span class="s1">toList</span><span class="s2">());</span>
+    <span class="s2">};</span>
+
+    <span class="s3">// Method saves a user object to the database and returns a DTO object to the controller layer.</span>
+    <span class="s3">// If the user's email already exists, the user can't be saved to the database again.</span>
+    <span class="s0">public </span><span class="s1">UserDTO saveUser</span><span class="s2">(</span><span class="s1">@Valid UserDTO userDTO</span><span class="s2">) {</span>
+        <span class="s1">User user </span><span class="s2">= </span><span class="s1">mapDtoToEntity</span><span class="s2">(</span><span class="s1">userDTO</span><span class="s2">);</span>
+        <span class="s1">User savedUser </span><span class="s2">= </span><span class="s1">userRepository</span><span class="s2">.</span><span class="s1">save</span><span class="s2">(</span><span class="s1">user</span><span class="s2">);</span>
+        <span class="s0">return </span><span class="s1">mapUserToDTO</span><span class="s2">(</span><span class="s1">savedUser</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s4">/**</span>
+     <span class="s4">* Handles user login.</span>
+     <span class="s4">* Checks email and password, assigns a role, and saves session data.</span>
+     <span class="s4">*</span>
+     <span class="s4">* </span><span class="s5">@param </span><span class="s4">loginRequestDTO contains the user's email and password.</span>
+     <span class="s4">* </span><span class="s5">@param </span><span class="s4">session the HttpSession object to store session data.</span>
+     <span class="s4">* </span><span class="s5">@return </span><span class="s4">a message confirming login success.</span>
+     <span class="s4">*/</span>
+    <span class="s0">public </span><span class="s1">String login</span><span class="s2">(</span><span class="s1">LoginRequestDTO loginRequestDTO</span><span class="s2">, </span><span class="s1">HttpSession session</span><span class="s2">) {</span>
+        <span class="s1">LoginResponseDTO response </span><span class="s2">= </span><span class="s1">authenticateUser</span><span class="s2">(</span><span class="s1">loginRequestDTO</span><span class="s2">);</span>
+        <span class="s1">createSession</span><span class="s2">(</span><span class="s1">session</span><span class="s2">, </span><span class="s1">response</span><span class="s2">);</span>
+        <span class="s0">return </span><span class="s6">&quot;Erfolgreich eingeloggt! Die Sitzung wird hergestellt für: &quot; </span><span class="s2">+ </span><span class="s1">response</span><span class="s2">.</span><span class="s1">getEmail</span><span class="s2">();</span>
+    <span class="s2">}</span>
+
+    <span class="s4">/**</span>
+     <span class="s4">* Checks if the user's email and password are correct.</span>
+     <span class="s4">* Dynamically assigns a role based on the email.</span>
+     <span class="s4">*</span>
+     <span class="s4">* </span><span class="s5">@param </span><span class="s4">loginRequestDTO contains the user's email and password.</span>
+     <span class="s4">* </span><span class="s5">@return </span><span class="s4">LoginResponseDTO with user details.</span>
+     <span class="s4">* </span><span class="s5">@throws </span><span class="s4">IllegalArgumentException if login fails.</span>
+     <span class="s4">*/</span>
+    <span class="s0">public </span><span class="s1">LoginResponseDTO authenticateUser</span><span class="s2">(</span><span class="s1">LoginRequestDTO loginRequestDTO</span><span class="s2">) {</span>
+        <span class="s1">Optional</span><span class="s2">&lt;</span><span class="s1">User</span><span class="s2">&gt; </span><span class="s1">userOptional </span><span class="s2">= </span><span class="s1">userRepository</span><span class="s2">.</span><span class="s1">findByEmail</span><span class="s2">(</span><span class="s1">loginRequestDTO</span><span class="s2">.</span><span class="s1">getEmail</span><span class="s2">());</span>
+
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">userOptional</span><span class="s2">.</span><span class="s1">isPresent</span><span class="s2">()) {</span>
+            <span class="s1">User user </span><span class="s2">= </span><span class="s1">userOptional</span><span class="s2">.</span><span class="s1">get</span><span class="s2">();</span>
+
+            <span class="s3">// Check if the password is correct</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">user</span><span class="s2">.</span><span class="s1">getPassword</span><span class="s2">().</span><span class="s1">equals</span><span class="s2">(</span><span class="s1">loginRequestDTO</span><span class="s2">.</span><span class="s1">getPassword</span><span class="s2">())) {</span>
+                <span class="s3">// Assign a role based on the email address</span>
+                <span class="s1">UserRole role </span><span class="s2">= </span><span class="s1">determineUserRole</span><span class="s2">(</span><span class="s1">user</span><span class="s2">.</span><span class="s1">getEmail</span><span class="s2">());</span>
+                <span class="s1">user</span><span class="s2">.</span><span class="s1">setRole</span><span class="s2">(</span><span class="s1">role</span><span class="s2">);</span>
+
+                <span class="s0">return new </span><span class="s1">LoginResponseDTO</span><span class="s2">(</span>
+                        <span class="s1">user</span><span class="s2">.</span><span class="s1">getEmail</span><span class="s2">(),</span>
+                        <span class="s1">role</span><span class="s2">.</span><span class="s1">name</span><span class="s2">(),</span>
+                        <span class="s6">&quot;Login erfolgreich!&quot;</span>
+                <span class="s2">);</span>
+            <span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+                <span class="s0">throw new </span><span class="s1">IllegalArgumentException</span><span class="s2">(</span><span class="s6">&quot;Ungültiges Passwort.&quot;</span><span class="s2">);</span>
+            <span class="s2">}</span>
+        <span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+            <span class="s0">throw new </span><span class="s1">IllegalArgumentException</span><span class="s2">(</span><span class="s6">&quot;Benutzer existiert nicht.&quot;</span><span class="s2">);</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s4">/**</span>
+     <span class="s4">* Saves the user's email and role in the session.</span>
+     <span class="s4">*</span>
+     <span class="s4">* </span><span class="s5">@param </span><span class="s4">session the HttpSession object.</span>
+     <span class="s4">* </span><span class="s5">@param </span><span class="s4">response contains the user's email and role.</span>
+     <span class="s4">*/</span>
+    <span class="s0">public void </span><span class="s1">createSession</span><span class="s2">(</span><span class="s1">HttpSession session</span><span class="s2">, </span><span class="s1">LoginResponseDTO response</span><span class="s2">) {</span>
+        <span class="s1">session</span><span class="s2">.</span><span class="s1">setAttribute</span><span class="s2">(</span><span class="s6">&quot;userEmail&quot;</span><span class="s2">, </span><span class="s1">response</span><span class="s2">.</span><span class="s1">getEmail</span><span class="s2">());</span>
+        <span class="s1">session</span><span class="s2">.</span><span class="s1">setAttribute</span><span class="s2">(</span><span class="s6">&quot;userRole&quot;</span><span class="s2">, </span><span class="s1">response</span><span class="s2">.</span><span class="s1">getRole</span><span class="s2">());</span>
+    <span class="s2">}</span>
+
+    <span class="s4">/**</span>
+     <span class="s4">* Assigns a role based on the user's email address.</span>
+     <span class="s4">*</span>
+     <span class="s4">* - Emails with &quot;student.htw-berlin&quot; get the STUDENT role.</span>
+     <span class="s4">* - Emails with &quot;@htw-berlin&quot; (but not &quot;student&quot;) get the SUPERVISOR role.</span>
+     <span class="s4">*</span>
+     <span class="s4">* </span><span class="s5">@param </span><span class="s4">email the user's email address.</span>
+     <span class="s4">* </span><span class="s5">@return </span><span class="s4">the assigned UserRole.</span>
+     <span class="s4">* </span><span class="s5">@throws </span><span class="s4">IllegalArgumentException if the email does not match the expected pattern.</span>
+     <span class="s4">*/</span>
+    <span class="s0">private </span><span class="s1">UserRole determineUserRole</span><span class="s2">(</span><span class="s1">String email</span><span class="s2">) {</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">email</span><span class="s2">.</span><span class="s1">contains</span><span class="s2">(</span><span class="s6">&quot;student.htw-berlin&quot;</span><span class="s2">)) {</span>
+            <span class="s0">return </span><span class="s1">UserRole</span><span class="s2">.</span><span class="s1">STUDENT</span><span class="s2">;</span>
+        <span class="s2">} </span><span class="s0">else if </span><span class="s2">(</span><span class="s1">email</span><span class="s2">.</span><span class="s1">contains</span><span class="s2">(</span><span class="s6">&quot;@htw-berlin&quot;</span><span class="s2">)) {</span>
+            <span class="s0">return </span><span class="s1">UserRole</span><span class="s2">.</span><span class="s1">SUPERVISOR</span><span class="s2">;</span>
+        <span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+            <span class="s0">throw new </span><span class="s1">IllegalArgumentException</span><span class="s2">(</span><span class="s6">&quot;Bitte gib eine gültige HTW-Mailadresse an.&quot;</span><span class="s2">);</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s4">/**</span>
+     <span class="s4">* Logs out the user by invalidating their session.</span>
+     <span class="s4">*</span>
+     <span class="s4">* </span><span class="s5">@param </span><span class="s4">session the HttpSession object to invalidate.</span>
+     <span class="s4">*/</span>
+    <span class="s0">public void </span><span class="s1">logout</span><span class="s2">(</span><span class="s1">HttpSession session</span><span class="s2">) {</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">session </span><span class="s2">!= </span><span class="s0">null</span><span class="s2">) {</span>
+            <span class="s1">session</span><span class="s2">.</span><span class="s1">invalidate</span><span class="s2">();</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>
