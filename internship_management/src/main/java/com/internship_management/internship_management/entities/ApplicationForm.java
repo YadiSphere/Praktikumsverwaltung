@@ -12,6 +12,7 @@ import java.time.temporal.ChronoUnit;
 @Setter
 @Getter
 @NoArgsConstructor
+@AllArgsConstructor
 @Entity
 @Table(name = "internship_application")
 public class ApplicationForm {
@@ -71,6 +72,8 @@ public class ApplicationForm {
     @Enumerated(EnumType.STRING)
     private ApplicationStatus status;
 
+    private String supervisorFeedback;
+
     public ApplicationForm(String firstName,
                            String lastName,
                            String matriculationNumber,
@@ -128,7 +131,6 @@ public class ApplicationForm {
         this.fieldOfApplication = fieldOfApplication;
         this.scopeOfDuties = scopeOfDuties;
     }
-
 
     public long getWeeks() {
         if (beginningOfInternshipDate != null && endOfInternshipDate != null) {

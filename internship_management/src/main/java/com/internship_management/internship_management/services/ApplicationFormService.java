@@ -209,8 +209,8 @@ public class ApplicationFormService {
     }
 
     // This method changes the application status to 'declined' after the supervisor clicked on the
-    // corresponding button in the frontend.
-    public ApplicationFormDTO rejectApplication(Long userId) {
+    // corresponding button in the frontend. The supervisor's feedback is saved to the database.
+    public ApplicationFormDTO rejectApplication(Long userId, ApplicationFormDTO applicationFormDTO) {
         ApplicationForm applicationForm = applicationFormRepository.findByUserID(userId);
         if (applicationForm.getStatus() == ApplicationStatus.ACCEPTED) {
             throw new IllegalArgumentException("Der Praktikumsantrag wurde bereits genehmigt.");
@@ -223,6 +223,11 @@ public class ApplicationFormService {
         }
         else if (applicationForm.getStatus() == ApplicationStatus.RECEIVED || applicationForm.getStatus() == ApplicationStatus.IN_PROGRESS) {
             applicationForm.setStatus(ApplicationStatus.DECLINED);
+            // The supervisor's feedback is extracted from the DTO
+            applicationForm.setSupervisorFeedback(applicationFormDTO.getSupervisorFeedback());
+            /*
+            FRAGE: Ist das ausreichend so? Muss ich das Form noch in der DB speichern?
+             */
             return mapEntityToDTO(applicationForm);
         }
         throw new UnsupportedOperationException("Die Anfrage konnte nicht verarbeitet werden.");

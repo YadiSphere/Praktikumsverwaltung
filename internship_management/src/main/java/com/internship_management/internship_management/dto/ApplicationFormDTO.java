@@ -52,4 +52,6 @@ public class ApplicationFormDTO {
 
     @Enumerated
     private ApplicationStatus status;
+
+    private String supervisorFeedback;
 }
