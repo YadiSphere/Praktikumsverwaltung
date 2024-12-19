@@ -10,6 +10,10 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ApplicationFormDTO_Lightweight {
+    /*
+    This lightweight DTO is used to return the relevant application form fields for overviews where users see a list
+    of multiple applications.
+     */
     private Long applicationId;
 
     private String firstName;
