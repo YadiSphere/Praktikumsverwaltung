@@ -1,6 +1,7 @@
 package com.internship_management.internship_management.services;
 
 import com.internship_management.internship_management.dto.ApplicationFormDTO;
+import com.internship_management.internship_management.dto.ApplicationFormDTO_Lightweight;
 import com.internship_management.internship_management.entities.ApplicationForm;
 import com.internship_management.internship_management.entities.User;
 import com.internship_management.internship_management.enums.ApplicationStatus;
@@ -91,8 +92,8 @@ public class ApplicationFormService {
     }
 
     // Returns a lightweight DTO
-    public ApplicationFormDTO mapEntityToSmallerDTO(ApplicationForm applicationForm) {
-        return new ApplicationFormDTO(
+    public ApplicationFormDTO_Lightweight mapEntityToSmallerDTO(ApplicationForm applicationForm) {
+        return new ApplicationFormDTO_Lightweight(
                 applicationForm.getFirstName(),
                 applicationForm.getLastName(),
                 applicationForm.getMatriculationNumber(),
@@ -136,7 +137,7 @@ public class ApplicationFormService {
     // Method allows supervisor to see all relevant applications.
     // Relevant applications have either one of these statuses: received, flagged, declined
     // Overview included: name, matriculation no., status of application, semester
-    public List<ApplicationFormDTO> getOverviewOfAllApplicationForms(){
+    public List<ApplicationFormDTO_Lightweight> getOverviewOfAllApplicationForms(){
         List<ApplicationForm> applicationForms = applicationFormRepository.findAll();
         return applicationForms.stream()
                 .filter(applicationForm -> applicationForm.getStatus() == ApplicationStatus.RECEIVED

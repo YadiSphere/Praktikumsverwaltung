@@ -3,6 +3,7 @@ package com.internship_management.internship_management;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.internship_management.internship_management.controller.ApplicationFormController;
 import com.internship_management.internship_management.dto.ApplicationFormDTO;
+import com.internship_management.internship_management.dto.ApplicationFormDTO_Lightweight;
 import com.internship_management.internship_management.enums.ApplicationStatus;
 import com.internship_management.internship_management.enums.EmploymentStructure;
 import com.internship_management.internship_management.enums.SemesterType;
@@ -103,6 +104,24 @@ public class ApplicationFormControllerTest {
                 .status(ApplicationStatus.DECLINED)
                 .build();
     }
+    private ApplicationFormDTO_Lightweight createValidApplicationFormDTO_Lightweight() {
+        return ApplicationFormDTO_Lightweight.builder()
+                .firstName("Max")
+                .lastName("Mustermann")
+                .matriculationNumber("123456")
+                .semester(5)
+                .status(ApplicationStatus.RECEIVED)
+                .build();
+    }
+    private ApplicationFormDTO_Lightweight createValidApplicationFormDTO_Lightweight2() {
+        return ApplicationFormDTO_Lightweight.builder()
+                .firstName("Lisa")
+                .lastName("Musterfrau")
+                .matriculationNumber("9876543")
+                .semester(3)
+                .status(ApplicationStatus.RECEIVED)
+                .build();
+    }
 
     @Test
     public void testCreateApplicationForm_Success() throws Exception {
@@ -129,10 +148,10 @@ public class ApplicationFormControllerTest {
     @Test
     public void getOverviewAllApplicationForms() throws Exception {
         // Create forms to display
-        ApplicationFormDTO form1 = createValidApplicationFormDTO();
-        ApplicationFormDTO form2 = createValidApplicationFormDTO();
+        ApplicationFormDTO_Lightweight form1 = createValidApplicationFormDTO_Lightweight();
+        ApplicationFormDTO_Lightweight form2 = createValidApplicationFormDTO_Lightweight2();
 
-        List<ApplicationFormDTO> mockForms = Arrays.asList(form1, form2);
+        List<ApplicationFormDTO_Lightweight> mockForms = Arrays.asList(form1, form2);
         when(applicationFormService.getOverviewOfAllApplicationForms()).thenReturn(mockForms);
 
         // Act & assert

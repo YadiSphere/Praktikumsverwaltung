@@ -52,12 +52,4 @@ public class ApplicationFormDTO {
 
     @Enumerated
     private ApplicationStatus status;
-
-    public ApplicationFormDTO(String firstName, String lastName, String matriculationNumber, Integer semester, ApplicationStatus status) {
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.matriculationNumber = matriculationNumber;
-        this.semester = semester;
-        this.status = status;
-    }
 }
