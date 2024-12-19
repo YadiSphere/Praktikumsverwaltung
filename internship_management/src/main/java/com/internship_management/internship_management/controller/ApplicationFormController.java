@@ -156,7 +156,7 @@ public class ApplicationFormController {
     public ResponseEntity<String> acceptApplication(@PathVariable Long userId, @RequestBody ApplicationFormDTO applicationFormDTO) {
         try {
             // Call on service method
-            applicationFormService.acceptApplication(Long userId);
+            applicationFormService.acceptApplication(userId);
 
             // Return a success message
             URI location = ServletUriComponentsBuilder

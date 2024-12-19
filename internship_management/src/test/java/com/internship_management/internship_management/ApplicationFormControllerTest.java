@@ -173,7 +173,8 @@ public class ApplicationFormControllerTest {
     @Test
     public void acceptApplicationForm() {
         ApplicationFormDTO applicationFormDTO = createValidApplicationFormDTO();
-        applicationFormController.ac
+        applicationFormController.acceptApplication(2L, applicationFormDTO);
+        assertEquals(ApplicationStatus.ACCEPTED, applicationFormDTO.getStatus());
     }
 
     @Test
