@@ -165,6 +165,7 @@ public class ApplicationFormService {
         }
         return mapEntityToDTO(applicationForm);
     }
+
     /*
      Retrieves the status of an application form for a specific user.
      * @param formId the unique identifier of the application form
@@ -202,6 +203,26 @@ public class ApplicationFormService {
         }
         else if (applicationForm.getStatus() == ApplicationStatus.RECEIVED || applicationForm.getStatus() == ApplicationStatus.IN_PROGRESS) {
             applicationForm.setStatus(ApplicationStatus.ACCEPTED);
+            return mapEntityToDTO(applicationForm);
+        }
+        throw new UnsupportedOperationException("Die Anfrage konnte nicht verarbeitet werden.");
+    }
+
+    // This method changes the application status to 'declined' after the supervisor clicked on the
+    // corresponding button in the frontend.
+    public ApplicationFormDTO rejectApplication(Long userId) {
+        ApplicationForm applicationForm = applicationFormRepository.findByUserID(userId);
+        if (applicationForm.getStatus() == ApplicationStatus.ACCEPTED) {
+            throw new IllegalArgumentException("Der Praktikumsantrag wurde bereits genehmigt.");
+        }
+        else if (applicationForm.getStatus() == ApplicationStatus.DECLINED) {
+            throw new IllegalArgumentException("Der Praktikumsantrag wurde bereits abgelehnt.");
+        }
+        else if (applicationForm.getStatus() == ApplicationStatus.DELETED) {
+            throw new IllegalArgumentException("Der Praktikumsantrag wurde von der antragsstellenden Person gelöscht und kann nicht mehr genehmigt werden.");
+        }
+        else if (applicationForm.getStatus() == ApplicationStatus.RECEIVED || applicationForm.getStatus() == ApplicationStatus.IN_PROGRESS) {
+            applicationForm.setStatus(ApplicationStatus.DECLINED);
             return mapEntityToDTO(applicationForm);
         }
         throw new UnsupportedOperationException("Die Anfrage konnte nicht verarbeitet werden.");
