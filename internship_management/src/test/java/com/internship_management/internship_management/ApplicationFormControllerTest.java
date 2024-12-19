@@ -171,6 +171,12 @@ public class ApplicationFormControllerTest {
     }
 
     @Test
+    public void acceptApplicationForm() {
+        ApplicationFormDTO applicationFormDTO = createValidApplicationFormDTO();
+        applicationFormController.ac
+    }
+
+    @Test
     public void rejectApplicationForm() {
         ApplicationFormDTO applicationFormDTO = createValidApplicationFormDTO();
         applicationFormController.rejectApplication(3L, applicationFormDTO);

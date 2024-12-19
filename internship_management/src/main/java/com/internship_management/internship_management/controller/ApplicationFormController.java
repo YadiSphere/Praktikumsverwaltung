@@ -153,6 +153,25 @@ public class ApplicationFormController {
 
     // Application is accepted by supervisor which leads to a change in the application form status.
     @PostMapping("/{id}/status")
+    public ResponseEntity<String> acceptApplication(@PathVariable Long userId, @RequestBody ApplicationFormDTO applicationFormDTO) {
+        try {
+            // Call on service method
+            applicationFormService.acceptApplication(Long userId);
+
+            // Return a success message
+            URI location = ServletUriComponentsBuilder
+                    .fromCurrentRequest()
+                    .path("/{id}")
+                    .buildAndExpand(applicationFormDTO.getApplicationId())
+                    .toUri();
+            return ResponseEntity.created(location).body("Der Antrag wurde erfolgreich abgelehnt.");
+        } catch (IllegalStateException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
+    }
+
+    // Application is accepted by supervisor which leads to a change in the application form status.
+    @PostMapping("/{id}/status")
     public ResponseEntity<String> rejectApplication(@PathVariable Long userId, @RequestBody ApplicationFormDTO applicationFormDTO) {
         try {
             // Call on service method
