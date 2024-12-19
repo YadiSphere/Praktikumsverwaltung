@@ -136,7 +136,7 @@ public class ApplicationFormService {
     // Method allows supervisor to see all relevant applications.
     // Relevant applications have either one of these statuses: received, flagged, declined
     // Overview included: name, matriculation no., status of application, semester
-    public List<ApplicationFormDTO> getAllApplicationForms(){
+    public List<ApplicationFormDTO> getOverviewOfAllApplicationForms(){
         List<ApplicationForm> applicationForms = applicationFormRepository.findAll();
         return applicationForms.stream()
                 .filter(applicationForm -> applicationForm.getStatus() == ApplicationStatus.RECEIVED

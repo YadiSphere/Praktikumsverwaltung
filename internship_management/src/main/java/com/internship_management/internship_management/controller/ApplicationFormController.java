@@ -96,7 +96,7 @@ public class ApplicationFormController {
     // Returning all application forms without a URI.
     @GetMapping("/applications-overview")
     public ResponseEntity<List<ApplicationFormDTO>> getOverviewAllApplicationForms() {
-        List<ApplicationFormDTO> applicationFormDTOS = applicationFormService.getAllApplicationForms();
+        List<ApplicationFormDTO> applicationFormDTOS = applicationFormService.getOverviewOfAllApplicationForms();
         if (applicationFormDTOS.isEmpty()) {
             // Returns empty list when there aren't any application forms
             return ResponseEntity.ok(Collections.emptyList());

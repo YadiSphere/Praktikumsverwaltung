@@ -11,7 +11,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
-import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.time.LocalDate;
@@ -134,7 +133,7 @@ public class ApplicationFormControllerTest {
         ApplicationFormDTO form2 = createValidApplicationFormDTO();
 
         List<ApplicationFormDTO> mockForms = Arrays.asList(form1, form2);
-        when(applicationFormService.getAllApplicationForms()).thenReturn(mockForms);
+        when(applicationFormService.getOverviewOfAllApplicationForms()).thenReturn(mockForms);
 
         // Act & assert
         mockMvc.perform(get("/application-forms/applications-overview")
