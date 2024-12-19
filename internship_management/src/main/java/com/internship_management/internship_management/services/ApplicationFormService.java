@@ -88,7 +88,8 @@ public class ApplicationFormService {
                 applicationForm.getHrsPerWeek(),
                 applicationForm.getFieldOfApplication(),
                 applicationForm.getScopeOfDuties(),
-                applicationForm.getStatus());
+                applicationForm.getStatus(),
+                applicationForm.getSupervisorFeedback());
     }
 
     // Returns a lightweight DTO

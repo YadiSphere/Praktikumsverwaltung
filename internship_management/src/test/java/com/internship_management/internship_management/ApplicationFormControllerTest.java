@@ -18,6 +18,7 @@ import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
@@ -167,5 +168,12 @@ public class ApplicationFormControllerTest {
                 .andExpect(jsonPath("$[1].firstName").value("Jane"))
                 .andExpect(jsonPath("$[1].lastName").value("Doe"))
                 .andExpect(jsonPath("$[1].status").value("DECLINED"));
+    }
+
+    @Test
+    public void rejectApplicationForm() {
+        ApplicationFormDTO applicationFormDTO = createValidApplicationFormDTO();
+        applicationFormController.rejectApplication(3L, applicationFormDTO);
+        assertEquals(ApplicationStatus.DECLINED, applicationFormDTO.getStatus());
     }
 }
