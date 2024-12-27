@@ -29,6 +29,7 @@ public class ApplicationFormService {
 
     private final ApplicationFormRepository applicationFormRepository;
     private final UserRepository userRepository;
+    private double requiredWorkingHrsOfInternship = 680;
 
     @Autowired
     public ApplicationFormService(ApplicationFormRepository applicationFormRepository, UserRepository userRepository) {
@@ -204,8 +205,8 @@ public class ApplicationFormService {
         return applicationForm.getStatus().name();
     }
 
-    // This method changes the application status to 'accepted' after the supervisor clicked on the
-    // corresponding button in the frontend.
+    /* This method changes the application status to 'accepted' after the supervisor clicked on the
+    corresponding button in the frontend.*/
     public ApplicationFormDTO acceptApplication(Long userId) {
         ApplicationForm applicationForm = applicationFormRepository.findByUserID(userId);
         if (applicationForm.getStatus() == ApplicationStatus.ACCEPTED) {
@@ -224,8 +225,8 @@ public class ApplicationFormService {
         throw new UnsupportedOperationException("Die Anfrage konnte nicht verarbeitet werden.");
     }
 
-    // This method changes the application status to 'declined' after the supervisor clicked on the
-    // corresponding button in the frontend. The supervisor's feedback is saved to the database.
+    /* This method changes the application status to 'declined' after the supervisor clicked on the
+    corresponding button in the frontend. The supervisor's feedback is saved to the database.*/
     public ApplicationFormDTO rejectApplication(Long userId, ApplicationFormDTO applicationFormDTO) {
         ApplicationForm applicationForm = applicationFormRepository.findByUserID(userId);
         if (applicationForm.getStatus() == ApplicationStatus.ACCEPTED) {
@@ -250,11 +251,9 @@ public class ApplicationFormService {
     }
 
     public boolean requiredWorkingHrsFulfilled(ApplicationFormDTO applicationFormDTO) {
-        double requiredWorkingHrsOfInternship = 680;
         double totalWorkedHrsDuringInternship;
         double hrsPerDay = applicationFormDTO.getHrsPerWeek()/5;
 
-        // Arbeitstage (alle Tage minus Wochenenden und Feiertagen) mal Arbeitsstd./Tag
         totalWorkedHrsDuringInternship = allWorkingDaysInternship(applicationFormDTO) * hrsPerDay;
 
         return totalWorkedHrsDuringInternship >= requiredWorkingHrsOfInternship;
