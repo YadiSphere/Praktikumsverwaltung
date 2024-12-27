@@ -11,8 +11,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.DayOfWeek;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 @Service
@@ -113,12 +116,18 @@ public class ApplicationFormService {
             throw new IllegalStateException("Ein aktueller Antrag existiert bereits.");
         }
 
-        ApplicationForm applicationForm = mapDTOToEntity(applicationFormDTO);
-        applicationForm.setStatus(ApplicationStatus.RECEIVED);
-        applicationForm.setUser(user);
+        //Check, whether student is going to work at least 680 hrs during the internship before saving the applciation.
+        if(requiredWorkingHrsFulfilled(applicationFormDTO)){
+            ApplicationForm applicationForm = mapDTOToEntity(applicationFormDTO);
+            applicationForm.setStatus(ApplicationStatus.RECEIVED);
+            applicationForm.setUser(user);
 
-        ApplicationForm savedApplicationForm = applicationFormRepository.save(applicationForm);
-        return mapEntityToDTO(savedApplicationForm);
+            ApplicationForm savedApplicationForm = applicationFormRepository.save(applicationForm);
+            return mapEntityToDTO(savedApplicationForm);
+        }
+        else{
+            throw new IllegalStateException("Das Minimum von 680 Arbeitsstunden wird nicht erreicht.");
+        }
     }
 
     @Transactional(readOnly = true)
@@ -135,9 +144,9 @@ public class ApplicationFormService {
         updatedApplicationForm.setStatus(ApplicationStatus.DELETED);
     }
 
-    // Method allows supervisor to see all relevant applications.
-    // Relevant applications have either one of these statuses: received, flagged, declined
-    // Overview included: name, matriculation no., status of application, semester
+    /* Method allows supervisor to see all relevant applications.
+    Relevant applications have either one of these statuses: received, flagged, declined.
+    Overview included: name, matriculation no., status of application, semester.*/
     public List<ApplicationFormDTO_Lightweight> getOverviewOfAllApplicationForms(){
         List<ApplicationForm> applicationForms = applicationFormRepository.findAll();
         return applicationForms.stream()
@@ -232,6 +241,34 @@ public class ApplicationFormService {
             return mapEntityToDTO(applicationForm);
         }
         throw new UnsupportedOperationException("Die Anfrage konnte nicht verarbeitet werden.");
+    }
+
+    public boolean requiredWorkingHrsFulfilled(ApplicationFormDTO applicationFormDTO) {
+        double requiredWorkingHrsOfInternship = 680;
+        double totalWorkedHrsDuringInternship;
+        double hrsPerDay = applicationFormDTO.getHrsPerWeek()/5;
+
+        // Arbeitstage (alle Tage minus Wochenenden und Feiertagen) mal Arbeitsstd./Tag
+        totalWorkedHrsDuringInternship = allWorkingDaysInternship(applicationFormDTO) * hrsPerDay;
+
+        return totalWorkedHrsDuringInternship >= requiredWorkingHrsOfInternship;
+    }
+
+    public double allWorkingDaysInternship(ApplicationFormDTO applicationFormDTO) {
+        LocalDate beginningOfInternship = applicationFormDTO.getBeginningOfInternshipDate();
+        LocalDate endOfInternship = applicationFormDTO.getEndOfInternshipDate();
+
+        if(beginningOfInternship.isBefore(endOfInternship) && beginningOfInternship != null && endOfInternship != null) {
+            Predicate<LocalDate> isWeekend = date -> date.getDayOfWeek() == DayOfWeek.SATURDAY
+                    || date.getDayOfWeek() == DayOfWeek.SUNDAY;
+            List<LocalDate> businessdays = beginningOfInternship.datesUntil(endOfInternship)
+                    .filter(isWeekend.negate())
+                    .collect(Collectors.toList());
+            return businessdays.size();
+        }
+        else {
+            throw new IllegalArgumentException("Bitte überprüfe das Start- und Enddatum des Praktikums.");
+        }
     }
 }
 
