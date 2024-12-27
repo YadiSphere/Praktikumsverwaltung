@@ -29,7 +29,8 @@ public class ApplicationFormService {
 
     private final ApplicationFormRepository applicationFormRepository;
     private final UserRepository userRepository;
-    private double requiredWorkingHrsOfInternship = 680;
+    //Minimum of hours that need to be worked during the internship.
+    private final double requiredWorkingHrsOfInternship = 680;
 
     @Autowired
     public ApplicationFormService(ApplicationFormRepository applicationFormRepository, UserRepository userRepository) {
