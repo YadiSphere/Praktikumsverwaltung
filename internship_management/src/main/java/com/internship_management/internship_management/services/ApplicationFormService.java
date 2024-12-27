@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.internship_management.internship_management.dto.ApplicationFormDTO;
 import com.internship_management.internship_management.dto.ApplicationFormDTO_Lightweight;
+import com.internship_management.internship_management.dto.HolidayResponseDTO;
 import com.internship_management.internship_management.entities.ApplicationForm;
 import com.internship_management.internship_management.entities.User;
 import com.internship_management.internship_management.enums.ApplicationStatus;
@@ -288,34 +289,22 @@ public class ApplicationFormService {
 
     public List<LocalDate> findAllHolidays(LocalDate beginningOfInternship, LocalDate endOfInternship) {
         try{
-            String apiUrl = "https://get.api-feiertage.de?states=be";
-            String years = beginningOfInternship.getYear() == endOfInternship.getYear()
-                    ? String.valueOf(beginningOfInternship.getYear())
-                    : beginningOfInternship.getYear() + "," + endOfInternship.getYear();
+            String url = String.format("https://get.api-feiertage.de?years=%d,%d&all_states=1", beginningOfInternship.getYear(), endOfInternship.getYear());
+            WebClient webClient = WebClient.builder().baseUrl(url).build();
 
-            String result = webClient.get()
-                    .uri(uriBuilder -> uriBuilder
-                            .path("/")
-                            .queryParam("years", years) // Filter holidays according to year
-                            .queryParam("states", "be") // Filter for holidays in Berlin
-                            .build())
+            //Call API
+            HolidayResponseDTO[] response = webClient.get()
                     .retrieve()
-                    .bodyToMono(String.class) // JSON-Antwort als String abrufen
+                    .bodyToMono(HolidayResponseDTO[].class)
                     .block();
 
-            return parseHolidaysFromJson(response);
+            //Filter for holidays during the internship.
+            return List.of(response).stream()
+                    .map(HolidayResponseDTO::getDate)
+                    .filter(date -> !date.isBefore(beginningOfInternship) && !date.isAfter(endOfInternship))
+                    .collect(Collectors.toList());
         } catch (Exception e) {
             throw new IllegalStateException("Fehler beim Abrufen der Feiertage: " + e.getMessage());
-        }
-    }
-
-    private List<LocalDate> parseHolidaysFromJson(Response response) {
-        try {
-            ObjectMapper objectMapper = new ObjectMapper();
-            List<String> holidays = objectMapper.readValue(jsonResponse, new TypeReference<>() {
-            });
-        } catch (Exception e) {
-            throw new IllegalStateException("Fehler beim Parsen der Feiertage: " + e.getMessage());
         }
     }
 }
