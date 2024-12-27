@@ -301,6 +301,7 @@ public class ApplicationFormService {
             //Filter for holidays during the internship.
             return List.of(response).stream()
                     .map(HolidayResponseDTO::getDate)
+                    // Exclude all holidays before or after the internship.
                     .filter(date -> !date.isBefore(beginningOfInternship) && !date.isAfter(endOfInternship))
                     .collect(Collectors.toList());
         } catch (Exception e) {
