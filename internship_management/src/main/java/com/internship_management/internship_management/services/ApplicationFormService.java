@@ -171,16 +171,19 @@ public class ApplicationFormService {
             throw new IllegalArgumentException("Antragsformular wurde nicht gefunden");
         }
 
-        ApplicationForm applicationForm = mapDTOToEntity(applicationFormDTO);
+        if(requiredWorkingHrsFulfilled(applicationFormDTO)){
+            ApplicationForm applicationForm = mapDTOToEntity(applicationFormDTO);
 
-        // Check whether application is flagged
-        if (applicationFormRepository.findStatusByApplicationId(applicationId) == ApplicationStatus.FLAGGED) {
-            // Status changes from 'FLAGGED'
-            applicationForm.setStatus(ApplicationStatus.RECEIVED);
-            // Updated form is saved
-            applicationFormRepository.save(applicationForm);
+            // Check whether application is flagged
+            if (applicationFormRepository.findStatusByApplicationId(applicationId) == ApplicationStatus.FLAGGED) {
+                // Status changes from 'FLAGGED'
+                applicationForm.setStatus(ApplicationStatus.RECEIVED);
+                // Updated form is saved
+                applicationFormRepository.save(applicationForm);
+            }
+            return mapEntityToDTO(applicationForm);
         }
-        return mapEntityToDTO(applicationForm);
+        return null;
     }
 
     /*
