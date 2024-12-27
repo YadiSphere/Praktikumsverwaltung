@@ -72,7 +72,7 @@ public class ApplicationFormControllerTest {
                 .scopeOfDuties("Entwicklung von Software")
                 .build();
     }
-    private ApplicationFormDTO createValidApplicationFormDTO2(){
+    private ApplicationFormDTO createInvalidApplicationFormDTO(){
         return ApplicationFormDTO.builder()
                 .applicationId(2L)
                 .firstName("Jane")
@@ -96,8 +96,8 @@ public class ApplicationFormControllerTest {
                 .personOfContact("Mr Teamlead")
                 .phoneNumberCompany("0122345")
                 .emailCompany("teamlead-2@mail.com")
-                .beginningOfInternshipDate(LocalDate.of(2025, 03, 01))
-                .endOfInternshipDate(LocalDate.of(2025, 07, 30))
+                .beginningOfInternshipDate(LocalDate.of(2025, 04, 30))
+                .endOfInternshipDate(LocalDate.of(2025, 05, 02))
                 .employmentStructure(EmploymentStructure.PARTTIME)
                 .hrsPerWeek(12.5)
                 .fieldOfApplication("IT")
@@ -182,5 +182,24 @@ public class ApplicationFormControllerTest {
         ApplicationFormDTO applicationFormDTO = createValidApplicationFormDTO();
         applicationFormController.rejectApplication(3L, applicationFormDTO);
         assertEquals(ApplicationStatus.DECLINED, applicationFormDTO.getStatus());
+    }
+
+    @Test
+    public void allWorkingDaysInternship() {
+        ApplicationFormDTO applicationFormDTO = createInvalidApplicationFormDTO();
+        double result = applicationFormService.allWorkingDaysInternship(applicationFormDTO);
+        assertEquals(1, result);
+    }
+
+    @Test
+    public void requiredWorkingHrsFulfilled_Success() {
+        ApplicationFormDTO applicationFormDTO = createValidApplicationFormDTO();
+        assertEquals(true, applicationFormService.requiredWorkingHrsFulfilled(applicationFormDTO));
+    }
+
+    @Test
+    public void requiredWorkingHrsFulfilled_Failure() {
+        ApplicationFormDTO applicationFormDTO = createInvalidApplicationFormDTO();
+        assertEquals(false, applicationFormService.requiredWorkingHrsFulfilled(applicationFormDTO));
     }
 }
