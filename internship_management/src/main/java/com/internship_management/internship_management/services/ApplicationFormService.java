@@ -1,5 +1,7 @@
 package com.internship_management.internship_management.services;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.internship_management.internship_management.dto.ApplicationFormDTO;
 import com.internship_management.internship_management.dto.ApplicationFormDTO_Lightweight;
 import com.internship_management.internship_management.entities.ApplicationForm;
@@ -7,6 +9,7 @@ import com.internship_management.internship_management.entities.User;
 import com.internship_management.internship_management.enums.ApplicationStatus;
 import com.internship_management.internship_management.repositories.ApplicationFormRepository;
 import com.internship_management.internship_management.repositories.UserRepository;
+import org.apache.catalina.connector.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,6 +20,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
+import org.springframework.web.reactive.function.client.WebClient;
+
 
 @Service
 public class ApplicationFormService {
@@ -259,15 +264,58 @@ public class ApplicationFormService {
         LocalDate endOfInternship = applicationFormDTO.getEndOfInternshipDate();
 
         if(beginningOfInternship.isBefore(endOfInternship) && beginningOfInternship != null && endOfInternship != null) {
+            // Determine which days are on the weekend to exclude them later.
             Predicate<LocalDate> isWeekend = date -> date.getDayOfWeek() == DayOfWeek.SATURDAY
                     || date.getDayOfWeek() == DayOfWeek.SUNDAY;
-            List<LocalDate> businessdays = beginningOfInternship.datesUntil(endOfInternship)
+
+            // Get all holidays during internship.
+            List<LocalDate> holidays = findAllHolidays(beginningOfInternship, endOfInternship);
+
+            // Filter for all days that aren't weekends.
+            List<LocalDate> businessDays = beginningOfInternship.datesUntil(endOfInternship)
                     .filter(isWeekend.negate())
                     .collect(Collectors.toList());
-            return businessdays.size();
+
+            // Exclude all holidays from the business days.
+            businessDays.removeAll(holidays);
+
+            return businessDays.size();
         }
         else {
             throw new IllegalArgumentException("Bitte überprüfe das Start- und Enddatum des Praktikums.");
+        }
+    }
+
+    public List<LocalDate> findAllHolidays(LocalDate beginningOfInternship, LocalDate endOfInternship) {
+        try{
+            String apiUrl = "https://get.api-feiertage.de?states=be";
+            String years = beginningOfInternship.getYear() == endOfInternship.getYear()
+                    ? String.valueOf(beginningOfInternship.getYear())
+                    : beginningOfInternship.getYear() + "," + endOfInternship.getYear();
+
+            String result = webClient.get()
+                    .uri(uriBuilder -> uriBuilder
+                            .path("/")
+                            .queryParam("years", years) // Filter holidays according to year
+                            .queryParam("states", "be") // Filter for holidays in Berlin
+                            .build())
+                    .retrieve()
+                    .bodyToMono(String.class) // JSON-Antwort als String abrufen
+                    .block();
+
+            return parseHolidaysFromJson(response);
+        } catch (Exception e) {
+            throw new IllegalStateException("Fehler beim Abrufen der Feiertage: " + e.getMessage());
+        }
+    }
+
+    private List<LocalDate> parseHolidaysFromJson(Response response) {
+        try {
+            ObjectMapper objectMapper = new ObjectMapper();
+            List<String> holidays = objectMapper.readValue(jsonResponse, new TypeReference<>() {
+            });
+        } catch (Exception e) {
+            throw new IllegalStateException("Fehler beim Parsen der Feiertage: " + e.getMessage());
         }
     }
 }
