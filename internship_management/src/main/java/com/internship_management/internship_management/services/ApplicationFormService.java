@@ -1,7 +1,5 @@
 package com.internship_management.internship_management.services;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.internship_management.internship_management.dto.ApplicationFormDTO;
 import com.internship_management.internship_management.dto.ApplicationFormDTO_Lightweight;
 import com.internship_management.internship_management.dto.HolidayResponseDTO;
@@ -10,10 +8,10 @@ import com.internship_management.internship_management.entities.User;
 import com.internship_management.internship_management.enums.ApplicationStatus;
 import com.internship_management.internship_management.repositories.ApplicationFormRepository;
 import com.internship_management.internship_management.repositories.UserRepository;
-import org.apache.catalina.connector.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.reactive.function.client.WebClient;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
@@ -21,7 +19,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
-import org.springframework.web.reactive.function.client.WebClient;
 
 
 @Service

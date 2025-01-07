@@ -52,29 +52,37 @@ public class ApplicationFormController {
        }
    }
 
-   @DeleteMapping("/{id}")
-   public ResponseEntity<ApplicationFormDTO> deleteApplicationForm(@PathVariable Long id, @RequestParam Long userId) {
-        ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByUserId(userId);
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteApplicationForm(@PathVariable Long id, @RequestParam Long userId) {
         try {
-            ApplicationForm updatedApplicationForm = applicationFormRepository.findByApplicationId(id);
-            if (updatedApplicationForm == null) {
-                // Return BAD_REQUEST if the application form is not found
-                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
+            // Prüfen, ob der Antrag existiert
+            ApplicationForm applicationForm = applicationFormRepository.findByApplicationId(id);
+            if (applicationForm == null) {
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                        .body("Antrag mit der ID " + id + " wurde nicht gefunden.");
             }
-                applicationFormService.deleteApplicationForm(updatedApplicationForm);
-                applicationFormDTO = applicationFormService.mapEntityToDTO(updatedApplicationForm);
-                URI location = ServletUriComponentsBuilder
-                        .fromCurrentRequest()
-                        .path("/{id}")
-                        .buildAndExpand(applicationFormDTO.getApplicationId())
-                        .toUri();
-                return ResponseEntity.created(location).body(applicationFormDTO);
+
+            // Überprüfen, ob der Status IN_PROGRESS oder ACCEPTED ist
+            if (applicationForm.getStatus() == ApplicationStatus.IN_PROGRESS
+                    || applicationForm.getStatus() == ApplicationStatus.ACCEPTED) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                        .body("Löschen nicht möglich. Der Antrag hat den Status: "
+                                + applicationForm.getStatus());
+            }
+
+            // Antragstatus auf gelöscht, wenn die Bedingungen erfüllt sind
+            applicationFormService.deleteApplicationForm(applicationForm);
+
+            return ResponseEntity.status(HttpStatus.OK)
+                    .body("Antrag mit der ID " + id + " wurde erfolgreich gelöscht.");
 
         } catch (IllegalStateException e) {
-            // Error handling when the user is not found
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
+            // Fehlerbehandlung für ungültige Benutzer-ID
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body("Ungültige Benutzer-ID oder Fehler beim Löschen.");
         }
     }
+
 
     @GetMapping("/user/{userId}")
     // assuming that the User ID is handed down from the frontend

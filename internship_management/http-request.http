@@ -1,46 +1,76 @@
+POST http://localhost:3000/api/users/registration
+Content-Type: application/json
 
-POST http://localhost:8080/api/application-forms/2
+{
+  "email": "sophia@student.htw-berlin.de",
+  "password": "sicheresPasswort"
+}
+
+
+###
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "s12345@student.htw-berlin.de",
+  "password": "sicheresPasswort"
+}
+
+###
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "sophia@student.htw-berlin.de",
+  "password": "unsicheresPasswort"
+}
+
+
+###
+POST http://localhost:3000/api/application-forms/6
 Content-Type: application/json
 
     {
-  "firstName": "John",
-  "lastName": "Doe",
+  "firstName": "Lea",
+  "lastName": "Leander",
   "matriculationNumber": "123456",
-  "birthDate": "2000-01-01",
-  "addressStudent": "Example Street 1",
+  "birthDate": "2001-01-01",
+  "addressStudent": "Schöne Straße 2",
   "postalCodeAndCityStudent": "12345 Berlin",
-  "phoneNumberStudent": "+49 123 4567890",
-  "emailStudent": "john.doe@student.htw-berlin.de",
-  "supervisor": "Prof. Schmidt",
-  "semester": 5,
-  "typeOfSemester": "WINTER",
-  "titleOfPracticalCourses": "Advanced Java Programming",
+  "phoneNumberStudent": "0177872227779",
+  "emailStudent": "s123456@student.htw-berlin.de",
+  "supervisor": "Herr Feiheit",
+  "semester": 4,
+  "typeOfSemester": "SUMMER",
+  "titleOfPracticalCourses": "Consulting",
   "declarationOfCompletePerformanceRecords": true,
   "missingPerformanceRecords": "None",
   "applicationForExceptionalApproval": false,
-  "internshipCompany": "TechCorp GmbH",
-  "addressCompany": "Innovation Alley 3",
-  "postalCodeAndCityCompany": "56789 Hamburg",
-  "personOfContact": "Anna Müller",
-  "phoneNumberCompany": "+49 321 9876543",
-  "emailCompany": "contact@techcorp.de",
+  "internshipCompany": "IBM Consulting",
+  "addressCompany": "Irgendwo Straße 1",
+  "postalCodeAndCityCompany": "10234 Berlin",
+  "personOfContact": "Anna Banana",
+  "phoneNumberCompany": "+000999888777",
+  "emailCompany": "contact@ibm.de",
   "beginningOfInternshipDate": "2025-02-01",
-  "endOfInternshipDate": "2025-07-31",
-  "workMode": "FULLTIME",
+  "endOfInternshipDate": "2026-07-31",
+  "workMode": "PART TIME",
   "hrsPerWeek": 40.0,
-  "fieldOfApplication": "Software Development",
-  "scopeOfDuties": "Backend development and database management"
-
+  "fieldOfApplication": "Consulting",
+  "scopeOfDuties": "sell our beautiful product"
 
 }
 
 ###
 
-DELETE http://localhost:8080/api/application-forms/1?userId=2
+DELETE http://localhost:3000/api/application-forms/2
 Content-Type: application/json
 
 ###
-POST http://localhost:8080/api/auth/login
-Content-Type: application/json
+GET http://localhost:3000/api/application-forms/applications-overview
+
+
+
+
 
 
