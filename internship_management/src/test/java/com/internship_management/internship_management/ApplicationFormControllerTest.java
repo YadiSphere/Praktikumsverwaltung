@@ -3,6 +3,7 @@ package com.internship_management.internship_management;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.internship_management.internship_management.controller.ApplicationFormController;
 import com.internship_management.internship_management.dto.ApplicationFormDTO;
+import com.internship_management.internship_management.dto.ApplicationFormDTO_Lightweight;
 import com.internship_management.internship_management.enums.ApplicationStatus;
 import com.internship_management.internship_management.enums.EmploymentStructure;
 import com.internship_management.internship_management.enums.SemesterType;
@@ -11,13 +12,13 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
-import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
@@ -71,7 +72,7 @@ public class ApplicationFormControllerTest {
                 .scopeOfDuties("Entwicklung von Software")
                 .build();
     }
-    private ApplicationFormDTO createValidApplicationFormDTO2(){
+    private ApplicationFormDTO createInvalidApplicationFormDTO(){
         return ApplicationFormDTO.builder()
                 .applicationId(2L)
                 .firstName("Jane")
@@ -95,13 +96,31 @@ public class ApplicationFormControllerTest {
                 .personOfContact("Mr Teamlead")
                 .phoneNumberCompany("0122345")
                 .emailCompany("teamlead-2@mail.com")
-                .beginningOfInternshipDate(LocalDate.of(2025, 03, 01))
-                .endOfInternshipDate(LocalDate.of(2025, 07, 30))
+                .beginningOfInternshipDate(LocalDate.of(2025, 04, 30))
+                .endOfInternshipDate(LocalDate.of(2025, 05, 02))
                 .employmentStructure(EmploymentStructure.PARTTIME)
                 .hrsPerWeek(12.5)
                 .fieldOfApplication("IT")
                 .scopeOfDuties("tasks")
                 .status(ApplicationStatus.DECLINED)
+                .build();
+    }
+    private ApplicationFormDTO_Lightweight createValidApplicationFormDTO_Lightweight() {
+        return ApplicationFormDTO_Lightweight.builder()
+                .firstName("Max")
+                .lastName("Mustermann")
+                .matriculationNumber("123456")
+                .semester(5)
+                .status(ApplicationStatus.RECEIVED)
+                .build();
+    }
+    private ApplicationFormDTO_Lightweight createValidApplicationFormDTO_Lightweight2() {
+        return ApplicationFormDTO_Lightweight.builder()
+                .firstName("Lisa")
+                .lastName("Musterfrau")
+                .matriculationNumber("9876543")
+                .semester(3)
+                .status(ApplicationStatus.RECEIVED)
                 .build();
     }
 
@@ -130,11 +149,11 @@ public class ApplicationFormControllerTest {
     @Test
     public void getOverviewAllApplicationForms() throws Exception {
         // Create forms to display
-        ApplicationFormDTO form1 = createValidApplicationFormDTO();
-        ApplicationFormDTO form2 = createValidApplicationFormDTO();
+        ApplicationFormDTO_Lightweight form1 = createValidApplicationFormDTO_Lightweight();
+        ApplicationFormDTO_Lightweight form2 = createValidApplicationFormDTO_Lightweight2();
 
-        List<ApplicationFormDTO> mockForms = Arrays.asList(form1, form2);
-        when(applicationFormService.getAllApplicationForms()).thenReturn(mockForms);
+        List<ApplicationFormDTO_Lightweight> mockForms = Arrays.asList(form1, form2);
+        when(applicationFormService.getOverviewOfAllApplicationForms()).thenReturn(mockForms);
 
         // Act & assert
         mockMvc.perform(get("/application-forms/applications-overview")
@@ -149,5 +168,38 @@ public class ApplicationFormControllerTest {
                 .andExpect(jsonPath("$[1].firstName").value("Jane"))
                 .andExpect(jsonPath("$[1].lastName").value("Doe"))
                 .andExpect(jsonPath("$[1].status").value("DECLINED"));
+    }
+
+    @Test
+    public void acceptApplicationForm() {
+        ApplicationFormDTO applicationFormDTO = createValidApplicationFormDTO();
+        applicationFormController.acceptApplication(2L, applicationFormDTO);
+        assertEquals(ApplicationStatus.ACCEPTED, applicationFormDTO.getStatus());
+    }
+
+    @Test
+    public void rejectApplicationForm() {
+        ApplicationFormDTO applicationFormDTO = createValidApplicationFormDTO();
+        applicationFormController.rejectApplication(3L, applicationFormDTO);
+        assertEquals(ApplicationStatus.DECLINED, applicationFormDTO.getStatus());
+    }
+
+    @Test
+    public void allWorkingDaysInternship() {
+        ApplicationFormDTO applicationFormDTO = createInvalidApplicationFormDTO();
+        double result = applicationFormService.allWorkingDaysInternship(applicationFormDTO);
+        assertEquals(1, result);
+    }
+
+    @Test
+    public void requiredWorkingHrsFulfilled_Success() {
+        ApplicationFormDTO applicationFormDTO = createValidApplicationFormDTO();
+        assertEquals(true, applicationFormService.requiredWorkingHrsFulfilled(applicationFormDTO));
+    }
+
+    @Test
+    public void requiredWorkingHrsFulfilled_Failure() {
+        ApplicationFormDTO applicationFormDTO = createInvalidApplicationFormDTO();
+        assertEquals(false, applicationFormService.requiredWorkingHrsFulfilled(applicationFormDTO));
     }
 }

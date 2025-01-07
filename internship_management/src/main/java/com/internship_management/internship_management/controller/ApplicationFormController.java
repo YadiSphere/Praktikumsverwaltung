@@ -1,6 +1,7 @@
 package com.internship_management.internship_management.controller;
 
 import com.internship_management.internship_management.dto.ApplicationFormDTO;
+import com.internship_management.internship_management.dto.ApplicationFormDTO_Lightweight;
 import com.internship_management.internship_management.entities.ApplicationForm;
 import com.internship_management.internship_management.enums.ApplicationStatus;
 import com.internship_management.internship_management.repositories.ApplicationFormRepository;
@@ -97,8 +98,8 @@ public class ApplicationFormController {
 
     // Returning all application forms without a URI.
     @GetMapping("/applications-overview")
-    public ResponseEntity<List<ApplicationFormDTO>> getOverviewAllApplicationForms() {
-        List<ApplicationFormDTO> applicationFormDTOS = applicationFormService.getAllApplicationForms();
+    public ResponseEntity<List<ApplicationFormDTO_Lightweight>> getOverviewAllApplicationForms() {
+        List<ApplicationFormDTO_Lightweight> applicationFormDTOS = applicationFormService.getOverviewOfAllApplicationForms();
         if (applicationFormDTOS.isEmpty()) {
             // Returns empty list when there aren't any application forms
             return ResponseEntity.ok(Collections.emptyList());
@@ -165,10 +166,28 @@ public class ApplicationFormController {
                     .path("/{id}")
                     .buildAndExpand(applicationFormDTO.getApplicationId())
                     .toUri();
-            return ResponseEntity.created(location).body("Der Antrag wurde erfolgreich genehmigt.");
+            return ResponseEntity.created(location).body("Der Antrag wurde erfolgreich abgelehnt.");
         } catch (IllegalStateException e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
     }
 
+    // Application is accepted by supervisor which leads to a change in the application form status.
+    @PostMapping("/{id}/status")
+    public ResponseEntity<String> rejectApplication(@PathVariable Long userId, @RequestBody ApplicationFormDTO applicationFormDTO) {
+        try {
+            // Call on service method
+            applicationFormService.rejectApplication(userId, applicationFormDTO);
+
+            // Return a success message
+            URI location = ServletUriComponentsBuilder
+                    .fromCurrentRequest()
+                    .path("/{id}")
+                    .buildAndExpand(applicationFormDTO.getApplicationId())
+                    .toUri();
+            return ResponseEntity.created(location).body("Der Antrag wurde erfolgreich abgelehnt.");
+        } catch (IllegalStateException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
+    }
 }
