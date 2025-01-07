@@ -162,11 +162,11 @@ public class ApplicationFormController {
     }
 
     // Application is accepted by supervisor which leads to a change in the application form status.
-    @PostMapping("/{id}/status")
-    public ResponseEntity<String> acceptApplication(@PathVariable Long userId, @RequestBody ApplicationFormDTO applicationFormDTO) {
+    @PostMapping("/application-forms/{id}/accept")
+    public ResponseEntity<String> acceptApplication(@PathVariable Long id, @RequestBody ApplicationFormDTO applicationFormDTO) {
         try {
             // Call on service method
-            applicationFormService.acceptApplication(userId);
+            applicationFormService.acceptApplication(id);
 
             // Return a success message
             URI location = ServletUriComponentsBuilder

@@ -117,7 +117,7 @@ public class ApplicationFormService {
         User user = userRepository.findById(user_id)
                 .orElseThrow(() -> new IllegalArgumentException("Benutzer nicht gefunden"));
 
-        if (applicationFormRepository.findByUserId(user_id).isPresent()) {
+        if (applicationFormRepository.findByUser_id(user_id).isPresent()) {
             throw new IllegalStateException("Ein aktueller Antrag existiert bereits.");
         }
 
@@ -137,7 +137,7 @@ public class ApplicationFormService {
 
     @Transactional(readOnly = true)
     public ApplicationFormDTO getApplicationFormByUserId(Long user_id){
-        Optional<ApplicationForm> applicationForm = applicationFormRepository.findByUserId(user_id);
+        Optional<ApplicationForm> applicationForm = applicationFormRepository.findByUser_id(user_id);
         if (applicationForm.isEmpty()) {
             return null;
         }
@@ -198,7 +198,7 @@ public class ApplicationFormService {
                 .orElseThrow(() -> new IllegalArgumentException("Antragsformular wurde nicht gefunden."));
 
         // Check if the application form belongs to the given user
-        if (!applicationForm.getUser().getUserId().equals(userId)) {
+        if (!applicationForm.getUser().getId().equals(userId)) {
             throw new IllegalStateException("Dieses Antragsformular ist nicht Eigentum des Nutzers");
         }
 
@@ -209,19 +209,19 @@ public class ApplicationFormService {
     /* This method changes the application status to 'accepted' after the supervisor clicked on the
     corresponding button in the frontend.*/
     public ApplicationFormDTO acceptApplication(Long userId) {
-        ApplicationForm applicationForm = applicationFormRepository.findByUserID(userId);
-        if (applicationForm.getStatus() == ApplicationStatus.ACCEPTED) {
+        Optional<ApplicationForm> applicationForm = applicationFormRepository.findByUserId(userId);
+        if (applicationForm.get().getStatus() == ApplicationStatus.ACCEPTED) {
             throw new IllegalArgumentException("Der Praktikumsantrag wurde bereits genehmigt.");
         }
-        else if (applicationForm.getStatus() == ApplicationStatus.DECLINED) {
+        else if (applicationForm.get().getStatus() == ApplicationStatus.DECLINED) {
             throw new IllegalArgumentException("Der Praktikumsantrag wurde bereits abgelehnt.");
         }
-        else if (applicationForm.getStatus() == ApplicationStatus.DELETED) {
+        else if (applicationForm.get().getStatus() == ApplicationStatus.DELETED) {
             throw new IllegalArgumentException("Der Praktikumsantrag wurde von der antragsstellenden Person gelöscht und kann nicht mehr genehmigt werden.");
         }
-        else if (applicationForm.getStatus() == ApplicationStatus.RECEIVED || applicationForm.getStatus() == ApplicationStatus.IN_PROGRESS) {
-            applicationForm.setStatus(ApplicationStatus.ACCEPTED);
-            return mapEntityToDTO(applicationForm);
+        else if (applicationForm.get().getStatus() == ApplicationStatus.RECEIVED || applicationForm.get().getStatus() == ApplicationStatus.IN_PROGRESS) {
+            applicationForm.get().setStatus(ApplicationStatus.ACCEPTED);
+            return mapEntityToDTO(applicationForm.orElse(null));
         }
         throw new UnsupportedOperationException("Die Anfrage konnte nicht verarbeitet werden.");
     }
@@ -229,24 +229,24 @@ public class ApplicationFormService {
     /* This method changes the application status to 'declined' after the supervisor clicked on the
     corresponding button in the frontend. The supervisor's feedback is saved to the database.*/
     public ApplicationFormDTO rejectApplication(Long userId, ApplicationFormDTO applicationFormDTO) {
-        ApplicationForm applicationForm = applicationFormRepository.findByUserID(userId);
-        if (applicationForm.getStatus() == ApplicationStatus.ACCEPTED) {
+        Optional<ApplicationForm> applicationForm = applicationFormRepository.findByUserId(userId);
+        if (applicationForm.get().getStatus() == ApplicationStatus.ACCEPTED) {
             throw new IllegalArgumentException("Der Praktikumsantrag wurde bereits genehmigt.");
         }
-        else if (applicationForm.getStatus() == ApplicationStatus.DECLINED) {
+        else if (applicationForm.get().getStatus() == ApplicationStatus.DECLINED) {
             throw new IllegalArgumentException("Der Praktikumsantrag wurde bereits abgelehnt.");
         }
-        else if (applicationForm.getStatus() == ApplicationStatus.DELETED) {
+        else if (applicationForm.get().getStatus() == ApplicationStatus.DELETED) {
             throw new IllegalArgumentException("Der Praktikumsantrag wurde von der antragsstellenden Person gelöscht und kann nicht mehr genehmigt werden.");
         }
-        else if (applicationForm.getStatus() == ApplicationStatus.RECEIVED || applicationForm.getStatus() == ApplicationStatus.IN_PROGRESS) {
-            applicationForm.setStatus(ApplicationStatus.DECLINED);
+        else if (applicationForm.get().getStatus() == ApplicationStatus.RECEIVED || applicationForm.get().getStatus() == ApplicationStatus.IN_PROGRESS) {
+            applicationForm.get().setStatus(ApplicationStatus.DECLINED);
             // The supervisor's feedback is extracted from the DTO
-            applicationForm.setSupervisorFeedback(applicationFormDTO.getSupervisorFeedback());
+            applicationForm.get().setSupervisorFeedback(applicationFormDTO.getSupervisorFeedback());
             /*
             FRAGE: Ist das ausreichend so? Muss ich das Form noch in der DB speichern?
              */
-            return mapEntityToDTO(applicationForm);
+            return mapEntityToDTO(applicationForm.orElse(null));
         }
         throw new UnsupportedOperationException("Die Anfrage konnte nicht verarbeitet werden.");
     }

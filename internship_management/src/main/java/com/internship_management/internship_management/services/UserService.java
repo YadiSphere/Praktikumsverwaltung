@@ -34,7 +34,7 @@ public class UserService {
     // Convert User to User DTO.
     public UserDTO mapUserToDTO(User user){
         UserDTO userDTO = new UserDTO(user.getEmail(), user.getPassword());
-        userDTO.setUserId(user.getUserId());
+        userDTO.setUserId(user.getId());
         userDTO.setUserRole(user.getRole());
         return userDTO;
     }

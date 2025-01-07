@@ -33,7 +33,7 @@ public class GetApplicationStatusTests {
 
             // Setup test user
             testUser = new User();
-            testUser.setUserId(1L);
+            testUser.setId(1L);
             testUser.setEmail("test@example.com");
             testUser.setPassword("password");
 
@@ -86,7 +86,7 @@ public class GetApplicationStatusTests {
         @Test
         void getApplicationStatus_userMismatch() {
             // Mock repository behavior
-            testUser.setUserId(2L); // Simulate a different user
+            testUser.setId(2L); // Simulate a different user
             when(applicationFormRepository.findById(1L)).thenReturn(Optional.of(testApplicationForm));
 
             // Call the method and expect exception
