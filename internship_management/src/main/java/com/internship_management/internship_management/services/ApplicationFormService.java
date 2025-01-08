@@ -105,7 +105,8 @@ public class ApplicationFormService {
                 applicationForm.getHrsPerWeek(),
                 applicationForm.getFieldOfApplication(),
                 applicationForm.getScopeOfDuties(),
-                applicationForm.getStatus());
+                applicationForm.getStatus(),
+                applicationForm.getComments());
     }
 
     public ApplicationFormDTO mapEntityToSmallerDTO(ApplicationForm applicationForm) {
