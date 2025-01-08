@@ -166,6 +166,19 @@ public class ApplicationFormService {
     }
 
 
+    public ApplicationForm flagApplicationForm(Long id, ApplicationFormDTO applicationFormDTO) {
+        ApplicationForm applicationForm = applicationFormRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Antragsformular nicht gefunden."));
+
+        if(applicationForm.getStatus() == ApplicationStatus.ACCEPTED){
+            throw new IllegalArgumentException("Der Antrag kann nicht bemängelt werden, weil er bereits in genehmigtem Zustand befindet.");
+        }
+
+        applicationForm.setStatus(ApplicationStatus.FLAGGED);
+        applicationForm.setComments(applicationFormDTO.getComments());
+
+        return applicationFormRepository.save(applicationForm);
+    }
 }
 
 

@@ -105,7 +105,9 @@ public class ApplicationFormController {
 
     // Saving edited application form after student adjusted it was flagged by the supervisor
     @PutMapping("/{applicationId}")
-    public ResponseEntity<ApplicationFormDTO> updateFlaggedApplicationForm(@PathVariable Long applicationId, @RequestBody ApplicationFormDTO applicationFormDTO) {
+    public ResponseEntity<ApplicationFormDTO> updateFlaggedApplicationForm(
+            @PathVariable Long applicationId,
+            @RequestBody ApplicationFormDTO applicationFormDTO) {
         try {
             applicationFormService.saveEditedApplicationForm(applicationId, applicationFormDTO);
 
@@ -123,5 +125,18 @@ public class ApplicationFormController {
         }
     }
 
+    @PostMapping("/application-forms/{id}/flag")
+    public ResponseEntity<?> flagApplicationForm(
+            @PathVariable Long id,
+            @RequestBody ApplicationFormDTO applicationFormDTO){
+
+        try {
+            ApplicationForm applicationForm = applicationFormService.flagApplicationForm(id, applicationFormDTO);
+            return ResponseEntity.ok(applicationFormService.mapEntityToDTO(applicationForm));
+        }
+        catch (IllegalStateException  e){
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
+    }
 
 }
