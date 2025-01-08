@@ -3,7 +3,6 @@ package com.internship_management.internship_management.controller;
 import com.internship_management.internship_management.dto.ApplicationFormDTO;
 import com.internship_management.internship_management.entities.ApplicationForm;
 import com.internship_management.internship_management.repositories.ApplicationFormRepository;
-import com.internship_management.internship_management.repositories.UserRepository;
 import com.internship_management.internship_management.services.ApplicationFormService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
