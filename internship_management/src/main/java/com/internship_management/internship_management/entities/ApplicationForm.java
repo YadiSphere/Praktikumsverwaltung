@@ -70,6 +70,8 @@ public class ApplicationForm {
     @Enumerated(EnumType.STRING)
     private ApplicationStatus status;
 
+    private String comments;
+
     public ApplicationForm(String firstName,
                            String lastName,
                            String matriculationNumber,
