@@ -147,10 +147,10 @@ public class ApplicationFormService {
     }
 
     // Allow student to edit form after it was flagged
-    public ApplicationFormDTO saveEditedApplicationForm(Long applicationId, ApplicationFormDTO applicationFormDTO) {
+    public void saveEditedApplicationForm(Long applicationId, ApplicationFormDTO applicationFormDTO) {
         // Check whether application exists
         if (applicationId == null) {
-            return null;
+            return;
         }
 
         ApplicationForm applicationForm = mapDTOToEntity(applicationFormDTO);
@@ -162,6 +162,6 @@ public class ApplicationFormService {
             // Updated form is saved
             applicationFormRepository.save(applicationForm);
         }
-        return mapEntityToDTO(applicationForm);
+        mapEntityToDTO(applicationForm);
     }
 }
