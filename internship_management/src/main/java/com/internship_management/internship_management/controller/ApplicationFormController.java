@@ -24,7 +24,7 @@ public class ApplicationFormController {
     private final ApplicationFormRepository applicationFormRepository;
 
     @Autowired
-    public ApplicationFormController(ApplicationFormService applicationFormService, ApplicationFormRepository applicationFormRepository, UserRepository userRepository) {
+    public ApplicationFormController(ApplicationFormService applicationFormService, ApplicationFormRepository applicationFormRepository) {
         this.applicationFormService = applicationFormService;
         this.applicationFormRepository = applicationFormRepository;
     }
@@ -123,4 +123,6 @@ public class ApplicationFormController {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
         }
     }
+
+
 }
