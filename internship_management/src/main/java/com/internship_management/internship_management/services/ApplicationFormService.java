@@ -166,17 +166,36 @@ public class ApplicationFormService {
     }
 
 
+    /**
+     * Flags an application form by setting its status to "FLAGGED" and adding comments from the supervisor.
+     *
+     * @param id The unique identifier of the application form to be flagged.
+     * @param applicationFormDTO Contains the comments that explain why the application form is flagged.
+     * @return The updated application form after it has been flagged.
+     * @throws IllegalArgumentException if the application form is not found or if the application is already accepted.
+     */
+
     public ApplicationForm flagApplicationForm(Long id, ApplicationFormDTO applicationFormDTO) {
+
+        // Retrieve the application form from the repository using the provided ID.
+        // If the form is not found, throw an exception with an error message.
+
         ApplicationForm applicationForm = applicationFormRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Antragsformular nicht gefunden."));
 
+        // Check if the application form has already been accepted.
+        // If so, throw an exception because accepted applications cannot be flagged.
         if(applicationForm.getStatus() == ApplicationStatus.ACCEPTED){
-            throw new IllegalArgumentException("Der Antrag kann nicht bemängelt werden, weil er bereits in genehmigtem Zustand befindet.");
+            throw new IllegalArgumentException("Der Antrag kann nicht bemängelt werden, weil er sich bereits in genehmigtem Zustand befindet.");
         }
 
+        // Set the status of the application form to "FLAGGED".
         applicationForm.setStatus(ApplicationStatus.FLAGGED);
+
+        // Add the comments from the DTO to the application form to explain the flagging reason.
         applicationForm.setComments(applicationFormDTO.getComments());
 
+        // Save the updated application form back to the repository and return it.
         return applicationFormRepository.save(applicationForm);
     }
 }
