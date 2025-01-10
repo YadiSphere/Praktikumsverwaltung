@@ -1,6 +1,7 @@
 package com.internship_management.internship_management.services;
 
 import com.internship_management.internship_management.dto.ApplicationFormDTO;
+import com.internship_management.internship_management.dto.HolidaysResponseDTO;
 import com.internship_management.internship_management.entities.ApplicationForm;
 import com.internship_management.internship_management.entities.User;
 import com.internship_management.internship_management.enums.ApplicationStatus;
@@ -25,7 +26,7 @@ public class ApplicationFormService {
     private final UserRepository userRepository;
 
     //Minimum of hours that need to be worked during the internship.
-    private final double requiredWorkingHrsFulfilled = 680;
+    private final double requiredWorkingHrsInternship = 680;
 
     @Autowired
     public ApplicationFormService(ApplicationFormRepository applicationFormRepository, UserRepository userRepository) {
@@ -35,7 +36,6 @@ public class ApplicationFormService {
 
     @Transactional
     public ApplicationFormDTO saveApplicationForm(ApplicationFormDTO applicationFormDTO, Long user_id){
-
         User user = userRepository.findById(user_id)
                 .orElseThrow(() -> new IllegalArgumentException("Benutzer nicht gefunden"));
 
@@ -61,7 +61,7 @@ public class ApplicationFormService {
 
         totalWorkedHrsDuringInternship = allWorkingDaysInternship(applicationFormDTO) * hrsWorkedPerDay;
 
-        return totalWorkedHrsDuringInternship >= requiredWorkingHrsFulfilled;
+        return totalWorkedHrsDuringInternship >= requiredWorkingHrsInternship;
     }
 
     //Calculate total days worked during the student's internship.
@@ -97,14 +97,14 @@ public class ApplicationFormService {
             WebClient webClient = WebClient.builder().baseUrl(url).build();
 
             //Call API
-            HolidayResponseDTO[] response = webClient.get()
+            HolidaysResponseDTO[] response = webClient.get()
                     .retrieve()
-                    .bodyToMono(HolidayResponseDTO[].class)
+                    .bodyToMono(HolidaysResponseDTO[].class)
                     .block();
 
             //Filter for holidays during the internship.
             return List.of(response).stream()
-                    .map(HolidayResponseDTO::getDate)
+                    .map(HolidaysResponseDTO::getDate)
                     //Exclude all holidays before or after internship period.
                     .filter(date -> !date.isBefore(beginningOfInternship) && !date.isAfter(endOfInternship))
                     .collect(Collectors.toList());
