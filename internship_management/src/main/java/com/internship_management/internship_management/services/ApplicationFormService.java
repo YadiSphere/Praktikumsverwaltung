@@ -9,9 +9,13 @@ import com.internship_management.internship_management.repositories.UserReposito
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.reactive.function.client.WebClient;
 
+import java.time.DayOfWeek;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 @Service
@@ -19,6 +23,9 @@ public class ApplicationFormService {
 
     private final ApplicationFormRepository applicationFormRepository;
     private final UserRepository userRepository;
+
+    //Minimum of hours that need to be worked during the internship.
+    private final double requiredWorkingHrsFulfilled = 680;
 
     @Autowired
     public ApplicationFormService(ApplicationFormRepository applicationFormRepository, UserRepository userRepository) {
@@ -36,12 +43,74 @@ public class ApplicationFormService {
             throw new IllegalStateException("Ein aktueller Antrag existiert bereits.");
         }
 
-        ApplicationForm applicationForm = mapDTOToEntity(applicationFormDTO);
-        applicationForm.setStatus(ApplicationStatus.RECEIVED);
-        applicationForm.setUser(user);
+        if(requiredWorkingHrsFulfilled(applicationFormDTO)){
+            ApplicationForm applicationForm = mapDTOToEntity(applicationFormDTO);
+            applicationForm.setStatus(ApplicationStatus.RECEIVED);
+            applicationForm.setUser(user);
+            ApplicationForm savedApplicationForm = applicationFormRepository.save(applicationForm);
+            return mapEntityToDTO(savedApplicationForm);
+        } else {
+            throw new IllegalStateException("Das Minimum von 680 Arbeitsstunden wird nicht erreicht.");
+        }
+    }
 
-        ApplicationForm savedApplicationForm = applicationFormRepository.save(applicationForm);
-        return mapEntityToDTO(savedApplicationForm);
+    //Helper method for saveApplicationForm() to check whether minimum of 680 working hrs is fulfilled.
+    public boolean requiredWorkingHrsFulfilled(ApplicationFormDTO applicationFormDTO){
+        double totalWorkedHrsDuringInternship;
+        double hrsWorkedPerDay = applicationFormDTO.getHrsPerWeek() / 5;
+
+        totalWorkedHrsDuringInternship = allWorkingDaysInternship(applicationFormDTO) * hrsWorkedPerDay;
+
+        return totalWorkedHrsDuringInternship >= requiredWorkingHrsFulfilled;
+    }
+
+    //Calculate total days worked during the student's internship.
+    public double allWorkingDaysInternship(ApplicationFormDTO applicationFormDTO){
+        LocalDate beginningOfInternship = applicationFormDTO.getBeginningOfInternshipDate();
+        LocalDate endOfInternship = applicationFormDTO.getEndOfInternshipDate();
+
+        if(beginningOfInternship.isBefore(endOfInternship) && beginningOfInternship != null && endOfInternship != null){
+            //Determine which days are on the weekend to exclude them later.
+            Predicate<LocalDate> isWeekend = date -> date.getDayOfWeek() == DayOfWeek.SATURDAY && date.getDayOfWeek() == DayOfWeek.SUNDAY;
+
+            //Create list with only weekend days.
+            List<LocalDate> businessDays = beginningOfInternship.datesUntil(endOfInternship)
+                    .filter(isWeekend.negate())
+                    .collect(Collectors.toList());
+
+            //Get all public holidays.
+            List<LocalDate> holidays = findAllHolidays(beginningOfInternship, endOfInternship);
+
+            //Exclude public holidays from the list.
+            businessDays.removeAll(holidays);
+
+            return businessDays.size();
+        } else {
+            throw new IllegalArgumentException("Bitte überprüfe das Start- und Enddatum des Praktikums.");
+        }
+    }
+
+    //Determine public holidays.
+    public List<LocalDate> findAllHolidays(LocalDate beginningOfInternship, LocalDate endOfInternship){
+        try{
+            String url = String.format("https://get.api-feiertage.de?years=%d,%d&all_states=1", beginningOfInternship.getYear(), endOfInternship.getYear());
+            WebClient webClient = WebClient.builder().baseUrl(url).build();
+
+            //Call API
+            HolidayResponseDTO[] response = webClient.get()
+                    .retrieve()
+                    .bodyToMono(HolidayResponseDTO[].class)
+                    .block();
+
+            //Filter for holidays during the internship.
+            return List.of(response).stream()
+                    .map(HolidayResponseDTO::getDate)
+                    //Exclude all holidays before or after internship period.
+                    .filter(date -> !date.isBefore(beginningOfInternship) && !date.isAfter(endOfInternship))
+                    .collect(Collectors.toList());
+        } catch (Exception e) {
+            throw new IllegalStateException("Fehler beim Abrufen der Feiertage: " + e.getMessage());
+        }
     }
 
     public ApplicationForm mapDTOToEntity(ApplicationFormDTO applicationFormDTO) {
@@ -165,7 +234,6 @@ public class ApplicationFormService {
         mapEntityToDTO(applicationForm);
     }
 
-
     /**
      * Flags an application form by setting its status to "FLAGGED" and adding comments from the supervisor.
      *
@@ -174,7 +242,6 @@ public class ApplicationFormService {
      * @return The updated application form after it has been flagged.
      * @throws IllegalArgumentException if the application form is not found or if the application is already accepted.
      */
-
     public ApplicationForm flagApplicationForm(Long id, ApplicationFormDTO applicationFormDTO) {
 
         // Retrieve the application form from the repository using the provided ID.
