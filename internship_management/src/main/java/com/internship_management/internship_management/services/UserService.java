@@ -58,8 +58,9 @@ public class UserService {
         // Map DTO to entity User
         User user = mapDtoToEntity(userDTO);
         user.setRole(userRole);
-        User savedUser = userRepository.save(user);
-        return mapUserToDTO(savedUser);
+
+        // Save user to database
+        return mapUserToDTO(userRepository.save(user));
     }
 
     /**
