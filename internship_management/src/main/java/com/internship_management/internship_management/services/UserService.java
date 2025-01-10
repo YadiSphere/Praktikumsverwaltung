@@ -58,49 +58,36 @@ public class UserService {
         User savedUser = userRepository.save(user);
         return mapUserToDTO(savedUser);
     }
+    
 
     /**
      * Handles user login.
-     * Checks email and password, assigns a role, and saves session data.
+     * Checks email and password, and saves session data.
      *
      * @param loginRequestDTO contains the user's email and password.
      * @param session the HttpSession object to store session data.
-     * @return a message confirming login success.
+     * @throws IllegalArgumentException if login fails.
      */
-    public String login(LoginRequestDTO loginRequestDTO, HttpSession session) {
-        LoginResponseDTO response = authenticateUser(loginRequestDTO);
-        createSession(session, response);
-        return "Erfolgreich eingeloggt! Die Sitzung wird hergestellt für: " + response.getEmail();
+    public void login(LoginRequestDTO loginRequestDTO, HttpSession session) {
+        authenticateUser(loginRequestDTO);
+        createSession(session, loginRequestDTO.getEmail());
     }
 
     /**
      * Checks if the user's email and password are correct.
-     * Dynamically assigns a role based on the email.
      *
      * @param loginRequestDTO contains the user's email and password.
-     * @return LoginResponseDTO with user details.
      * @throws IllegalArgumentException if login fails.
      */
 
-    @Transactional
-    public LoginResponseDTO authenticateUser(LoginRequestDTO loginRequestDTO) {
+    public void authenticateUser(LoginRequestDTO loginRequestDTO) {
         Optional<User> userOptional = userRepository.findByEmail(loginRequestDTO.getEmail());
 
         if (userOptional.isPresent()) {
             User user = userOptional.get();
 
             // Check if the password is correct
-            if (user.getPassword().equals(loginRequestDTO.getPassword())) {
-                // Assign a role based on the email address
-                UserRole role = determineUserRole(user.getEmail());
-                user.setRole(role);
-
-                return new LoginResponseDTO(
-                        user.getEmail(),
-                        role.name(),
-                        "Login erfolgreich!"
-                );
-            } else {
+            if (!user.getPassword().equals(loginRequestDTO.getPassword())) {
                 throw new IllegalArgumentException("Ungültiges Passwort.");
             }
         } else {
@@ -109,34 +96,13 @@ public class UserService {
     }
 
     /**
-     * Saves the user's email and role in the session.
+     * Saves the user's email in the session.
      *
      * @param session the HttpSession object.
-     * @param response contains the user's email and role.
-     */
-    public void createSession(HttpSession session, LoginResponseDTO response) {
-        session.setAttribute("userEmail", response.getEmail());
-        session.setAttribute("userRole", response.getRole());
-    }
-
-    /**
-     * Assigns a role based on the user's email address.
-     *
-     * - Emails with "student.htw-berlin" get the STUDENT role.
-     * - Emails with "@htw-berlin" (but not "student") get the SUPERVISOR role.
-     *
      * @param email the user's email address.
-     * @return the assigned UserRole.
-     * @throws IllegalArgumentException if the email does not match the expected pattern.
      */
-    private UserRole determineUserRole(String email) {
-        if (email.contains("student.htw-berlin")) {
-            return UserRole.STUDENT;
-        } else if (email.contains("@htw-berlin")) {
-            return UserRole.SUPERVISOR;
-        } else {
-            throw new IllegalArgumentException("Bitte gib eine gültige HTW-Mailadresse an.");
-        }
+    public void createSession(HttpSession session, String email) {
+        session.setAttribute("userEmail", email);
     }
 
     /**
