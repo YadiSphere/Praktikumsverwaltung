@@ -3,7 +3,6 @@ package com.internship_management.internship_management.controller;
 import com.internship_management.internship_management.dto.ApplicationFormDTO;
 import com.internship_management.internship_management.entities.ApplicationForm;
 import com.internship_management.internship_management.repositories.ApplicationFormRepository;
-import com.internship_management.internship_management.repositories.UserRepository;
 import com.internship_management.internship_management.services.ApplicationFormService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -18,13 +17,14 @@ import java.util.List;
 
 @RestController
 @RequestMapping(path="/application-forms")
+@CrossOrigin(origins = "http://localhost:8080")
 public class ApplicationFormController {
 
     private final ApplicationFormService applicationFormService;
     private final ApplicationFormRepository applicationFormRepository;
 
     @Autowired
-    public ApplicationFormController(ApplicationFormService applicationFormService, ApplicationFormRepository applicationFormRepository, UserRepository userRepository) {
+    public ApplicationFormController(ApplicationFormService applicationFormService, ApplicationFormRepository applicationFormRepository) {
         this.applicationFormService = applicationFormService;
         this.applicationFormRepository = applicationFormRepository;
     }
@@ -106,7 +106,9 @@ public class ApplicationFormController {
 
     // Saving edited application form after student adjusted it was flagged by the supervisor
     @PutMapping("/{applicationId}")
-    public ResponseEntity<ApplicationFormDTO> updateFlaggedApplicationForm(@PathVariable Long applicationId, @RequestBody ApplicationFormDTO applicationFormDTO) {
+    public ResponseEntity<ApplicationFormDTO> updateFlaggedApplicationForm(
+            @PathVariable Long applicationId,
+            @RequestBody ApplicationFormDTO applicationFormDTO) {
         try {
             applicationFormService.saveEditedApplicationForm(applicationId, applicationFormDTO);
 
@@ -123,4 +125,19 @@ public class ApplicationFormController {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
         }
     }
+
+    @PostMapping("/application-forms/{id}/flag")
+    public ResponseEntity<?> flagApplicationForm(
+            @PathVariable Long id,
+            @RequestBody ApplicationFormDTO applicationFormDTO){
+
+        try {
+            ApplicationForm applicationForm = applicationFormService.flagApplicationForm(id, applicationFormDTO);
+            return ResponseEntity.ok(applicationFormService.mapEntityToDTO(applicationForm));
+        }
+        catch (IllegalStateException  e){
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
+    }
+
 }

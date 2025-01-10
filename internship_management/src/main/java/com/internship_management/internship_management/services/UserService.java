@@ -44,7 +44,6 @@ public class UserService {
         return new User(userDTO.getEmail(), userDTO.getPassword(), userDTO.getUserRole());
     }
 
-
     public List<UserDTO> getAllUsers() {
         return userRepository.findAll().stream()
                 .map(this::mapUserToDTO)
@@ -54,9 +53,34 @@ public class UserService {
     // Method saves a user object to the database and returns a DTO object to the controller layer.
     // If the user's email already exists, the user can't be saved to the database again.
     public UserDTO saveUser(@Valid UserDTO userDTO) {
+        UserRole userRole = determineUserRole(userDTO.getEmail());
+
+        // Map DTO to entity User
         User user = mapDtoToEntity(userDTO);
-        User savedUser = userRepository.save(user);
-        return mapUserToDTO(savedUser);
+        user.setRole(userRole);
+
+        // Save user to database
+        return mapUserToDTO(userRepository.save(user));
+    }
+
+    /**
+     * Assigns a role based on the user's email address.
+     *
+     * - Emails with "student.htw-berlin" get the STUDENT role.
+     * - Emails with "@htw-berlin" (but not "student") get the SUPERVISOR role.
+     *
+     * @param email the user's email address.
+     * @return the assigned UserRole.
+     * @throws IllegalArgumentException if the email does not match the expected pattern.
+     */
+    private UserRole determineUserRole(String email) {
+        if (email.contains("student.htw-berlin")) {
+            return UserRole.STUDENT;
+        } else if (email.contains("@htw-berlin")) {
+            return UserRole.SUPERVISOR;
+        } else {
+            throw new IllegalArgumentException("Bitte gib eine gültige HTW-Mailadresse an.");
+        }
     }
     
 
