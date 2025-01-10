@@ -17,6 +17,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping(path="/application-forms")
+@CrossOrigin(origins = "http://localhost:8080")
 public class ApplicationFormController {
 
     private final ApplicationFormService applicationFormService;
