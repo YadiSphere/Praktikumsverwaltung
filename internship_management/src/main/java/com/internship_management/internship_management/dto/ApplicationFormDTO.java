@@ -11,9 +11,9 @@ import java.time.LocalDate;
 
 @Data
 @Builder
+@Getter
 @AllArgsConstructor
 @NoArgsConstructor
-@Getter
 public class ApplicationFormDTO {
 
     private Long applicationId;

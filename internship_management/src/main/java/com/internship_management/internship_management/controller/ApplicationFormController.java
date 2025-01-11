@@ -48,10 +48,10 @@ public class ApplicationFormController {
            // Fehlerbehandlung, wenn der Benutzer nicht gefunden wurde
            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
        }
-   }
+    }
 
-   @DeleteMapping("/{id}")
-   public ResponseEntity<ApplicationFormDTO> deleteApplicationForm(@PathVariable Long id, @RequestParam Long userId) {
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ApplicationFormDTO> deleteApplicationForm(@PathVariable Long id, @RequestParam Long userId) {
         ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByUserId(userId);
         try {
             ApplicationForm updatedApplicationForm = applicationFormRepository.findByApplicationId(id);

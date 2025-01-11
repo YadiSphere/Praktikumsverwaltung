@@ -43,14 +43,16 @@ public class ApplicationFormService {
             throw new IllegalStateException("Ein aktueller Antrag existiert bereits.");
         }
 
-        if(requiredWorkingHrsFulfilled(applicationFormDTO)){
+        // TESTING HERE
+        // if((!(5>requiredWorkingHrsInternship)){
+        if(!requiredWorkingHrsFulfilled(applicationFormDTO)){
+            throw new IllegalStateException("Das Minimum von 680 Arbeitsstunden wird nicht erreicht.");
+        } else {
             ApplicationForm applicationForm = mapDTOToEntity(applicationFormDTO);
             applicationForm.setStatus(ApplicationStatus.RECEIVED);
             applicationForm.setUser(user);
             ApplicationForm savedApplicationForm = applicationFormRepository.save(applicationForm);
             return mapEntityToDTO(savedApplicationForm);
-        } else {
-            throw new IllegalStateException("Das Minimum von 680 Arbeitsstunden wird nicht erreicht.");
         }
     }
 
@@ -266,5 +268,3 @@ public class ApplicationFormService {
         return applicationFormRepository.save(applicationForm);
     }
 }
-
-
