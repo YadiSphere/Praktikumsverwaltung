@@ -34,6 +34,11 @@ public class ApplicationFormService {
         this.userRepository = userRepository;
     }
 
+    /**
+     * @param applicationFormDTO
+     * @param user_id
+     * @return DTO of application form if the required working hours are fulfilled
+     */
     @Transactional
     public ApplicationFormDTO saveApplicationForm(ApplicationFormDTO applicationFormDTO, Long user_id){
         User user = userRepository.findById(user_id)
@@ -43,8 +48,6 @@ public class ApplicationFormService {
             throw new IllegalStateException("Ein aktueller Antrag existiert bereits.");
         }
 
-        // TESTING HERE
-        // if((!(5>requiredWorkingHrsInternship)){
         if(!requiredWorkingHrsFulfilled(applicationFormDTO)){
             throw new IllegalStateException("Das Minimum von 680 Arbeitsstunden wird nicht erreicht.");
         } else {
