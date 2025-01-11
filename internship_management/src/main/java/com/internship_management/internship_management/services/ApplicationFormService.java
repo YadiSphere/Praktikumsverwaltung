@@ -95,6 +95,7 @@ public class ApplicationFormService {
     //Determine public holidays.
     public List<LocalDate> findAllHolidays(LocalDate beginningOfInternship, LocalDate endOfInternship){
         try{
+            //Get info from Feiertage API
             String url = String.format("https://get.api-feiertage.de?years=%d,%d&all_states=1", beginningOfInternship.getYear(), endOfInternship.getYear());
             WebClient webClient = WebClient.builder().baseUrl(url).build();
 
