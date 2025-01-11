@@ -71,7 +71,7 @@ public class ApplicationFormService {
 
         if(beginningOfInternship.isBefore(endOfInternship) && beginningOfInternship != null && endOfInternship != null){
             //Determine which days are on the weekend to exclude them later.
-            Predicate<LocalDate> isWeekend = date -> date.getDayOfWeek() == DayOfWeek.SATURDAY && date.getDayOfWeek() == DayOfWeek.SUNDAY;
+            Predicate<LocalDate> isWeekend = date -> date.getDayOfWeek() == DayOfWeek.SATURDAY || date.getDayOfWeek() == DayOfWeek.SUNDAY;
 
             //Create list with only weekend days.
             List<LocalDate> businessDays = beginningOfInternship.datesUntil(endOfInternship)
