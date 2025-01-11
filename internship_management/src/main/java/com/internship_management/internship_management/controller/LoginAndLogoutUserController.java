@@ -22,18 +22,17 @@ public class LoginAndLogoutUserController {
 
     /**
      * Handles login requests.
-     * Checks the user's email and password, assigns a role, and returns a success message.
+     * Checks the user's email and password, and returns a success message with the email.
      *
      * @param loginRequestDTO contains the user's email and password.
      * @param session the HttpSession object to store session data.
-     * @return a success message with the assigned role or an error message if login fails.
+     * @return a success message with the user's email or an error message if login fails.
      */
     @PostMapping("/login")
     public ResponseEntity<?> loginUser(@RequestBody LoginRequestDTO loginRequestDTO, HttpSession session) {
         try {
-            String message = userService.login(loginRequestDTO, session);
-            String role = (String) session.getAttribute("userRole");
-            return ResponseEntity.ok(message + " Rolle zugewiesen: " + role);
+            userService.login(loginRequestDTO, session);
+            return ResponseEntity.ok("Login erfolgreich für: " + loginRequestDTO.getEmail());
         } catch (IllegalArgumentException e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
@@ -43,17 +42,17 @@ public class LoginAndLogoutUserController {
      * Gets the details of the currently logged-in user.
      *
      * @param session the HttpSession containing user session data.
-     * @return the user's email and role if logged in.
+     * @return the user's email if logged in.
      */
     @GetMapping("/currentUser")
     public ResponseEntity<?> getCurrentUser(HttpSession session) {
         String userEmail = (String) session.getAttribute("userEmail");
-        String userRole = (String) session.getAttribute("userRole");
 
-        if (userEmail == null || userRole == null) {
+        if (userEmail == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Kein Benutzer ist eingeloggt.");
         }
-        return ResponseEntity.ok("Eingeloggt als: " + userEmail + ", Rolle: " + userRole);
+
+        return ResponseEntity.ok("Eingeloggt als: " + userEmail);
     }
 
     /**
