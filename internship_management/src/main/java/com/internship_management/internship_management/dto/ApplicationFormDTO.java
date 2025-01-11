@@ -4,10 +4,7 @@ import com.internship_management.internship_management.enums.ApplicationStatus;
 import com.internship_management.internship_management.enums.SemesterType;
 import com.internship_management.internship_management.enums.EmploymentStructure;
 import jakarta.persistence.Enumerated;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.time.LocalDate;
 
@@ -16,6 +13,7 @@ import java.time.LocalDate;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
+@Getter
 public class ApplicationFormDTO {
 
     private Long applicationId;
