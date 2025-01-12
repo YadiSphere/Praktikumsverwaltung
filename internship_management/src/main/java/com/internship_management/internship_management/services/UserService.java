@@ -58,7 +58,7 @@ public class UserService {
         User savedUser = userRepository.save(user);
         return mapUserToDTO(savedUser);
     }
-    
+
 
     /**
      * Handles user login.
