@@ -1,0 +1,220 @@
+openapi: 3.0.0
+info:
+  title: Internship Management API
+  description: API for managing internship application forms, user authentication, and user registration.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+paths:
+  /application-forms/{userId}:
+    post:
+      summary: Create a new application form for a user
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+          description: The ID of the user submitting the form
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApplicationFormDTO'
+      responses:
+        '201':
+          description: Application form created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationFormDTO'
+        '400':
+          description: Invalid user ID
+        '409':
+          description: Application form already exists
+  /application-forms/{id}:
+    delete:
+      summary: Delete an application form by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: userId
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int64
+          description: The ID of the user deleting the form
+      responses:
+        '200':
+          description: Application form deleted successfully
+        '400':
+          description: Invalid application form ID or user ID
+  /application-forms/user/{userId}:
+    get:
+      summary: Get the application form of a specific user
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Application form retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationFormDTO'
+        '404':
+          description: Application form not found
+  /application-forms/applications-overview:
+    get:
+      summary: Get an overview of all application forms
+      responses:
+        '200':
+          description: List of all application forms
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ApplicationFormDTO'
+  /application-forms/{applicationId}:
+    put:
+      summary: Update a flagged application form
+      parameters:
+        - name: applicationId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApplicationFormDTO'
+      responses:
+        '200':
+          description: Application form updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationFormDTO'
+        '400':
+          description: Invalid application form ID
+  /application-forms/{id}/flag:
+    post:
+      summary: Flag an application form for supervisor review
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApplicationFormDTO'
+      responses:
+        '200':
+          description: Application form flagged successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationFormDTO'
+  /auth/login:
+    post:
+      summary: Authenticate a user with email and password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequestDTO'
+      responses:
+        '200':
+          description: User logged in successfully
+        '400':
+          description: Invalid login credentials
+  /auth/currentUser:
+    get:
+      summary: Get details of the currently logged-in user
+      responses:
+        '200':
+          description: Logged-in user details
+        '401':
+          description: No user is currently logged in
+  /auth/logout:
+    post:
+      summary: Log out the currently logged-in user
+      responses:
+        '200':
+          description: User logged out successfully
+  /users/registration:
+    post:
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserDTO'
+      responses:
+        '201':
+          description: User registered successfully
+        '409':
+          description: User already exists
+  /users:
+    get:
+      summary: Get a list of all registered users
+      responses:
+        '200':
+          description: List of users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserDTO'
+        '204':
+          description: No users found
+components:
+  schemas:
+    ApplicationFormDTO:
+      type: object
+      properties:
+        applicationId:
+          type: integer
+        userId:
+          type: integer
+        status:
+          type: string
+    LoginRequestDTO:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+    UserDTO:
+      type: object
+      properties:
+        userId:
+          type: integer
+        email:
+          type: string
+        password:
+          type: string
