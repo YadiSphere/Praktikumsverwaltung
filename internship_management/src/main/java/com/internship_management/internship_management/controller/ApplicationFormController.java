@@ -50,11 +50,11 @@ public class ApplicationFormController {
        }
    }
 
-   @DeleteMapping("/{id}")
-   public ResponseEntity<ApplicationFormDTO> deleteApplicationForm(@PathVariable Long id, @RequestParam Long userId) {
+   @PatchMapping("/{applicationId}")
+   public ResponseEntity<ApplicationFormDTO> deleteApplicationForm(@PathVariable Long applicationId, @RequestParam Long userId) {
         ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByUserId(userId);
         try {
-            ApplicationForm updatedApplicationForm = applicationFormRepository.findByApplicationId(id);
+            ApplicationForm updatedApplicationForm = applicationFormRepository.findByApplicationId(applicationId);
             if (updatedApplicationForm == null) {
                 // Return BAD_REQUEST if the application form is not found
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
@@ -63,7 +63,7 @@ public class ApplicationFormController {
             applicationFormDTO = applicationFormService.mapEntityToDTO(updatedApplicationForm);
             URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
-                    .path("/{id}")
+                    .path("/{applicationId}")
                     .buildAndExpand(applicationFormDTO.getApplicationId())
                     .toUri();
             return ResponseEntity.created(location).body(applicationFormDTO);
