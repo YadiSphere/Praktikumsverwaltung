@@ -40,7 +40,7 @@ public class ApplicationFormService {
      * @return DTO of application form if the required working hours are fulfilled
      */
     @Transactional
-    public ApplicationFormDTO saveApplicationForm(ApplicationFormDTO applicationFormDTO, Long user_id){
+    public ApplicationFormDTO saveApplicationForm(ApplicationFormDTO applicationFormDTO, Long user_id) {
         User user = userRepository.findById(user_id)
                 .orElseThrow(() -> new IllegalArgumentException("Benutzer nicht gefunden"));
 
@@ -48,7 +48,7 @@ public class ApplicationFormService {
             throw new IllegalStateException("Ein aktueller Antrag existiert bereits.");
         }
 
-        if(requiredWorkingHrsFulfilled(applicationFormDTO)){
+        if(requiredWorkingHrsFulfilled(applicationFormDTO)) {
             ApplicationForm applicationForm = mapDTOToEntity(applicationFormDTO);
             applicationForm.setStatus(ApplicationStatus.RECEIVED);
             applicationForm.setUser(user);
@@ -57,43 +57,45 @@ public class ApplicationFormService {
         } else {
             throw new IllegalStateException("Das Minimum von 680 Arbeitsstunden wird nicht erreicht.");
         }
+
     }
 
     //Helper method for saveApplicationForm() to check whether minimum of 680 working hrs is fulfilled.
-    public boolean requiredWorkingHrsFulfilled(ApplicationFormDTO applicationFormDTO){
-        double totalWorkedHrsDuringInternship;
-        double hrsWorkedPerDay = applicationFormDTO.getHrsPerWeek() / 5;
+    public boolean requiredWorkingHrsFulfilled(ApplicationFormDTO applicationFormDTO) {
+        double hrsWorkedPerDay = applicationFormDTO.getHrsPerWeek() / 5.0;
+        double totalWorkedHrsDuringInternship = allWorkingDaysInternship(applicationFormDTO) * hrsWorkedPerDay;
 
-        totalWorkedHrsDuringInternship = allWorkingDaysInternship(applicationFormDTO) * hrsWorkedPerDay;
+        System.out.println("Arbeitsstunden pro Tag: " + hrsWorkedPerDay); // Debug-Log
+        System.out.println("Gesamtarbeitsstunden: " + totalWorkedHrsDuringInternship); // Debug-Log
 
         return totalWorkedHrsDuringInternship >= requiredWorkingHrsInternship;
     }
 
     //Calculate total days worked during the student's internship.
-    public double allWorkingDaysInternship(ApplicationFormDTO applicationFormDTO){
+    public double allWorkingDaysInternship(ApplicationFormDTO applicationFormDTO) {
         LocalDate beginningOfInternship = applicationFormDTO.getBeginningOfInternshipDate();
         LocalDate endOfInternship = applicationFormDTO.getEndOfInternshipDate();
 
-        if(beginningOfInternship.isBefore(endOfInternship) && beginningOfInternship != null && endOfInternship != null){
-            //Determine which days are on the weekend to exclude them later.
-            Predicate<LocalDate> isWeekend = date -> date.getDayOfWeek() == DayOfWeek.SATURDAY || date.getDayOfWeek() == DayOfWeek.SUNDAY;
-
-            //Create list with only weekend days.
-            List<LocalDate> businessDays = beginningOfInternship.datesUntil(endOfInternship)
-                    .filter(isWeekend.negate())
-                    .collect(Collectors.toList());
-
-            //Get all public holidays.
-            List<LocalDate> holidays = findAllHolidays(beginningOfInternship, endOfInternship);
-
-            //Exclude public holidays from the list.
-            businessDays.removeAll(holidays);
-
-            return businessDays.size();
-        } else {
-            throw new IllegalArgumentException("Bitte überprüfe das Start- und Enddatum des Praktikums.");
+        if (beginningOfInternship == null || endOfInternship == null) {
+            throw new IllegalArgumentException("Start- oder Enddatum des Praktikums ist null.");
         }
+
+        if (beginningOfInternship.isAfter(endOfInternship)) {
+            throw new IllegalArgumentException("Das Startdatum liegt nach dem Enddatum.");
+        }
+
+        Predicate<LocalDate> isWeekend = date -> date.getDayOfWeek() == DayOfWeek.SATURDAY || date.getDayOfWeek() == DayOfWeek.SUNDAY;
+        List<LocalDate> businessDays = beginningOfInternship.datesUntil(endOfInternship.plusDays(1))
+                .filter(isWeekend.negate())
+                .collect(Collectors.toList());
+
+        //List<LocalDate> holidays = findAllHolidays(beginningOfInternship, endOfInternship);
+
+        //businessDays.removeAll(holidays);
+
+        return businessDays.size();
     }
+
 
     //Determine public holidays.
     public List<LocalDate> findAllHolidays(LocalDate beginningOfInternship, LocalDate endOfInternship){

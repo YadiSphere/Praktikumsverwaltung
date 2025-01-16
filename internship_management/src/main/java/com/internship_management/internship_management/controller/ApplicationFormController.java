@@ -31,45 +31,43 @@ public class ApplicationFormController {
 
     @PostMapping("/{userId}")
     public ResponseEntity<ApplicationFormDTO> createApplicationForm(@RequestBody ApplicationFormDTO applicationFormDTO, @PathVariable Long userId) {
-       try {
+        try {
             ApplicationFormDTO createdApplicationFormDTO = applicationFormService.saveApplicationForm(applicationFormDTO, userId);
             URI location = ServletUriComponentsBuilder
-                   .fromCurrentRequest()
-                   .path("/{id}")
-                   .buildAndExpand(createdApplicationFormDTO.getApplicationId())
-                   .toUri();
-
-           // Erfolgreiche Antwort zurückgeben
-           return ResponseEntity.created(location).body(createdApplicationFormDTO);
-       } catch (IllegalStateException e) {
-           // Fehlerbehandlung, wenn bereits ein Antrag existiert
-           return ResponseEntity.status(HttpStatus.CONFLICT).body(applicationFormDTO);
-       } catch (IllegalArgumentException e) {
-           // Fehlerbehandlung, wenn der Benutzer nicht gefunden wurde
-           return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
-       }
+                    .fromCurrentRequest()
+                    .path("/{id}")
+                    .buildAndExpand(createdApplicationFormDTO.getApplicationId())
+                    .toUri();
+            return ResponseEntity.created(location).body(createdApplicationFormDTO);
+        } catch (IllegalStateException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO); // BAD_REQUEST bei fehlenden Stunden
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
+        }
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<ApplicationFormDTO> deleteApplicationForm(@PathVariable Long id, @RequestParam Long userId) {
         ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByUserId(userId);
+
         try {
-            ApplicationForm updatedApplicationForm = applicationFormRepository.findByApplicationId(id);
-            if (updatedApplicationForm == null) {
-                // Return BAD_REQUEST if the application form is not found
+                ApplicationForm updatedApplicationForm = applicationFormRepository.findByApplicationId(id);
+                if (updatedApplicationForm == null) {
+                    // Return BAD_REQUEST if the application form is not found
+                    return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
+                }
+                applicationFormService.deleteApplicationForm(updatedApplicationForm);
+                applicationFormDTO = applicationFormService.mapEntityToDTO(updatedApplicationForm);
+                URI location = ServletUriComponentsBuilder
+                        .fromCurrentRequest()
+                        .path("/{id}")
+                        .buildAndExpand(applicationFormDTO.getApplicationId())
+                        .toUri();
+                return ResponseEntity.created(location).body(applicationFormDTO);
+            } catch (IllegalStateException e) {
+                // Error handling when the user is not found
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
             }
-            applicationFormService.deleteApplicationForm(updatedApplicationForm);
-            applicationFormDTO = applicationFormService.mapEntityToDTO(updatedApplicationForm);
-            URI location = ServletUriComponentsBuilder
-                    .fromCurrentRequest()
-                    .path("/{id}")
-                    .buildAndExpand(applicationFormDTO.getApplicationId())
-                    .toUri();
-            return ResponseEntity.created(location).body(applicationFormDTO);
-        } catch (IllegalStateException e) {
-            // Error handling when the user is not found
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
         }
     }
 
