@@ -29,7 +29,7 @@ public class ApplicationFormController {
         this.applicationFormRepository = applicationFormRepository;
     }
 
-    @PostMapping("/application-foms/create-application/{userId}")
+    @PostMapping("/create-application/{userId}")
     public ResponseEntity<ApplicationFormDTO> createApplicationForm(@RequestBody ApplicationFormDTO applicationFormDTO, @PathVariable Long userId) {
         try {
             ApplicationFormDTO createdApplicationFormDTO = applicationFormService.saveApplicationForm(applicationFormDTO, userId);
@@ -50,7 +50,7 @@ public class ApplicationFormController {
         }
     }
 
-    @PatchMapping("/application-forms/delete/{applicationId}:")
+    @PatchMapping("/delete/{applicationId}")
     public ResponseEntity<ApplicationFormDTO> deleteApplicationForm(@PathVariable Long applicationId, @RequestParam Long userId) {
         ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByUserId(userId);
         try {
@@ -73,7 +73,7 @@ public class ApplicationFormController {
         }
     }
 
-    @GetMapping("/application-forms/details/{applicationId}")
+    @GetMapping("/details/{applicationId}")
     // assuming that the User ID is handed down from the frontend
     public ResponseEntity<ApplicationFormDTO> getMyApplicationForm(@PathVariable Long applicationId) {
         ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByUserId(applicationId);
@@ -87,7 +87,7 @@ public class ApplicationFormController {
         // Include the created applicationFormDTO in the response body.
         URI location = ServletUriComponentsBuilder
                 .fromCurrentRequest()
-                .path("/{id}")
+                .path("/api/application-forms/details/{applicationId}")
                 .buildAndExpand(applicationFormDTO.getApplicationId())
                 .toUri();
         return ResponseEntity.created(location).body(applicationFormDTO);
@@ -105,7 +105,7 @@ public class ApplicationFormController {
     }
 
     // Saving edited application form after student adjusted it was flagged by the supervisor
-    @PutMapping("/application-forms/update/{applicationId}")
+    @PutMapping("/update/{applicationId}")
     public ResponseEntity<ApplicationFormDTO> updateFlaggedApplicationForm(
             @PathVariable Long applicationId,
             @RequestBody ApplicationFormDTO applicationFormDTO) {
@@ -126,7 +126,7 @@ public class ApplicationFormController {
         }
     }
 
-    @PostMapping("/application-forms/flag/{applicationId}")
+    @PostMapping("/flag/{applicationId}")
     public ResponseEntity<?> flagApplicationForm(
             @PathVariable Long applicationId,
             @RequestBody ApplicationFormDTO applicationFormDTO){

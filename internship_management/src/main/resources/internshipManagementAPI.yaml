@@ -8,7 +8,7 @@ servers:
     description: Local development server
 
 paths:
-  /application-foms/create-application/{userId}:
+  /create-application/{userId}:
     post:
       summary: Create a new application form
       parameters:
@@ -35,7 +35,7 @@ paths:
         "409":
           description: Conflict, application already exists
 
-  /application-forms/delete/{applicationId}:
+  /delete/{applicationId}:
     patch:
       summary: Delete an application form by id
       parameters:
