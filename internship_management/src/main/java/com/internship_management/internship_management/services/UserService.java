@@ -82,7 +82,7 @@ public class UserService {
             throw new IllegalArgumentException("Bitte gib eine gültige HTW-Mailadresse an.");
         }
     }
-    
+
 
     /**
      * Handles user login.

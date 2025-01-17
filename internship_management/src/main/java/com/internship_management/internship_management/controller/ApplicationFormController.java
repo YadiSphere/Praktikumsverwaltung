@@ -29,29 +29,29 @@ public class ApplicationFormController {
         this.applicationFormRepository = applicationFormRepository;
     }
 
-    @PostMapping("/{userId}")
+    @PostMapping("/application-foms/create-application/{userId}")
     public ResponseEntity<ApplicationFormDTO> createApplicationForm(@RequestBody ApplicationFormDTO applicationFormDTO, @PathVariable Long userId) {
-       try {
+        try {
             ApplicationFormDTO createdApplicationFormDTO = applicationFormService.saveApplicationForm(applicationFormDTO, userId);
             URI location = ServletUriComponentsBuilder
-                   .fromCurrentRequest()
-                   .path("/{id}")
-                   .buildAndExpand(createdApplicationFormDTO.getApplicationId())
-                   .toUri();
+                    .fromCurrentRequest()
+                    .path("/{id}")
+                    .buildAndExpand(createdApplicationFormDTO.getApplicationId())
+                    .toUri();
 
-           // Erfolgreiche Antwort zurückgeben
-           return ResponseEntity.created(location).body(createdApplicationFormDTO);
-       } catch (IllegalStateException e) {
-           // Fehlerbehandlung, wenn bereits ein Antrag existiert
-           return ResponseEntity.status(HttpStatus.CONFLICT).body(applicationFormDTO);
-       } catch (IllegalArgumentException e) {
-           // Fehlerbehandlung, wenn der Benutzer nicht gefunden wurde
-           return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
-       }
-   }
+            // Erfolgreiche Antwort zurückgeben
+            return ResponseEntity.created(location).body(createdApplicationFormDTO);
+        } catch (IllegalStateException e) {
+            // Fehlerbehandlung, wenn bereits ein Antrag existiert
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(applicationFormDTO);
+        } catch (IllegalArgumentException e) {
+            // Fehlerbehandlung, wenn der Benutzer nicht gefunden wurde
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
+        }
+    }
 
-   @PatchMapping("/{applicationId}")
-   public ResponseEntity<ApplicationFormDTO> deleteApplicationForm(@PathVariable Long applicationId, @RequestParam Long userId) {
+    @PatchMapping("/application-forms/delete/{applicationId}:")
+    public ResponseEntity<ApplicationFormDTO> deleteApplicationForm(@PathVariable Long applicationId, @RequestParam Long userId) {
         ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByUserId(userId);
         try {
             ApplicationForm updatedApplicationForm = applicationFormRepository.findByApplicationId(applicationId);
@@ -73,24 +73,24 @@ public class ApplicationFormController {
         }
     }
 
-    @GetMapping("/user/{userId}")
+    @GetMapping("/application-forms/details/{applicationId}")
     // assuming that the User ID is handed down from the frontend
-    public ResponseEntity<ApplicationFormDTO> getMyApplicationForm(@PathVariable Long userId) {
-       ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByUserId(userId);
+    public ResponseEntity<ApplicationFormDTO> getMyApplicationForm(@PathVariable Long applicationId) {
+        ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByUserId(applicationId);
 
-       // check whether form is valid
-       if (applicationFormDTO == null) {
-           return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-       }
+        // check whether form is valid
+        if (applicationFormDTO == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
 
-       // Return a response entity with HTTP status 200 (okay) and set the location header to the application form's ID.
-       // Include the created applicationFormDTO in the response body.
-       URI location = ServletUriComponentsBuilder
-               .fromCurrentRequest()
-               .path("/{id}")
-               .buildAndExpand(applicationFormDTO.getApplicationId())
-               .toUri();
-       return ResponseEntity.created(location).body(applicationFormDTO);
+        // Return a response entity with HTTP status 200 (okay) and set the location header to the application form's ID.
+        // Include the created applicationFormDTO in the response body.
+        URI location = ServletUriComponentsBuilder
+                .fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(applicationFormDTO.getApplicationId())
+                .toUri();
+        return ResponseEntity.created(location).body(applicationFormDTO);
     }
 
     // Returning all application forms without a URI.
@@ -105,7 +105,7 @@ public class ApplicationFormController {
     }
 
     // Saving edited application form after student adjusted it was flagged by the supervisor
-    @PutMapping("/{applicationId}")
+    @PutMapping("/application-forms/update/{applicationId}")
     public ResponseEntity<ApplicationFormDTO> updateFlaggedApplicationForm(
             @PathVariable Long applicationId,
             @RequestBody ApplicationFormDTO applicationFormDTO) {
@@ -126,13 +126,13 @@ public class ApplicationFormController {
         }
     }
 
-    @PostMapping("/application-forms/{id}/flag")
+    @PostMapping("/application-forms/flag/{applicationId}")
     public ResponseEntity<?> flagApplicationForm(
-            @PathVariable Long id,
+            @PathVariable Long applicationId,
             @RequestBody ApplicationFormDTO applicationFormDTO){
 
         try {
-            ApplicationForm applicationForm = applicationFormService.flagApplicationForm(id, applicationFormDTO);
+            ApplicationForm applicationForm = applicationFormService.flagApplicationForm(applicationId, applicationFormDTO);
             return ResponseEntity.ok(applicationFormService.mapEntityToDTO(applicationForm));
         }
         catch (IllegalStateException  e){

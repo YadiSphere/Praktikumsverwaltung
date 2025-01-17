@@ -1,0 +1,228 @@
+openapi: 3.0.0
+info:
+  title: Internship Management API
+  description: API for managing internship applications, users, and authentication.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+    description: Local development server
+
+paths:
+  /application-foms/create-application/{userId}:
+    post:
+      summary: Create a new application form
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApplicationFormDTO'
+      responses:
+        "201":
+          description: Application form created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationFormDTO'
+        "400":
+          description: Bad request
+        "409":
+          description: Conflict, application already exists
+
+  /application-forms/delete/{applicationId}:
+    patch:
+      summary: Delete an application form by id
+      parameters:
+        - name: applicationId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: userId
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        "201":
+          description: Application form deleted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationFormDTO'
+        "400":
+          description: Bad request
+
+  /application-forms/details/{applicationId}:
+    get:
+      summary: Get application form for a specific user
+      parameters:
+        - name: applicationId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Application form retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationFormDTO'
+        "404":
+          description: Application form not found
+
+  /application-forms/applications-overview:
+    get:
+      summary: Get an overview of all application forms
+      responses:
+        "200":
+          description: List of application forms
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ApplicationFormDTO'
+        "204":
+          description: No content, no application forms available
+
+  /application-forms/update/{applicationId}:
+    put:
+      summary: Update a flagged application form
+      parameters:
+        - name: applicationId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApplicationFormDTO'
+      responses:
+        "201":
+          description: Application form updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationFormDTO'
+        "400":
+          description: Bad request
+
+  /application-forms/flag/{applicationId}:
+    post:
+      summary: Flag an application form
+      parameters:
+        - name: applicationId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApplicationFormDTO'
+      responses:
+        "200":
+          description: Application form flagged successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationFormDTO'
+        "400":
+          description: Bad request
+
+  /auth/login:
+    post:
+      summary: Log in a user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequestDTO'
+      responses:
+        "200":
+          description: Login successful
+        "400":
+          description: Bad request
+
+  /auth/currentUser:
+    get:
+      summary: Get details of the currently logged-in user
+      responses:
+        "200":
+          description: Logged-in user details
+        "401":
+          description: Unauthorized, no user is logged in
+
+  /auth/logout:
+    post:
+      summary: Log out the current user
+      responses:
+        "200":
+          description: Logout successful
+
+  /users/registration:
+    post:
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserDTO'
+      responses:
+        "201":
+          description: User created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserDTO'
+        "400":
+          description: Bad request
+        "409":
+          description: User already exists
+
+components:
+  schemas:
+    ApplicationFormDTO:
+      type: object
+      properties:
+        applicationId:
+          type: integer
+        userId:
+          type: integer
+        status:
+          type: string
+        details:
+          type: string
+
+    LoginRequestDTO:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+
+    UserDTO:
+      type: object
+      properties:
+        userId:
+          type: integer
+        email:
+          type: string
+        password:
+          type: string

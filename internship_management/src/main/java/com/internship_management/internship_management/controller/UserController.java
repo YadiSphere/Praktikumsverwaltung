@@ -64,13 +64,6 @@ public class UserController {
         return userRepository.findByEmail(email).isPresent();
     }
 
-    // Method returns all existing users.
-    @GetMapping
-    public ResponseEntity<List<UserDTO>> getUsers() {
-        List<UserDTO> users = userService.getAllUsers();
-        if(users.isEmpty()){
-            return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
-        }
-        return ResponseEntity.status(HttpStatus.OK).body(users);
+
     }
-}
+

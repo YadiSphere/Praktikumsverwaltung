@@ -140,8 +140,8 @@ public class ApplicationFormService {
         List<ApplicationForm> applicationForms = applicationFormRepository.findAll();
         return applicationForms.stream()
                 .filter(applicationForm -> applicationForm.getStatus() == ApplicationStatus.RECEIVED
-                || applicationForm.getStatus() == ApplicationStatus.FLAGGED
-                || applicationForm.getStatus() == ApplicationStatus.DECLINED)
+                        || applicationForm.getStatus() == ApplicationStatus.FLAGGED
+                        || applicationForm.getStatus() == ApplicationStatus.DECLINED)
                 .map(this::mapEntityToSmallerDTO)
                 .collect(Collectors.toList());
     }
