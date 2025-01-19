@@ -1,12 +1,14 @@
 package com.internship_management.internship_management.services;
 
 import com.internship_management.internship_management.dto.LoginRequestDTO;
+import com.internship_management.internship_management.dto.LoginResponseDTO;
 import com.internship_management.internship_management.entities.User;
 
 import com.internship_management.internship_management.dto.UserDTO;
 import com.internship_management.internship_management.enums.UserRole;
 import com.internship_management.internship_management.repositories.UserRepository;
 import jakarta.servlet.http.HttpSession;
+import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -82,20 +84,21 @@ public class UserService {
     }
 
 
-    /**
-     * /**
+    /** /**
      * Handles user login.
      * Checks email and password, and saves session data.
      *
      * @param loginRequestDTO contains the user's email and password.
-     * @param session         the HttpSession object to store session data.
+     * @param session the HttpSession object to store session data.
+     * @return a LoginResponseDTO with user details.
      */
-    public void login(LoginRequestDTO loginRequestDTO, HttpSession session) {
+    public LoginResponseDTO login(LoginRequestDTO loginRequestDTO, HttpSession session) {
         User user = authenticateUser(loginRequestDTO);
-        UserRole role = user.getRole(); // Get role directly from the database
+        UserRole role = user.getRole();
         createSession(session, user.getEmail());
 
         // Rückgabe nur der notwendigen Daten
+        return new LoginResponseDTO(user.getEmail(), role.name());
     }
 
     /**
@@ -121,8 +124,9 @@ public class UserService {
         }
     }
 
-    /**
 
+
+    /**
      * Saves the user's email in the session.
      *
      * @param session the HttpSession object.

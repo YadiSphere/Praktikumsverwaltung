@@ -1,6 +1,7 @@
 package com.internship_management.internship_management.services;
 
 import com.internship_management.internship_management.dto.ApplicationFormDTO;
+import com.internship_management.internship_management.dto.ApplicationFormDTO_Lightweight;
 import com.internship_management.internship_management.entities.ApplicationForm;
 import com.internship_management.internship_management.entities.User;
 import com.internship_management.internship_management.enums.ApplicationStatus;
@@ -109,8 +110,9 @@ public class ApplicationFormService {
                 applicationForm.getComments());
     }
 
-    public ApplicationFormDTO mapEntityToSmallerDTO(ApplicationForm applicationForm) {
-        return new ApplicationFormDTO(
+    public ApplicationFormDTO_Lightweight mapEntityToLightweightDTO(ApplicationForm applicationForm) {
+        return new ApplicationFormDTO_Lightweight(
+                applicationForm.getApplicationId(),
                 applicationForm.getFirstName(),
                 applicationForm.getLastName(),
                 applicationForm.getMatriculationNumber(),
@@ -136,13 +138,13 @@ public class ApplicationFormService {
     // Method allows supervisor to see all relevant applications.
     // Relevant applications have either one of these statuses: received, flagged, declined
     // Overview included: name, matriculation no., status of application, semester
-    public List<ApplicationFormDTO> getAllApplicationForms(){
+    public List<ApplicationFormDTO_Lightweight> getAllApplicationForms(){
         List<ApplicationForm> applicationForms = applicationFormRepository.findAll();
         return applicationForms.stream()
                 .filter(applicationForm -> applicationForm.getStatus() == ApplicationStatus.RECEIVED
                         || applicationForm.getStatus() == ApplicationStatus.FLAGGED
                         || applicationForm.getStatus() == ApplicationStatus.DECLINED)
-                .map(this::mapEntityToSmallerDTO)
+                .map(this::mapEntityToLightweightDTO)
                 .collect(Collectors.toList());
     }
 
@@ -169,18 +171,18 @@ public class ApplicationFormService {
     /**
      * Flags an application form by setting its status to "FLAGGED" and adding comments from the supervisor.
      *
-     * @param id The unique identifier of the application form to be flagged.
+     * @param applicationId The unique identifier of the application form to be flagged.
      * @param applicationFormDTO Contains the comments that explain why the application form is flagged.
      * @return The updated application form after it has been flagged.
      * @throws IllegalArgumentException if the application form is not found or if the application is already accepted.
      */
 
-    public ApplicationForm flagApplicationForm(Long id, ApplicationFormDTO applicationFormDTO) {
+    public ApplicationForm flagApplicationForm(Long applicationId, ApplicationFormDTO applicationFormDTO) {
 
         // Retrieve the application form from the repository using the provided ID.
         // If the form is not found, throw an exception with an error message.
 
-        ApplicationForm applicationForm = applicationFormRepository.findById(id)
+        ApplicationForm applicationForm = applicationFormRepository.findById(applicationId)
                 .orElseThrow(() -> new IllegalArgumentException("Antragsformular nicht gefunden."));
 
         // Check if the application form has already been accepted.
