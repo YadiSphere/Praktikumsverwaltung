@@ -15,7 +15,7 @@ public class LoginResponseDTO {
     private String role; // The role of the user (e.g., STUDENT, SUPERVISOR)
     private String message; // A message indicating successful login
 
-    public LoginResponseDTO(String email, String role, String message) {
+    public LoginResponseDTO(String email, String role) {
         this.email = email;
         this.role = role;
         this.message = message;
