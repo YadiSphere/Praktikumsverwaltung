@@ -1,14 +1,12 @@
 package com.internship_management.internship_management.services;
 
 import com.internship_management.internship_management.dto.LoginRequestDTO;
-import com.internship_management.internship_management.dto.LoginResponseDTO;
 import com.internship_management.internship_management.entities.User;
 
 import com.internship_management.internship_management.dto.UserDTO;
 import com.internship_management.internship_management.enums.UserRole;
 import com.internship_management.internship_management.repositories.UserRepository;
 import jakarta.servlet.http.HttpSession;
-import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -85,26 +83,29 @@ public class UserService {
 
 
     /**
+     * /**
      * Handles user login.
      * Checks email and password, and saves session data.
      *
      * @param loginRequestDTO contains the user's email and password.
-     * @param session the HttpSession object to store session data.
-     * @throws IllegalArgumentException if login fails.
+     * @param session         the HttpSession object to store session data.
      */
     public void login(LoginRequestDTO loginRequestDTO, HttpSession session) {
-        authenticateUser(loginRequestDTO);
-        createSession(session, loginRequestDTO.getEmail());
+        User user = authenticateUser(loginRequestDTO);
+        UserRole role = user.getRole(); // Get role directly from the database
+        createSession(session, user.getEmail());
+
+        // Rückgabe nur der notwendigen Daten
     }
 
     /**
      * Checks if the user's email and password are correct.
      *
      * @param loginRequestDTO contains the user's email and password.
+     * @return the authenticated User.
      * @throws IllegalArgumentException if login fails.
      */
-
-    public void authenticateUser(LoginRequestDTO loginRequestDTO) {
+    public User authenticateUser(LoginRequestDTO loginRequestDTO) {
         Optional<User> userOptional = userRepository.findByEmail(loginRequestDTO.getEmail());
 
         if (userOptional.isPresent()) {
@@ -114,12 +115,14 @@ public class UserService {
             if (!user.getPassword().equals(loginRequestDTO.getPassword())) {
                 throw new IllegalArgumentException("Ungültiges Passwort.");
             }
+            return user;
         } else {
             throw new IllegalArgumentException("Benutzer existiert nicht.");
         }
     }
 
     /**
+
      * Saves the user's email in the session.
      *
      * @param session the HttpSession object.
