@@ -66,21 +66,25 @@ public class UserService {
      *
      * @param loginRequestDTO contains the user's email and password.
      * @param session the HttpSession object to store session data.
+     * @return a LoginResponseDTO with user details.
      * @throws IllegalArgumentException if login fails.
      */
-    public void login(LoginRequestDTO loginRequestDTO, HttpSession session) {
-        authenticateUser(loginRequestDTO);
-        createSession(session, loginRequestDTO.getEmail());
+    public LoginResponseDTO login(LoginRequestDTO loginRequestDTO, HttpSession session) {
+        User user = authenticateUser(loginRequestDTO);
+        UserRole role = determineUserRole(user.getEmail());
+        createSession(session, user.getEmail());
+
+        return new LoginResponseDTO(user.getEmail(), role.name(), "Login erfolgreich für: " + user.getEmail());
     }
 
     /**
      * Checks if the user's email and password are correct.
      *
      * @param loginRequestDTO contains the user's email and password.
+     * @return the authenticated User.
      * @throws IllegalArgumentException if login fails.
      */
-
-    public void authenticateUser(LoginRequestDTO loginRequestDTO) {
+    public User authenticateUser(LoginRequestDTO loginRequestDTO) {
         Optional<User> userOptional = userRepository.findByEmail(loginRequestDTO.getEmail());
 
         if (userOptional.isPresent()) {
@@ -90,8 +94,26 @@ public class UserService {
             if (!user.getPassword().equals(loginRequestDTO.getPassword())) {
                 throw new IllegalArgumentException("Ungültiges Passwort.");
             }
+            return user;
         } else {
             throw new IllegalArgumentException("Benutzer existiert nicht.");
+        }
+    }
+
+    /**
+     * Assigns a role based on the user's email address.
+     *
+     * @param email the user's email address.
+     * @return the assigned UserRole.
+     * @throws IllegalArgumentException if the email does not match the expected pattern.
+     */
+    private UserRole determineUserRole(String email) {
+        if (email.contains("student.htw-berlin")) {
+            return UserRole.STUDENT;
+        } else if (email.contains("@htw-berlin")) {
+            return UserRole.SUPERVISOR;
+        } else {
+            throw new IllegalArgumentException("Bitte gib eine gültige HTW-Mailadresse an.");
         }
     }
 

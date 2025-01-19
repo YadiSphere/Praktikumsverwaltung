@@ -1,6 +1,7 @@
 package com.internship_management.internship_management.controller;
 
 import com.internship_management.internship_management.dto.LoginRequestDTO;
+import com.internship_management.internship_management.dto.LoginResponseDTO;
 import com.internship_management.internship_management.services.UserService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,17 +22,17 @@ public class LoginAndLogoutUserController {
 
     /**
      * Handles login requests.
-     * Checks the user's email and password, and returns a success message with the email.
+     * Returns user details and a success message if login is successful.
      *
      * @param loginRequestDTO contains the user's email and password.
      * @param session the HttpSession object to store session data.
-     * @return a success message with the user's email or an error message if login fails.
+     * @return a LoginResponseDTO with user details or an error message if login fails.
      */
     @PostMapping("/login")
     public ResponseEntity<?> loginUser(@RequestBody LoginRequestDTO loginRequestDTO, HttpSession session) {
         try {
-            userService.login(loginRequestDTO, session);
-            return ResponseEntity.ok("Login erfolgreich für: " + loginRequestDTO.getEmail());
+            LoginResponseDTO loginResponse = userService.login(loginRequestDTO, session);
+            return ResponseEntity.ok(loginResponse);
         } catch (IllegalArgumentException e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
