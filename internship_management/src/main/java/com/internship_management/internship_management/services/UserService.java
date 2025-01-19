@@ -60,21 +60,21 @@ public class UserService {
     }
 
 
-    /**
+    /** /**
      * Handles user login.
      * Checks email and password, and saves session data.
      *
      * @param loginRequestDTO contains the user's email and password.
      * @param session the HttpSession object to store session data.
      * @return a LoginResponseDTO with user details.
-     * @throws IllegalArgumentException if login fails.
      */
     public LoginResponseDTO login(LoginRequestDTO loginRequestDTO, HttpSession session) {
         User user = authenticateUser(loginRequestDTO);
         UserRole role = determineUserRole(user.getEmail());
         createSession(session, user.getEmail());
 
-        return new LoginResponseDTO(user.getEmail(), role.name(), "Login erfolgreich für: " + user.getEmail());
+        // Rückgabe nur der notwendigen Daten
+        return new LoginResponseDTO(user.getEmail(), role.name());
     }
 
     /**

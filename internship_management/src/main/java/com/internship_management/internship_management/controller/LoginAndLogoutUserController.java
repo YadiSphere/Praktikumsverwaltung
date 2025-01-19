@@ -22,7 +22,7 @@ public class LoginAndLogoutUserController {
 
     /**
      * Handles login requests.
-     * Returns user details and a success message if login is successful.
+     * Returns user details in a structured DTO if login is successful.
      *
      * @param loginRequestDTO contains the user's email and password.
      * @param session the HttpSession object to store session data.
@@ -31,12 +31,14 @@ public class LoginAndLogoutUserController {
     @PostMapping("/login")
     public ResponseEntity<?> loginUser(@RequestBody LoginRequestDTO loginRequestDTO, HttpSession session) {
         try {
+            // LoginResponseDTO enthält die Email und Rolle
             LoginResponseDTO loginResponse = userService.login(loginRequestDTO, session);
             return ResponseEntity.ok(loginResponse);
         } catch (IllegalArgumentException e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
     }
+
 
     /**
      * Gets the details of the currently logged-in user.
@@ -59,11 +61,11 @@ public class LoginAndLogoutUserController {
      * Logs out the user by clearing their session data.
      *
      * @param session the HttpSession to invalidate.
-     * @return a message confirming the logout.
+     * @return a status confirming the logout.
      */
     @PostMapping("/logout")
     public ResponseEntity<?> logoutUser(HttpSession session) {
         userService.logout(session);
-        return ResponseEntity.ok("Abmeldung erfolgreich. Sitzung beendet.");
+        return ResponseEntity.ok().build(); // no body, Status only
     }
 }
