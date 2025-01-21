@@ -112,7 +112,6 @@ public class ApplicationFormService {
 
     public ApplicationFormDTO_Lightweight mapEntityToLightweightDTO(ApplicationForm applicationForm) {
         return new ApplicationFormDTO_Lightweight(
-                applicationForm.getApplicationId(),
                 applicationForm.getFirstName(),
                 applicationForm.getLastName(),
                 applicationForm.getMatriculationNumber(),

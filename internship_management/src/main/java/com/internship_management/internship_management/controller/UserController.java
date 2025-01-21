@@ -18,7 +18,6 @@ come into the backend through this controller layer for the user management.*/
 
 @RestController
 @RequestMapping("/users")
-@CrossOrigin(origins = "http://localhost:8080")
 public class UserController {
 
     private final UserRepository userRepository;

@@ -14,18 +14,15 @@ public class ApplicationFormDTO_Lightweight {
     This lightweight DTO is used to return the relevant application form fields for overviews where users see a list
     of multiple applications.
      */
-    private Long applicationId;
 
-    private String firstName;
-    private String lastName;
+    private String name;
     private String matriculationNumber;
     private Integer semester;
     @Enumerated
     private ApplicationStatus status;
 
     public ApplicationFormDTO_Lightweight(String firstName, String lastName, String matriculationNumber, Integer semester, ApplicationStatus status) {
-        this.firstName = firstName;
-        this.lastName = lastName;
+        this.name = firstName + " " + lastName;
         this.matriculationNumber = matriculationNumber;
         this.semester = semester;
         this.status = status;
