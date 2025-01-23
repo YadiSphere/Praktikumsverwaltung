@@ -32,21 +32,18 @@ public class UserController {
     @PostMapping("/registration")
     public ResponseEntity<?> createUser(@RequestBody UserDTO userDTO) {
         // Check whether user is already registered.
-        if(!userAlreadyExists(userDTO.getEmail())) {
-            //return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Email already exists");
-            /* If the user's email address doesn't already exist in database, the new user will be assumed to be unregistered up until now and their information
-            (email, password) will be saved to the database via the service layer by calling on that layer's saveUser() method and passing the DTO into it.*/
-            UserDTO createdUserDTO = userService.saveUser(userDTO);
+        if (userAlreadyExists(userDTO.getEmail())) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body("E-Mail existiert bereits.");
+        }
 
-            // Ensure successful user creation
-            if (createdUserDTO == null) {
-                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error");
-            } else {
-                //If the new user is added to the database, the backend informs the frontend by sending a CREATED HTTP response.
-                return ResponseEntity.status(HttpStatus.CREATED).body(createdUserDTO);
-            }
+        UserDTO createdUserDTO = userService.saveUser(userDTO);
+
+        // Ensure successful user creation
+        if (createdUserDTO == null) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error");
         } else {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Error");
+            // If the new user is added to the database, the backend informs the frontend by sending a CREATED HTTP response.
+            return ResponseEntity.status(HttpStatus.CREATED).body(createdUserDTO);
         }
     }
 
