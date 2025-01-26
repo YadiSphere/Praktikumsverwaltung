@@ -130,6 +130,15 @@ public class ApplicationFormService {
     }
 
     @Transactional
+    public ApplicationFormDTO getApplicationFormByApplicationId(Long application_id){
+        Optional<ApplicationForm> applicationForm = applicationFormRepository.findById(application_id);
+        if (applicationForm.isEmpty()) {
+            return null;
+        }
+        return mapEntityToDTO(applicationForm.orElse(null));
+    }
+
+    @Transactional
     public void deleteApplicationForm(ApplicationForm updatedApplicationForm) {
         updatedApplicationForm.setStatus(ApplicationStatus.DELETED);
     }
@@ -166,7 +175,6 @@ public class ApplicationFormService {
         mapEntityToDTO(applicationForm);
     }
 
-
     /**
      * Flags an application form by setting its status to "FLAGGED" and adding comments from the supervisor.
      *
@@ -175,7 +183,6 @@ public class ApplicationFormService {
      * @return The updated application form after it has been flagged.
      * @throws IllegalArgumentException if the application form is not found or if the application is already accepted.
      */
-
     public ApplicationForm flagApplicationForm(Long applicationId, ApplicationFormDTO applicationFormDTO) {
 
         // Retrieve the application form from the repository using the provided ID.

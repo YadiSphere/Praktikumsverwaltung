@@ -76,7 +76,7 @@ public class ApplicationFormController {
     @GetMapping("/details/{applicationId}")
     // assuming that the User ID is handed down from the frontend
     public ResponseEntity<ApplicationFormDTO> getMyApplicationForm(@PathVariable Long applicationId) {
-        ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByUserId(applicationId);
+        ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByApplicationId(applicationId);
 
         // check whether form is valid
         if (applicationFormDTO == null) {
