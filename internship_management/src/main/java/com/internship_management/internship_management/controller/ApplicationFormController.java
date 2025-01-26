@@ -61,12 +61,13 @@ public class ApplicationFormController {
             }
             applicationFormService.deleteApplicationForm(updatedApplicationForm);
             applicationFormDTO = applicationFormService.mapEntityToDTO(updatedApplicationForm);
-            URI location = ServletUriComponentsBuilder
+            /*URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
                     .path("/{applicationId}")
                     .buildAndExpand(applicationFormDTO.getApplicationId())
-                    .toUri();
-            return ResponseEntity.created(location).body(applicationFormDTO);
+                    .toUri();*/
+            //return ResponseEntity.created(location).body(applicationFormDTO);
+            return ResponseEntity.status(HttpStatus.OK).body(applicationFormDTO);
         } catch (IllegalStateException e) {
             // Error handling when the user is not found
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
@@ -140,4 +141,17 @@ public class ApplicationFormController {
         }
     }
 
+    // Application is rejected by supervisor which leads to a change in the application form status.
+    @PutMapping("/reject/{applicationId}")
+    public ResponseEntity<?> rejectApplication(@PathVariable Long applicationId, @RequestBody ApplicationFormDTO applicationFormDTO) {
+        try {
+            // Call on service method
+            applicationFormService.rejectApplication(applicationId);
+
+            // Return a success status
+            return ResponseEntity.status(HttpStatus.OK).body("Antrag abgelehnt.");
+        } catch (IllegalStateException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
+    }
 }

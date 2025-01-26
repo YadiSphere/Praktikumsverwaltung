@@ -206,6 +206,29 @@ public class ApplicationFormService {
         // Save the updated application form back to the repository and return it.
         return applicationFormRepository.save(applicationForm);
     }
+
+    /**
+     * Changes the application status to 'declined' after the supervisor clicked on the corresponding button in the frontend.
+     *
+     * @param applicationId
+     * @return
+     */
+    public ApplicationFormDTO rejectApplication(Long applicationId) {
+        ApplicationForm applicationForm = applicationFormRepository.findByApplicationId(applicationId);
+
+        if (applicationFormRepository.findStatusByApplicationId(applicationId) == ApplicationStatus.ACCEPTED) {
+            throw new IllegalArgumentException("Antrag bereits genehmigt.");
+        } else if (applicationFormRepository.findStatusByApplicationId(applicationId) == ApplicationStatus.DECLINED) {
+            throw new IllegalArgumentException("Antrag bereits abgelehnt.");
+        } else if (applicationFormRepository.findStatusByApplicationId(applicationId) == ApplicationStatus.RECEIVED) {
+            applicationForm.setStatus(ApplicationStatus.DECLINED);
+        } else if (applicationFormRepository.findStatusByApplicationId(applicationId) == ApplicationStatus.FLAGGED) {
+            throw new IllegalArgumentException("Antrag bereits bemängelt.");
+        } else {
+            throw new UnsupportedOperationException("Die Anfrage konnte nicht verarbeitet werden.");
+        }
+        return mapEntityToDTO(applicationForm);
+    }
 }
 
 
