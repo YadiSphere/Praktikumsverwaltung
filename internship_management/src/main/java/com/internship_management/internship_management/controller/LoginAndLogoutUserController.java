@@ -9,6 +9,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
+import java.util.Map;
+
 @RestController
 @RequestMapping("/auth")
 public class LoginAndLogoutUserController {
@@ -54,8 +57,12 @@ public class LoginAndLogoutUserController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Kein Benutzer ist eingeloggt.");
         }
 
-        return ResponseEntity.ok("Eingeloggt als: " + userEmail);
+        // Rückgabe einer strukturierten JSON-Antwort
+        Map<String, String> response = new HashMap<>();
+        response.put("email", userEmail);
+        return ResponseEntity.ok(response);  // Antwort im JSON-Format
     }
+
 
     /**
      * Logs out the user by clearing their session data.
