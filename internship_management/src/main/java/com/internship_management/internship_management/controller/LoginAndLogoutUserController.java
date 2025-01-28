@@ -47,7 +47,7 @@ public class LoginAndLogoutUserController {
      * Gets the details of the currently logged-in user.
      *
      * @param session the HttpSession containing user session data.
-     * @return the user's email if logged in.
+     * @return the user's email  and Id if logged in.
      */
     @GetMapping("/currentUser")
     public ResponseEntity<?> getCurrentUser(HttpSession session) {
