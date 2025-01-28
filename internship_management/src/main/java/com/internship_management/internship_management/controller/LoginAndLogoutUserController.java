@@ -52,16 +52,19 @@ public class LoginAndLogoutUserController {
     @GetMapping("/currentUser")
     public ResponseEntity<?> getCurrentUser(HttpSession session) {
         Long userId = (Long) session.getAttribute("userId");
+        String userEmail = (String) session.getAttribute("userEmail");
 
-        if (userId == null) {
+        if (userId == null || userEmail == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Kein Benutzer ist eingeloggt.");
         }
 
         // Rückgabe einer strukturierten JSON-Antwort
         Map<String, Object> response = new HashMap<>();
         response.put("userId", userId);
+        response.put("email", userEmail);
         return ResponseEntity.ok(response);  // Antwort im JSON-Format
     }
+
 
 
     /**
