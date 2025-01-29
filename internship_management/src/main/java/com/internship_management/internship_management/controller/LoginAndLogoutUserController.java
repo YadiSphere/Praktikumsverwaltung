@@ -34,7 +34,7 @@ public class LoginAndLogoutUserController {
     @PostMapping("/login")
     public ResponseEntity<?> loginUser(@RequestBody LoginRequestDTO loginRequestDTO, HttpSession session) {
         try {
-            // LoginResponseDTO enthält die Email und Rolle
+
             LoginResponseDTO loginResponse = userService.login(loginRequestDTO, session);
             return ResponseEntity.ok(loginResponse);
         } catch (IllegalArgumentException e) {
@@ -51,20 +51,33 @@ public class LoginAndLogoutUserController {
      */
     @GetMapping("/currentUser")
     public ResponseEntity<?> getCurrentUser(HttpSession session) {
-        Long userId = (Long) session.getAttribute("userId");
         String userEmail = (String) session.getAttribute("userEmail");
 
-        if (userId == null || userEmail == null) {
+        if (userEmail == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Kein Benutzer ist eingeloggt.");
         }
 
-        // Rückgabe einer strukturierten JSON-Antwort
-        Map<String, Object> response = new HashMap<>();
-        response.put("userId", userId);
+
+        Map<String, String> response = new HashMap<>();
         response.put("email", userEmail);
-        return ResponseEntity.ok(response);  // Antwort im JSON-Format
+        return ResponseEntity.ok(response);
     }
 
+
+    @GetMapping("/currentUserId")
+    public ResponseEntity<?> getCurrentUserId(HttpSession session) {
+        Long userId = (Long) session.getAttribute("userId");
+
+        if (userId == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Kein Benutzer ist eingeloggt.");
+        }
+
+
+        Map<String, Object> response = new HashMap<>();
+        response.put("userId", userId);
+
+        return ResponseEntity.ok(response);
+    }
 
 
     /**

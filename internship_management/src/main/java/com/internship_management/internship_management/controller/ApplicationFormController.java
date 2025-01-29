@@ -10,11 +10,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
 import java.util.Collections;
 import java.util.List;
+
+import static org.springframework.web.servlet.support.ServletUriComponentsBuilder.fromCurrentRequest;
 
 @RestController
 @RequestMapping(path="/application-forms")
@@ -33,8 +34,7 @@ public class ApplicationFormController {
     public ResponseEntity<ApplicationFormDTO> createApplicationForm(@RequestBody ApplicationFormDTO applicationFormDTO, @PathVariable Long userId) {
         try {
             ApplicationFormDTO createdApplicationFormDTO = applicationFormService.saveApplicationForm(applicationFormDTO, userId);
-            URI location = ServletUriComponentsBuilder
-                    .fromCurrentRequest()
+            URI location = fromCurrentRequest()
                     .path("/{id}")
                     .buildAndExpand(createdApplicationFormDTO.getApplicationId())
                     .toUri();
@@ -86,8 +86,7 @@ public class ApplicationFormController {
 
         // Return a response entity with HTTP status 200 (okay) and set the location header to the application form's ID.
         // Include the created applicationFormDTO in the response body.
-        URI location = ServletUriComponentsBuilder
-                .fromCurrentRequest()
+        URI location = fromCurrentRequest()
                 .path("/api/application-forms/details/{applicationId}")
                 .buildAndExpand(applicationFormDTO.getApplicationId())
                 .toUri();
@@ -114,8 +113,7 @@ public class ApplicationFormController {
             applicationFormService.saveEditedApplicationForm(applicationId, applicationFormDTO);
 
             // Return response entity
-            URI location = ServletUriComponentsBuilder
-                    .fromCurrentRequest()
+            URI location = fromCurrentRequest()
                     .path("/{applicationId}")
                     .buildAndExpand(applicationFormDTO.getApplicationId())
                     .toUri();
