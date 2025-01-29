@@ -93,7 +93,7 @@ public class ApplicationFormController {
         return ResponseEntity.created(location).body(applicationFormDTO);
     }
 
-    // Returning all application forms without a URI.
+    //Returning all application forms.
     @GetMapping("/applications-overview")
     public ResponseEntity<List<ApplicationFormDTO_Lightweight>> getOverviewAllApplicationForms() {
         List<ApplicationFormDTO_Lightweight> applicationFormDTOS = applicationFormService.getAllApplicationForms();
@@ -104,26 +104,15 @@ public class ApplicationFormController {
         return ResponseEntity.ok().contentType(MediaType.APPLICATION_JSON).body(applicationFormDTOS);
     }
 
-    // Saving edited application form after student adjusted it was flagged by the supervisor
-    @PutMapping("/update/{applicationId}")
-    public ResponseEntity<ApplicationFormDTO> updateFlaggedApplicationForm(
-            @PathVariable Long applicationId,
-            @RequestBody ApplicationFormDTO applicationFormDTO) {
-        try {
-            applicationFormService.saveEditedApplicationForm(applicationId, applicationFormDTO);
-
-            // Return response entity
-            URI location = fromCurrentRequest()
-                    .path("/{applicationId}")
-                    .buildAndExpand(applicationFormDTO.getApplicationId())
-                    .toUri();
-
-            return ResponseEntity.created(location).body(applicationFormDTO);
-        } catch (IllegalStateException e) {
-            // When application is not found, return 400 bad request
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
+    //Overview for the student, to see their own applications
+   /* @GetMapping("/my-applications/{userId}")
+    public ResponseEntity<List<ApplicationFormDTO_Lightweight>> getMyApplicationForms(@PathVariable Long userId) {
+        List<ApplicationFormDTO_Lightweight> applicationFormDTOs = applicationFormService.getMyApplicationForms(userId);
+        if (applicationFormDTOs.isEmpty()) {
+            return ResponseEntity.ok(Collections.emptyList());
         }
-    }
+        return ResponseEntity.ok().contentType(MediaType.APPLICATION_JSON).body(applicationFormDTOs);
+    }*/
 
     @PostMapping("/flag/{applicationId}")
     public ResponseEntity<?> flagApplicationForm(
@@ -150,6 +139,27 @@ public class ApplicationFormController {
             return ResponseEntity.status(HttpStatus.OK).body("Antrag abgelehnt.");
         } catch (IllegalStateException e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
+    }
+
+    // Saving edited application form after student adjusted it was flagged by the supervisor
+    @PutMapping("/update/{applicationId}")
+    public ResponseEntity<ApplicationFormDTO> updateFlaggedApplicationForm(
+            @PathVariable Long applicationId,
+            @RequestBody ApplicationFormDTO applicationFormDTO) {
+        try {
+            applicationFormService.saveEditedApplicationForm(applicationId, applicationFormDTO);
+
+            // Return response entity
+            URI location = fromCurrentRequest()
+                    .path("/{applicationId}")
+                    .buildAndExpand(applicationFormDTO.getApplicationId())
+                    .toUri();
+
+            return ResponseEntity.created(location).body(applicationFormDTO);
+        } catch (IllegalStateException e) {
+            // When application is not found, return 400 bad request
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
         }
     }
 }
