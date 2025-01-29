@@ -57,7 +57,6 @@ public class LoginAndLogoutUserController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Kein Benutzer ist eingeloggt.");
         }
 
-
         Map<String, String> response = new HashMap<>();
         response.put("email", userEmail);
         return ResponseEntity.ok(response);
@@ -66,7 +65,7 @@ public class LoginAndLogoutUserController {
 
     @GetMapping("/currentUserId")
     public ResponseEntity<?> getCurrentUserId(HttpSession session) {
-        Long userId = (Long) session.getAttribute("userId");
+        Long userId = (Long)session.getAttribute("userId");
 
         if (userId == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Kein Benutzer ist eingeloggt.");
