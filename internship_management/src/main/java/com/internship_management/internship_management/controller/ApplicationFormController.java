@@ -90,7 +90,7 @@ public class ApplicationFormController {
                 .path("/api/application-forms/details/{applicationId}")
                 .buildAndExpand(applicationFormDTO.getApplicationId())
                 .toUri();
-        return ResponseEntity.created(location).body(applicationFormDTO);
+        return ResponseEntity.status(200).body(applicationFormDTO);
     }
 
     //Returning all application forms.
