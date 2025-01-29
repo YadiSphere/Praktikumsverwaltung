@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -156,6 +157,20 @@ public class ApplicationFormService {
                 .collect(Collectors.toList());
     }
 
+    //Method that fetches a student's applications for their own overview
+/*
+    public List<ApplicationFormDTO_Lightweight> getMyApplicationForms(Long user_id){
+        User user = applicationFormRepository.findById(user_id);
+        List<ApplicationForm> applicationForms = applicationFormRepository.findByUserId(user);
+        return applicationForms.stream()
+                .filter(applicationForm -> applicationForm.getStatus() == ApplicationStatus.RECEIVED
+                        || applicationForm.getStatus() == ApplicationStatus.FLAGGED
+                        || applicationForm.getStatus() == ApplicationStatus.DECLINED)
+                .map(this::mapEntityToLightweightDTO)
+                .collect(Collectors.toList());
+    }
+*/
+
     // Allow student to edit form after it was flagged
     public void saveEditedApplicationForm(Long applicationId, ApplicationFormDTO applicationFormDTO) {
         // Check whether application exists
@@ -187,7 +202,6 @@ public class ApplicationFormService {
 
         // Retrieve the application form from the repository using the provided ID.
         // If the form is not found, throw an exception with an error message.
-
         ApplicationForm applicationForm = applicationFormRepository.findById(applicationId)
                 .orElseThrow(() -> new IllegalArgumentException("Antragsformular nicht gefunden."));
 
