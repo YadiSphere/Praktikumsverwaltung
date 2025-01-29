@@ -95,10 +95,13 @@ public class UserService {
     public LoginResponseDTO login(LoginRequestDTO loginRequestDTO, HttpSession session) {
         User user = authenticateUser(loginRequestDTO);
         UserRole role = user.getRole();
-        createSession(session, user.getEmail());
+
+        // Speichere die User-ID und E-Mail in der Session
+        session.setAttribute("userId", user.getUserId());
+        session.setAttribute("userEmail", user.getEmail());
 
         // Rückgabe nur der notwendigen Daten
-        return new LoginResponseDTO(user.getEmail(), role.name());
+        return new LoginResponseDTO(user.getEmail(), role.name(), user.getUserId());
     }
 
     /**
