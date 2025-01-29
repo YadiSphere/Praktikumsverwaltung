@@ -152,7 +152,7 @@ public class ApplicationFormController {
 
             // Return response entity
             URI location = fromCurrentRequest()
-                    .path("/{applicationId}")
+                    .path("update/{applicationId}")
                     .buildAndExpand(applicationFormDTO.getApplicationId())
                     .toUri();
 
