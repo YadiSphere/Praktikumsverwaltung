@@ -167,6 +167,30 @@ paths:
         "401":
           description: Unauthorized, no user is logged in
 
+  /api/currentUserId:
+    get:
+      summary: "Get the current user ID"
+      description: "Returns the user ID of the currently logged-in user from the session."
+      responses:
+        "200":
+          description: "Successfully retrieved user ID"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  userId:
+                    type: integer
+                    format: int64
+                    example: 12345
+        "401":
+          description: "User is not authenticated"
+          content:
+            application/json:
+              schema:
+                type: string
+                example: "Kein Benutzer ist eingeloggt."
+
   /auth/logout:
     post:
       summary: Log out the current user
