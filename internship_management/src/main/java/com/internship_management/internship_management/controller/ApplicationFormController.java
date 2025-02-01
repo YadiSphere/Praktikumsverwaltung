@@ -3,8 +3,11 @@ package com.internship_management.internship_management.controller;
 import com.internship_management.internship_management.dto.ApplicationFormDTO;
 import com.internship_management.internship_management.dto.ApplicationFormDTO_Lightweight;
 import com.internship_management.internship_management.entities.ApplicationForm;
+import com.internship_management.internship_management.enums.ApplicationStatus;
 import com.internship_management.internship_management.repositories.ApplicationFormRepository;
 import com.internship_management.internship_management.services.ApplicationFormService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -23,6 +26,8 @@ public class ApplicationFormController {
 
     private final ApplicationFormService applicationFormService;
     private final ApplicationFormRepository applicationFormRepository;
+
+    Logger logger = LoggerFactory.getLogger(getClass());
 
     @Autowired
     public ApplicationFormController(ApplicationFormService applicationFormService, ApplicationFormRepository applicationFormRepository) {
@@ -79,17 +84,12 @@ public class ApplicationFormController {
     public ResponseEntity<ApplicationFormDTO> getMyApplicationForm(@PathVariable Long applicationId) {
         ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByApplicationId(applicationId);
 
-        // check whether form is valid
+        //Check whether form is valid
         if (applicationFormDTO == null) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
 
-        // Return a response entity with HTTP status 200 (okay) and set the location header to the application form's ID.
-        // Include the created applicationFormDTO in the response body.
-        URI location = fromCurrentRequest()
-                .path("/api/application-forms/details/{applicationId}")
-                .buildAndExpand(applicationFormDTO.getApplicationId())
-                .toUri();
+        // Return a response entity with HTTP status 200 (okay). Include the created applicationFormDTO in the response body.
         return ResponseEntity.status(200).body(applicationFormDTO);
     }
 
@@ -102,6 +102,20 @@ public class ApplicationFormController {
             return ResponseEntity.ok(Collections.emptyList());
         }
         return ResponseEntity.ok().contentType(MediaType.APPLICATION_JSON).body(applicationFormDTOS);
+    }
+
+    //Returning a specific application's status
+    //FUNKTIONIERT NICHT (POSTMAN)
+    @GetMapping("/status/{applicationId}")
+    public ResponseEntity<ApplicationStatus> getApplicationStatus (@PathVariable Long applicationId) {
+        ApplicationStatus applicationStatus = applicationFormService.getApplicationStatusByApplicationId(applicationId);
+        //Check whether form is valid
+        if (applicationStatus == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+
+        logger.info(applicationStatus.toString());
+        return ResponseEntity.status(200).body(applicationStatus);
     }
 
     //Overview for the student, to see their own applications

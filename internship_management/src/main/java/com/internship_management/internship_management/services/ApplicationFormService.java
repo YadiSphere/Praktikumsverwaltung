@@ -7,6 +7,8 @@ import com.internship_management.internship_management.entities.User;
 import com.internship_management.internship_management.enums.ApplicationStatus;
 import com.internship_management.internship_management.repositories.ApplicationFormRepository;
 import com.internship_management.internship_management.repositories.UserRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,6 +23,8 @@ public class ApplicationFormService {
 
     private final ApplicationFormRepository applicationFormRepository;
     private final UserRepository userRepository;
+
+    Logger logger = LoggerFactory.getLogger(getClass());
 
     @Autowired
     public ApplicationFormService(ApplicationFormRepository applicationFormRepository, UserRepository userRepository) {
@@ -137,6 +141,16 @@ public class ApplicationFormService {
             return null;
         }
         return mapEntityToDTO(applicationForm.orElse(null));
+    }
+
+    @Transactional
+    public ApplicationStatus getApplicationStatusByApplicationId(Long application_id){
+        ApplicationFormDTO applicationFormDTO = getApplicationFormByApplicationId(application_id);
+        if (applicationFormDTO == null) {
+            return null;
+        }
+        logger.info("Status von applicationFormDTO: ", application_id, applicationFormDTO.getStatus());
+        return applicationFormDTO.getStatus();
     }
 
     @Transactional
