@@ -13,7 +13,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -23,8 +22,6 @@ public class ApplicationFormService {
 
     private final ApplicationFormRepository applicationFormRepository;
     private final UserRepository userRepository;
-
-    Logger logger = LoggerFactory.getLogger(getClass());
 
     @Autowired
     public ApplicationFormService(ApplicationFormRepository applicationFormRepository, UserRepository userRepository) {
@@ -149,7 +146,6 @@ public class ApplicationFormService {
         if (applicationFormDTO == null) {
             return null;
         }
-        logger.info("Status von applicationFormDTO: ", application_id, applicationFormDTO.getStatus());
         return applicationFormDTO.getStatus();
     }
 

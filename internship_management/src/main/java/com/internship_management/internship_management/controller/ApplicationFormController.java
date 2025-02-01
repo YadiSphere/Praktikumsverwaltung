@@ -27,8 +27,6 @@ public class ApplicationFormController {
     private final ApplicationFormService applicationFormService;
     private final ApplicationFormRepository applicationFormRepository;
 
-    Logger logger = LoggerFactory.getLogger(getClass());
-
     @Autowired
     public ApplicationFormController(ApplicationFormService applicationFormService, ApplicationFormRepository applicationFormRepository) {
         this.applicationFormService = applicationFormService;
@@ -113,8 +111,6 @@ public class ApplicationFormController {
         if (applicationStatus == null) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
-
-        logger.info(applicationStatus.toString());
         return ResponseEntity.status(200).body(applicationStatus);
     }
 
