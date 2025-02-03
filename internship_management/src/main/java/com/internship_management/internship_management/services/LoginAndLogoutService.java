@@ -4,12 +4,14 @@ import com.internship_management.internship_management.dto.LoginRequestDTO;
 import com.internship_management.internship_management.dto.LoginResponseDTO;
 import com.internship_management.internship_management.entities.User;
 import com.internship_management.internship_management.enums.UserRole;
+import com.internship_management.internship_management.repositories.UserRepository;
 import jakarta.servlet.http.HttpSession;
 
 import java.util.Optional;
 
 public class LoginAndLogoutService {
 
+    private UserRepository userRepository;
 
 
     /** /**
