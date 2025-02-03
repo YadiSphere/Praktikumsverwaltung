@@ -13,13 +13,11 @@ public class LoginResponseDTO {
 
     private String email; // The email of the authenticated user
     private String role; // The role of the user (e.g., STUDENT, SUPERVISOR)
-    private String message; // A message indicating successful login
     private Long userId;
 
     public LoginResponseDTO(String email, String role, Long userId) {
         this.email = email;
         this.role = role;
-        this.message = message;
         this.userId = userId;
     }
 }
