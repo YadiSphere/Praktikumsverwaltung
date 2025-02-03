@@ -33,10 +33,13 @@ public class ApplicationForm {
     @JoinColumn(name = "user_id", unique = true)
     private User user;
 
-    /*@ManyToOne
+    /*Commented out because these changes made a new column user.user_id appear in the
+    database when submitting an application.
+     */
+    /*@ManyToOne //because a user is allowed to have multiple applications
     private User user;
 
-    @JoinColumn(name = "user_id")
+    @JoinColumn(name = "user_id") //telling Spring which column it should look for when given a user's ID
     private Long userId;*/
 
     private String firstName;
