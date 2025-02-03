@@ -152,6 +152,11 @@ public class ApplicationFormService {
     }
 
     @Transactional
+    public void acceptApplication(ApplicationForm applicationForm) {
+        applicationForm.setStatus(ApplicationStatus.ACCEPTED);
+    }
+
+    @Transactional
     public void deleteApplicationForm(ApplicationForm updatedApplicationForm) {
         updatedApplicationForm.setStatus(ApplicationStatus.DELETED);
     }
@@ -170,6 +175,7 @@ public class ApplicationFormService {
     }
 
     //Method that fetches a student's applications for their own overview
+/*
     public List<ApplicationFormDTO_Lightweight> getMyApplicationForms(Long user_id){
         logger.debug("Abrufen der Application Forms für user_id: {}", user_id);
 
@@ -184,6 +190,7 @@ public class ApplicationFormService {
                 .map(this::mapEntityToLightweightDTO)
                 .collect(Collectors.toList());
     }
+*/
 
     // Allow student to edit form after it was flagged
     public void saveEditedApplicationForm(Long applicationId, ApplicationFormDTO applicationFormDTO) {
@@ -238,12 +245,10 @@ public class ApplicationFormService {
     /**
      * Changes the application status to 'declined' after the supervisor clicked on the corresponding button in the frontend.
      *
-     * @param applicationId The unique identifier of the application form to be marked as 'rejected'.
+     * @param applicationForm The object created in the controller method that calls this method.
      * @return The updated application form after it has been rejected.
      */
-    public ApplicationFormDTO rejectApplication(Long applicationId) {
-        ApplicationForm applicationForm = applicationFormRepository.findByApplicationId(applicationId);
-
+    public void rejectApplication(ApplicationForm applicationForm) {
         try {
             if (applicationForm.getStatus() == ApplicationStatus.RECEIVED) {
                 applicationForm.setStatus(ApplicationStatus.DECLINED);
@@ -253,8 +258,5 @@ public class ApplicationFormService {
         } catch (Exception e) {
             throw new IllegalArgumentException("Es ist ein Fehler aufgetreten.");
         }
-        return mapEntityToDTO(applicationForm);
     }
 }
-
-

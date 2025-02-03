@@ -4,6 +4,7 @@ import com.internship_management.internship_management.dto.ApplicationFormDTO;
 import com.internship_management.internship_management.dto.ApplicationFormDTO_Lightweight;
 import com.internship_management.internship_management.entities.ApplicationForm;
 import com.internship_management.internship_management.enums.ApplicationStatus;
+import com.internship_management.internship_management.enums.UserRole;
 import com.internship_management.internship_management.repositories.ApplicationFormRepository;
 import com.internship_management.internship_management.services.ApplicationFormService;
 import org.slf4j.Logger;
@@ -54,25 +55,25 @@ public class ApplicationFormController {
     }
 
     @PatchMapping("/delete/{applicationId}")
-    public ResponseEntity<ApplicationFormDTO> deleteApplicationForm(@PathVariable Long applicationId, @RequestParam Long userId) {
-        ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByUserId(userId);
+    public ResponseEntity<ApplicationFormDTO> deleteApplicationForm(@PathVariable Long applicationId) {
+        //ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByApplicationId(applicationId);
+        ApplicationForm updatedApplicationForm = applicationFormRepository.findByApplicationId(applicationId);
         try {
-            ApplicationForm updatedApplicationForm = applicationFormRepository.findByApplicationId(applicationId);
+
             if (updatedApplicationForm == null) {
+                ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByApplicationId(applicationId);
                 // Return BAD_REQUEST if the application form is not found
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
             }
+            //Call on service to set the status to 'delete', then map the updated form to its DTO
             applicationFormService.deleteApplicationForm(updatedApplicationForm);
-            applicationFormDTO = applicationFormService.mapEntityToDTO(updatedApplicationForm);
-            /*URI location = ServletUriComponentsBuilder
-                    .fromCurrentRequest()
-                    .path("/{applicationId}")
-                    .buildAndExpand(applicationFormDTO.getApplicationId())
-                    .toUri();*/
-            //return ResponseEntity.created(location).body(applicationFormDTO);
+            ApplicationFormDTO applicationFormDTO = applicationFormService.mapEntityToDTO(updatedApplicationForm);
+
+            //Return ResponseEntity.created(location).body(applicationFormDTO);
             return ResponseEntity.status(HttpStatus.OK).body(applicationFormDTO);
         } catch (IllegalStateException e) {
-            // Error handling when the user is not found
+            ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByApplicationId(applicationId);
+            //Error handling when the application is not found
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
         }
     }
@@ -114,7 +115,7 @@ public class ApplicationFormController {
     }
 
     //Overview for the student, to see their own applications
-   @GetMapping("/my-applications/{userId}")
+  /*  @GetMapping("/my-applications/{userId}")
     public ResponseEntity<List<ApplicationFormDTO_Lightweight>> getMyApplicationForms(@PathVariable Long userId) {
         List<ApplicationFormDTO_Lightweight> applicationFormDTOs = applicationFormService.getMyApplicationForms(userId);
         if (applicationFormDTOs.isEmpty()) {
@@ -122,11 +123,10 @@ public class ApplicationFormController {
         }
         return ResponseEntity.ok().contentType(MediaType.APPLICATION_JSON).body(applicationFormDTOs);
     }
+*/
 
     @PutMapping("/flag/{applicationId}")
-    public ResponseEntity<?> flagApplicationForm(
-            @PathVariable Long applicationId,
-            @RequestBody ApplicationFormDTO applicationFormDTO){
+    public ResponseEntity<?> flagApplicationForm(@PathVariable Long applicationId, @RequestBody ApplicationFormDTO applicationFormDTO){
 
         try {
             ApplicationForm applicationForm = applicationFormService.flagApplicationForm(applicationId, applicationFormDTO);
@@ -140,12 +140,17 @@ public class ApplicationFormController {
     // Application is rejected by supervisor which leads to a change in the application form status.
     @PutMapping("/reject/{applicationId}")
     public ResponseEntity<?> rejectApplication(@PathVariable Long applicationId) {
+        ApplicationForm applicationForm = applicationFormRepository.findByApplicationId(applicationId);
         try {
             // Call on service method
-            applicationFormService.rejectApplication(applicationId);
+            applicationFormService.rejectApplication(applicationForm);
 
-            // Return a success status
-            return ResponseEntity.status(HttpStatus.OK).body("Antrag abgelehnt.");
+            if (applicationForm.getStatus() == ApplicationStatus.DECLINED){
+                // Return a success status
+                return ResponseEntity.status(HttpStatus.OK).body("Antrag abgelehnt.");
+            } else {
+                return ResponseEntity.status(400).body("Antrag konnte nicht abgelehnt werden.");
+            }
         } catch (IllegalStateException e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
@@ -179,6 +184,25 @@ public class ApplicationFormController {
 
     public boolean applicationFormExists(Long applicationId){
         return applicationFormRepository.findById(applicationId).isPresent();
+    }
+
+    //Accept application as the supervisor
+    @PutMapping("/accept/{applicationId}")
+    public ResponseEntity<?> acceptApplicationForm(@PathVariable Long applicationId) {
+        ApplicationForm applicationForm = applicationFormRepository.findById(applicationId)
+                .orElseThrow(() -> new IllegalStateException("Antrag mit der ID " + applicationId + " nicht gefunden."));
+
+        try {
+            if (applicationForm == null) {
+                // Return BAD_REQUEST if the application form is not found
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+            } else {
+                applicationFormService.acceptApplication(applicationForm);
+            }
+        } catch (IllegalStateException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationForm);
+        }
+        return ResponseEntity.status(200).body("Antrag angenommen.");
     }
 }
 
