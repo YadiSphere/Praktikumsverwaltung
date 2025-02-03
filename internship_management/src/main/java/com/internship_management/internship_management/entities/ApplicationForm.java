@@ -12,35 +12,17 @@ import java.time.temporal.ChronoUnit;
 @Getter
 @NoArgsConstructor
 @Entity
-@Table(name = "internship_application")
+@Table(name = "applications")
 public class ApplicationForm {
 
     @Id
-    @SequenceGenerator(
-            name = "application_id",
-            sequenceName = "application_sequence",
-            allocationSize = 1
-    )
-
-    @GeneratedValue(
-            strategy = GenerationType.SEQUENCE,
-            generator = "application_sequence"
-    )
-
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "application_id")
     private Long applicationId;
 
-    @OneToOne
-    @JoinColumn(name = "user_id", unique = true)
+    @ManyToOne
+    @JoinColumn(name = "user_id", nullable = false)
     private User user;
-
-    /*Commented out because these changes made a new column user.user_id appear in the
-    database when submitting an application.
-     */
-    /*@ManyToOne //because a user is allowed to have multiple applications
-    private User user;
-
-    @JoinColumn(name = "user_id") //telling Spring which column it should look for when given a user's ID
-    private Long userId;*/
 
     private String firstName;
     private String lastName;

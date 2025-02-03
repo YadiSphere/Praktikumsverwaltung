@@ -33,12 +33,16 @@ public class ApplicationFormService {
 
     @Transactional
     public ApplicationFormDTO saveApplicationForm(ApplicationFormDTO applicationFormDTO, Long user_id){
+        Optional<User> optionalUser = userRepository.findById(user_id);
 
-        User user = userRepository.findById(user_id)
-                .orElseThrow(() -> new IllegalArgumentException("Benutzer nicht gefunden"));
+        if(optionalUser.isEmpty()) {
+            throw new IllegalArgumentException("User nicht gefunden.");
+        }
 
-        if (applicationFormRepository.findByUser_UserId(user_id).isPresent()) {
-            throw new IllegalStateException("Ein aktueller Antrag existiert bereits.");
+        User user = optionalUser.get();
+
+        if(userHasActiveApplication(user_id)) {
+            throw new IllegalArgumentException("User hat bereits aktiven Antrag.");
         }
 
         ApplicationForm applicationForm = mapDTOToEntity(applicationFormDTO);
@@ -47,6 +51,22 @@ public class ApplicationFormService {
 
         ApplicationForm savedApplicationForm = applicationFormRepository.save(applicationForm);
         return mapEntityToDTO(savedApplicationForm);
+    }
+
+    public boolean userHasActiveApplication(Long user_id) {
+        Optional<User> optionalUser = userRepository.findById(user_id);
+        if(optionalUser.isEmpty()) {
+            return false;
+        }
+
+        Optional<ApplicationForm> optionalApplicationForm = applicationFormRepository.findById(user_id);
+        if(optionalApplicationForm.isEmpty()) {
+            return false;
+        }
+
+        ApplicationForm applicationForm = optionalApplicationForm.get();
+        boolean hasActiveApplication = applicationForm.getStatus() == ApplicationStatus.RECEIVED;
+        return hasActiveApplication;
     }
 
     public ApplicationForm mapDTOToEntity(ApplicationFormDTO applicationFormDTO) {
@@ -126,7 +146,14 @@ public class ApplicationFormService {
 
     @Transactional(readOnly = true)
     public ApplicationFormDTO getApplicationFormByUserId(Long user_id){
-        Optional<ApplicationForm> applicationForm = applicationFormRepository.findByUser_UserId(user_id);
+        Optional<User> optionalUser = userRepository.findById(user_id);
+
+        if (optionalUser.isEmpty()) {
+            throw new IllegalArgumentException("User nicht gefunden.");
+        }
+
+        User user = optionalUser.get();
+        Optional<ApplicationForm> applicationForm = applicationFormRepository.findByUser(user);
         if (applicationForm.isEmpty()) {
             return null;
         }
@@ -161,9 +188,9 @@ public class ApplicationFormService {
         updatedApplicationForm.setStatus(ApplicationStatus.DELETED);
     }
 
-    // Method allows supervisor to see all relevant applications.
-    // Relevant applications have either one of these statuses: received, flagged, declined
-    // Overview included: name, matriculation no., status of application, semester
+    /*Method allows supervisor to see all relevant applications.
+    Relevant applications have either one of these statuses: received, flagged, declined.
+    Overview included: name, matriculation no., status of application, semester.*/
     public List<ApplicationFormDTO_Lightweight> getAllApplicationForms(){
         List<ApplicationForm> applicationForms = applicationFormRepository.findAll();
         return applicationForms.stream()
@@ -175,22 +202,17 @@ public class ApplicationFormService {
     }
 
     //Method that fetches a student's applications for their own overview
-/*
     public List<ApplicationFormDTO_Lightweight> getMyApplicationForms(Long user_id){
-        logger.debug("Abrufen der Application Forms für user_id: {}", user_id);
+       // logger.debug("Abrufen der Application Forms für user_id: {}", user_id);
 
-        List<ApplicationForm> applicationForms = applicationFormRepository.findByUserId(user_id);
+        List<ApplicationForm> applicationForms = applicationFormRepository.findByUser_UserId(user_id);
 
-        logger.debug("Anzahl der gefundenen Application Forms: {}", applicationForms.size());
+        //logger.debug("Anzahl der gefundenen Application Forms: {}", applicationForms.size());
 
         return applicationForms.stream()
-                .filter(applicationForm -> applicationForm.getStatus() == ApplicationStatus.RECEIVED
-                        || applicationForm.getStatus() == ApplicationStatus.FLAGGED
-                        || applicationForm.getStatus() == ApplicationStatus.DECLINED)
                 .map(this::mapEntityToLightweightDTO)
                 .collect(Collectors.toList());
     }
-*/
 
     // Allow student to edit form after it was flagged
     public void saveEditedApplicationForm(Long applicationId, ApplicationFormDTO applicationFormDTO) {
