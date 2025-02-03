@@ -20,6 +20,8 @@ import java.util.stream.Collectors;
 @Service
 public class ApplicationFormService {
 
+    private static final Logger logger = LoggerFactory.getLogger(ApplicationFormService.class);
+
     private final ApplicationFormRepository applicationFormRepository;
     private final UserRepository userRepository;
 
@@ -168,10 +170,13 @@ public class ApplicationFormService {
     }
 
     //Method that fetches a student's applications for their own overview
-/*
     public List<ApplicationFormDTO_Lightweight> getMyApplicationForms(Long user_id){
-        User user = applicationFormRepository.findById(user_id);
-        List<ApplicationForm> applicationForms = applicationFormRepository.findByUserId(user);
+        logger.debug("Abrufen der Application Forms für user_id: {}", user_id);
+
+        List<ApplicationForm> applicationForms = applicationFormRepository.findByUserId(user_id);
+
+        logger.debug("Anzahl der gefundenen Application Forms: {}", applicationForms.size());
+
         return applicationForms.stream()
                 .filter(applicationForm -> applicationForm.getStatus() == ApplicationStatus.RECEIVED
                         || applicationForm.getStatus() == ApplicationStatus.FLAGGED
@@ -179,7 +184,6 @@ public class ApplicationFormService {
                 .map(this::mapEntityToLightweightDTO)
                 .collect(Collectors.toList());
     }
-*/
 
     // Allow student to edit form after it was flagged
     public void saveEditedApplicationForm(Long applicationId, ApplicationFormDTO applicationFormDTO) {
@@ -234,22 +238,20 @@ public class ApplicationFormService {
     /**
      * Changes the application status to 'declined' after the supervisor clicked on the corresponding button in the frontend.
      *
-     * @param applicationId
-     * @return
+     * @param applicationId The unique identifier of the application form to be marked as 'rejected'.
+     * @return The updated application form after it has been rejected.
      */
     public ApplicationFormDTO rejectApplication(Long applicationId) {
         ApplicationForm applicationForm = applicationFormRepository.findByApplicationId(applicationId);
 
-        if (applicationFormRepository.findStatusByApplicationId(applicationId) == ApplicationStatus.ACCEPTED) {
-            throw new IllegalArgumentException("Antrag bereits genehmigt.");
-        } else if (applicationFormRepository.findStatusByApplicationId(applicationId) == ApplicationStatus.DECLINED) {
-            throw new IllegalArgumentException("Antrag bereits abgelehnt.");
-        } else if (applicationFormRepository.findStatusByApplicationId(applicationId) == ApplicationStatus.RECEIVED) {
-            applicationForm.setStatus(ApplicationStatus.DECLINED);
-        } else if (applicationFormRepository.findStatusByApplicationId(applicationId) == ApplicationStatus.FLAGGED) {
-            throw new IllegalArgumentException("Antrag bereits bemängelt.");
-        } else {
-            throw new UnsupportedOperationException("Die Anfrage konnte nicht verarbeitet werden.");
+        try {
+            if (applicationForm.getStatus() == ApplicationStatus.RECEIVED) {
+                applicationForm.setStatus(ApplicationStatus.DECLINED);
+            } else {
+                throw new UnsupportedOperationException("Die Anfrage konnte nicht verarbeitet werden.");
+            }
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Es ist ein Fehler aufgetreten.");
         }
         return mapEntityToDTO(applicationForm);
     }

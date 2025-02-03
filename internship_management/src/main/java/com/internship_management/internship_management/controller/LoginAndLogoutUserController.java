@@ -34,14 +34,12 @@ public class LoginAndLogoutUserController {
     @PostMapping("/login")
     public ResponseEntity<?> loginUser(@RequestBody LoginRequestDTO loginRequestDTO, HttpSession session) {
         try {
-
             LoginResponseDTO loginResponse = userService.login(loginRequestDTO, session);
             return ResponseEntity.ok(loginResponse);
         } catch (IllegalArgumentException e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
     }
-
 
     /**
      * Gets the details of the currently logged-in user.

@@ -15,7 +15,7 @@ import lombok.Setter;
 public class User {
 
     //Primary Key solution: ID gets allocated automatically counting up from 1.
-    @Id
+/*    @Id
     @SequenceGenerator(
             name = "user_Id",
             sequenceName = "user_sequence",
@@ -24,7 +24,7 @@ public class User {
     @GeneratedValue(
             strategy = GenerationType.SEQUENCE,
             generator = "user_Id"
-    )
+    )*/
 
     private Long userId;
     private String email;

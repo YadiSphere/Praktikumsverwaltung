@@ -33,6 +33,12 @@ public class ApplicationForm {
     @JoinColumn(name = "user_id", unique = true)
     private User user;
 
+    /*@ManyToOne
+    private User user;
+
+    @JoinColumn(name = "user_id")
+    private Long userId;*/
+
     private String firstName;
     private String lastName;
     private String matriculationNumber;

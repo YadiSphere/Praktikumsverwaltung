@@ -103,7 +103,6 @@ public class ApplicationFormController {
     }
 
     //Returning a specific application's status
-    //FUNKTIONIERT NICHT (POSTMAN)
     @GetMapping("/status/{applicationId}")
     public ResponseEntity<ApplicationStatus> getApplicationStatus (@PathVariable Long applicationId) {
         ApplicationStatus applicationStatus = applicationFormService.getApplicationStatusByApplicationId(applicationId);
@@ -115,16 +114,16 @@ public class ApplicationFormController {
     }
 
     //Overview for the student, to see their own applications
-   /* @GetMapping("/my-applications/{userId}")
+   @GetMapping("/my-applications/{userId}")
     public ResponseEntity<List<ApplicationFormDTO_Lightweight>> getMyApplicationForms(@PathVariable Long userId) {
         List<ApplicationFormDTO_Lightweight> applicationFormDTOs = applicationFormService.getMyApplicationForms(userId);
         if (applicationFormDTOs.isEmpty()) {
             return ResponseEntity.ok(Collections.emptyList());
         }
         return ResponseEntity.ok().contentType(MediaType.APPLICATION_JSON).body(applicationFormDTOs);
-    }*/
+    }
 
-    @PostMapping("/flag/{applicationId}")
+    @PutMapping("/flag/{applicationId}")
     public ResponseEntity<?> flagApplicationForm(
             @PathVariable Long applicationId,
             @RequestBody ApplicationFormDTO applicationFormDTO){
@@ -140,7 +139,7 @@ public class ApplicationFormController {
 
     // Application is rejected by supervisor which leads to a change in the application form status.
     @PutMapping("/reject/{applicationId}")
-    public ResponseEntity<?> rejectApplication(@PathVariable Long applicationId, @RequestBody ApplicationFormDTO applicationFormDTO) {
+    public ResponseEntity<?> rejectApplication(@PathVariable Long applicationId) {
         try {
             // Call on service method
             applicationFormService.rejectApplication(applicationId);
@@ -152,24 +151,35 @@ public class ApplicationFormController {
         }
     }
 
-    // Saving edited application form after student adjusted it was flagged by the supervisor
+    // Saving edited application form after student adjusted it
     @PutMapping("/update/{applicationId}")
     public ResponseEntity<ApplicationFormDTO> updateFlaggedApplicationForm(
             @PathVariable Long applicationId,
             @RequestBody ApplicationFormDTO applicationFormDTO) {
+
         try {
-            applicationFormService.saveEditedApplicationForm(applicationId, applicationFormDTO);
+            if(applicationFormExists(applicationId)){
+                applicationFormService.saveEditedApplicationForm(applicationId, applicationFormDTO);
 
-            // Return response entity
-            URI location = fromCurrentRequest()
-                    .path("update/{applicationId}")
-                    .buildAndExpand(applicationFormDTO.getApplicationId())
-                    .toUri();
+                // Return response entity
+                URI location = fromCurrentRequest()
+                        .path("update/{applicationId}")
+                        .buildAndExpand(applicationFormDTO.getApplicationId())
+                        .toUri();
 
-            return ResponseEntity.created(location).body(applicationFormDTO);
+                return ResponseEntity.created(location).body(applicationFormDTO);
+            } else {
+                // When application is not found, return 400 bad request
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
+            }
         } catch (IllegalStateException e) {
-            // When application is not found, return 400 bad request
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
+            throw new IllegalArgumentException("Es ist ein Fehler aufgetreten");
         }
     }
+
+    public boolean applicationFormExists(Long applicationId){
+        return applicationFormRepository.findById(applicationId).isPresent();
+    }
 }
+
+
