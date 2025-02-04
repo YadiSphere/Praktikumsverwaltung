@@ -6,19 +6,21 @@ import com.internship_management.internship_management.entities.User;
 import com.internship_management.internship_management.enums.UserRole;
 import com.internship_management.internship_management.repositories.UserRepository;
 import jakarta.servlet.http.HttpSession;
+import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
+@Service
 public class LoginAndLogoutService {
 
     private UserRepository userRepository;
 
 
-    /** /**
+    /**
      * Handles user login.
      * Checks email and password, and saves session data.
      *
-     * @param loginRequestDTO contains the user's email and password.
+     * @param loginRequestDTO contains the user's email, password an ID.
      * @param session the HttpSession object to store session data.
      * @return a LoginResponseDTO with user details.
      */
@@ -26,11 +28,11 @@ public class LoginAndLogoutService {
         User user = authenticateUser(loginRequestDTO);
         UserRole role = user.getRole();
 
-        // Speichere die User-ID und E-Mail in der Session
+        // Saves userId and mail in Session
         session.setAttribute("userId", user.getUserId());
         session.setAttribute("userEmail", user.getEmail());
 
-        // Rückgabe nur der notwendigen Daten
+        // returns necessary data only
         return new LoginResponseDTO(user.getEmail(), role.name(), user.getUserId());
     }
 
@@ -58,16 +60,6 @@ public class LoginAndLogoutService {
     }
 
 
-
-    /**
-     * Saves the user's email in the session.
-     *
-     * @param session the HttpSession object.
-     * @param email the user's email address.
-     */
-    public void createSession(HttpSession session, String email) {
-        session.setAttribute("userEmail", email);
-    }
 
     /**
      * Logs out the user by invalidating their session.

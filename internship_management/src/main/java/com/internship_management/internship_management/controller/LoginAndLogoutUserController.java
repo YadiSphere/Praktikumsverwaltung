@@ -16,8 +16,7 @@ import java.util.Map;
 @RequestMapping("/auth")
 public class LoginAndLogoutUserController {
 
-
-        private final LoginAndLogoutService loginAndLogoutService;
+    private final LoginAndLogoutService loginAndLogoutService;
 
         @Autowired
         public LoginAndLogoutUserController(LoginAndLogoutService loginAndLogoutService) {
