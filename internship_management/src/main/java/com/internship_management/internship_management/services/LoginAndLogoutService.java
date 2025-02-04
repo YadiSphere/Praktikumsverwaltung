@@ -6,6 +6,7 @@ import com.internship_management.internship_management.entities.User;
 import com.internship_management.internship_management.enums.UserRole;
 import com.internship_management.internship_management.repositories.UserRepository;
 import jakarta.servlet.http.HttpSession;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -13,7 +14,12 @@ import java.util.Optional;
 @Service
 public class LoginAndLogoutService {
 
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
+
+    @Autowired
+    public LoginAndLogoutService(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
 
 
     /**
