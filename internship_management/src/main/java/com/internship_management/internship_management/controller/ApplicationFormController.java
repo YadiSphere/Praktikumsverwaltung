@@ -119,10 +119,10 @@ public class ApplicationFormController {
     }
 
     @PutMapping("/flag/{applicationId}")
-    public ResponseEntity<?> flagApplicationForm(@PathVariable Long applicationId, @RequestBody ApplicationFormDTO applicationFormDTO){
+    public ResponseEntity<?> flagApplicationForm(@PathVariable Long applicationId, @RequestBody String comments){
 
         try {
-            ApplicationForm applicationForm = applicationFormService.flagApplicationForm(applicationId, applicationFormDTO);
+            ApplicationForm applicationForm = applicationFormService.flagApplicationForm(applicationId, comments);
             return ResponseEntity.ok(applicationFormService.mapEntityToDTO(applicationForm));
         }
         catch (IllegalStateException  e){

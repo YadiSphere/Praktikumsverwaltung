@@ -7,8 +7,6 @@ import com.internship_management.internship_management.entities.User;
 import com.internship_management.internship_management.enums.ApplicationStatus;
 import com.internship_management.internship_management.repositories.ApplicationFormRepository;
 import com.internship_management.internship_management.repositories.UserRepository;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,8 +17,6 @@ import java.util.stream.Collectors;
 
 @Service
 public class ApplicationFormService {
-
-    private static final Logger logger = LoggerFactory.getLogger(ApplicationFormService.class);
 
     private final ApplicationFormRepository applicationFormRepository;
     private final UserRepository userRepository;
@@ -65,8 +61,8 @@ public class ApplicationFormService {
         }
 
         ApplicationForm applicationForm = optionalApplicationForm.get();
-        boolean hasActiveApplication = applicationForm.getStatus() == ApplicationStatus.RECEIVED;
-        return hasActiveApplication;
+        return applicationForm.getStatus() == ApplicationStatus.RECEIVED;
+
     }
 
     public ApplicationForm mapDTOToEntity(ApplicationFormDTO applicationFormDTO) {
@@ -144,22 +140,6 @@ public class ApplicationFormService {
         );
     }
 
-    @Transactional(readOnly = true)
-    public ApplicationFormDTO getApplicationFormByUserId(Long user_id){
-        Optional<User> optionalUser = userRepository.findById(user_id);
-
-        if (optionalUser.isEmpty()) {
-            throw new IllegalArgumentException("User nicht gefunden.");
-        }
-
-        User user = optionalUser.get();
-        Optional<ApplicationForm> applicationForm = applicationFormRepository.findByUser(user);
-        if (applicationForm.isEmpty()) {
-            return null;
-        }
-        return mapEntityToDTO(applicationForm.orElse(null));
-    }
-
     @Transactional
     public ApplicationFormDTO getApplicationFormByApplicationId(Long application_id){
         Optional<ApplicationForm> applicationForm = applicationFormRepository.findById(application_id);
@@ -194,9 +174,6 @@ public class ApplicationFormService {
     public List<ApplicationFormDTO_Lightweight> getAllApplicationForms(){
         List<ApplicationForm> applicationForms = applicationFormRepository.findAll();
         return applicationForms.stream()
-                .filter(applicationForm -> applicationForm.getStatus() == ApplicationStatus.RECEIVED
-                        || applicationForm.getStatus() == ApplicationStatus.FLAGGED
-                        || applicationForm.getStatus() == ApplicationStatus.DECLINED)
                 .map(this::mapEntityToLightweightDTO)
                 .collect(Collectors.toList());
     }
@@ -237,11 +214,11 @@ public class ApplicationFormService {
      * Flags an application form by setting its status to "FLAGGED" and adding comments from the supervisor.
      *
      * @param applicationId The unique identifier of the application form to be flagged.
-     * @param applicationFormDTO Contains the comments that explain why the application form is flagged.
+     * @param comments Contains the comments that explains why the application form is flagged.
      * @return The updated application form after it has been flagged.
      * @throws IllegalArgumentException if the application form is not found or if the application is already accepted.
      */
-    public ApplicationForm flagApplicationForm(Long applicationId, ApplicationFormDTO applicationFormDTO) {
+    public ApplicationForm flagApplicationForm(Long applicationId, String comments) {
 
         // Retrieve the application form from the repository using the provided ID.
         // If the form is not found, throw an exception with an error message.
@@ -250,15 +227,15 @@ public class ApplicationFormService {
 
         // Check if the application form has already been accepted.
         // If so, throw an exception because accepted applications cannot be flagged.
-        if(applicationForm.getStatus() == ApplicationStatus.ACCEPTED){
+        if(ApplicationStatus.ACCEPTED.equals(applicationForm.getStatus())
+                || ApplicationStatus.FLAGGED.equals(applicationForm.getStatus())
+                || ApplicationStatus.DECLINED.equals(applicationForm.getStatus())){
             throw new IllegalArgumentException("Der Antrag kann nicht bemängelt werden, weil er sich bereits in genehmigtem Zustand befindet.");
         }
-
+        // Add the comments from the DTO to the application form to explain the flagging reason.
+        applicationForm.setComments(comments);
         // Set the status of the application form to "FLAGGED".
         applicationForm.setStatus(ApplicationStatus.FLAGGED);
-
-        // Add the comments from the DTO to the application form to explain the flagging reason.
-        applicationForm.setComments(applicationFormDTO.getComments());
 
         // Save the updated application form back to the repository and return it.
         return applicationFormRepository.save(applicationForm);
@@ -268,7 +245,7 @@ public class ApplicationFormService {
      * Changes the application status to 'declined' after the supervisor clicked on the corresponding button in the frontend.
      *
      * @param applicationForm The object created in the controller method that calls this method.
-     * @return The updated application form after it has been rejected.
+     * The updated application form after it has been rejected.
      */
     public void rejectApplication(ApplicationForm applicationForm) {
         try {
