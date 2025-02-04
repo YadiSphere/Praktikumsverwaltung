@@ -3,6 +3,7 @@ package com.internship_management.internship_management.controller;
 import com.internship_management.internship_management.dto.LoginRequestDTO;
 import com.internship_management.internship_management.dto.LoginResponseDTO;
 import com.internship_management.internship_management.services.LoginAndLogoutService;
+import com.vaadin.flow.server.VaadinSession;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -35,6 +36,12 @@ public class LoginAndLogoutUserController {
         public ResponseEntity<?> loginUser(@RequestBody LoginRequestDTO loginRequestDTO, HttpSession session) {
             try {
                 LoginResponseDTO loginResponse = loginAndLogoutService.login(loginRequestDTO, session);
+
+                VaadinSession vaadinSession = VaadinSession.getCurrent();
+                if(vaadinSession != null) {
+                    vaadinSession.setAttribute("userId", loginResponse.getUserId());
+                }
+
                 return ResponseEntity.ok(loginResponse);
             } catch (IllegalArgumentException e) {
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
