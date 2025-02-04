@@ -29,13 +29,12 @@ public class LoginAndLogoutUserController {
          * Returns user details in a structured DTO if login is successful.
          *
          * @param loginRequestDTO contains the user's email and password.
-         * @param session the HttpSession object to store session data.
          * @return a LoginResponseDTO with user details or an error message if login fails.
          */
         @PostMapping("/login")
-        public ResponseEntity<?> loginUser(@RequestBody LoginRequestDTO loginRequestDTO, HttpSession session) {
+        public ResponseEntity<?> loginUser(@RequestBody LoginRequestDTO loginRequestDTO) {
             try {
-                LoginResponseDTO loginResponse = loginAndLogoutService.login(loginRequestDTO, session);
+                LoginResponseDTO loginResponse = loginAndLogoutService.login(loginRequestDTO);
 
                 VaadinSession vaadinSession = VaadinSession.getCurrent();
                 if(vaadinSession != null) {
@@ -89,12 +88,11 @@ public class LoginAndLogoutUserController {
         /**
          * Logs out the user by clearing their session data.
          *
-         * @param session the HttpSession to invalidate.
          * @return a status confirming the logout.
          */
         @PostMapping("/logout")
-        public ResponseEntity<?> logoutUser(HttpSession session) {
-            loginAndLogoutService.logout(session);
+        public ResponseEntity<?> logoutUser() {
+            loginAndLogoutService.logout();
             return ResponseEntity.ok().build();
         }
     }
