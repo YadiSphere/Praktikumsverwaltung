@@ -54,12 +54,4 @@ public class ApplicationFormDTO {
     private ApplicationStatus status;
 
     private String comments;
-
-    public ApplicationFormDTO(String firstName, String lastName, String matriculationNumber, Integer semester, ApplicationStatus status) {
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.matriculationNumber = matriculationNumber;
-        this.semester = semester;
-        this.status = status;
-    }
 }

@@ -35,22 +35,16 @@ public class ApplicationFormController {
     }
 
     @PostMapping("/create-application/{userId}")
-    public ResponseEntity<ApplicationFormDTO> createApplicationForm(@RequestBody ApplicationFormDTO applicationFormDTO, @PathVariable Long userId) {
+    public ResponseEntity<?> createApplicationForm(@RequestBody ApplicationFormDTO applicationFormDTO, @PathVariable Long userId) {
         try {
             ApplicationFormDTO createdApplicationFormDTO = applicationFormService.saveApplicationForm(applicationFormDTO, userId);
-            URI location = fromCurrentRequest()
-                    .path("/{id}")
-                    .buildAndExpand(createdApplicationFormDTO.getApplicationId())
-                    .toUri();
 
-            // Erfolgreiche Antwort zurückgeben
-            return ResponseEntity.created(location).body(createdApplicationFormDTO);
-        } catch (IllegalStateException e) {
-            // Fehlerbehandlung, wenn bereits ein Antrag existiert
-            return ResponseEntity.status(HttpStatus.CONFLICT).body(applicationFormDTO);
+            //Return successfully created application.
+            return ResponseEntity.status(201).body(createdApplicationFormDTO);
         } catch (IllegalArgumentException e) {
-            // Fehlerbehandlung, wenn der Benutzer nicht gefunden wurde
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Fehler: " + e.getMessage());
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Unerwarteter Fehler: " + e.getMessage());
         }
     }
 
@@ -92,7 +86,7 @@ public class ApplicationFormController {
         return ResponseEntity.status(200).body(applicationFormDTO);
     }
 
-    //Returning all application forms.
+    //Returning all application forms for supervisor overview.
     @GetMapping("/applications-overview")
     public ResponseEntity<List<ApplicationFormDTO_Lightweight>> getOverviewAllApplicationForms() {
         List<ApplicationFormDTO_Lightweight> applicationFormDTOS = applicationFormService.getAllApplicationForms();
@@ -115,7 +109,7 @@ public class ApplicationFormController {
     }
 
     //Overview for the student, to see their own applications
-  /*  @GetMapping("/my-applications/{userId}")
+    @GetMapping("/my-applications/{userId}")
     public ResponseEntity<List<ApplicationFormDTO_Lightweight>> getMyApplicationForms(@PathVariable Long userId) {
         List<ApplicationFormDTO_Lightweight> applicationFormDTOs = applicationFormService.getMyApplicationForms(userId);
         if (applicationFormDTOs.isEmpty()) {
@@ -123,13 +117,12 @@ public class ApplicationFormController {
         }
         return ResponseEntity.ok().contentType(MediaType.APPLICATION_JSON).body(applicationFormDTOs);
     }
-*/
 
     @PutMapping("/flag/{applicationId}")
-    public ResponseEntity<?> flagApplicationForm(@PathVariable Long applicationId, @RequestBody ApplicationFormDTO applicationFormDTO){
+    public ResponseEntity<?> flagApplicationForm(@PathVariable Long applicationId, @RequestBody String comments){
 
         try {
-            ApplicationForm applicationForm = applicationFormService.flagApplicationForm(applicationId, applicationFormDTO);
+            ApplicationForm applicationForm = applicationFormService.flagApplicationForm(applicationId, comments);
             return ResponseEntity.ok(applicationFormService.mapEntityToDTO(applicationForm));
         }
         catch (IllegalStateException  e){
