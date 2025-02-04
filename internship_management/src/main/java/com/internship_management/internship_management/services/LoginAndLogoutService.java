@@ -5,7 +5,7 @@ import com.internship_management.internship_management.dto.LoginResponseDTO;
 import com.internship_management.internship_management.entities.User;
 import com.internship_management.internship_management.enums.UserRole;
 import com.internship_management.internship_management.repositories.UserRepository;
-import jakarta.servlet.http.HttpSession;
+import com.vaadin.flow.server.VaadinSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -21,24 +21,22 @@ public class LoginAndLogoutService {
         this.userRepository = userRepository;
     }
 
-
     /**
      * Handles user login.
      * Checks email and password, and saves session data.
      *
      * @param loginRequestDTO contains the user's email, password an ID.
-     * @param session the HttpSession object to store session data.
      * @return a LoginResponseDTO with user details.
      */
-    public LoginResponseDTO login(LoginRequestDTO loginRequestDTO, HttpSession session) {
+    public LoginResponseDTO login(LoginRequestDTO loginRequestDTO) {
         User user = authenticateUser(loginRequestDTO);
         UserRole role = user.getRole();
 
-        // Saves userId and mail in Session
-        session.setAttribute("userId", user.getUserId());
-        session.setAttribute("userEmail", user.getEmail());
+        //Saving userId and e-mail in the VaadinSession
+        VaadinSession.getCurrent().setAttribute("userId", user.getUserId());
+        VaadinSession.getCurrent().setAttribute("role", user.getRole());
 
-        // returns necessary data only
+        //Return necessary data only
         return new LoginResponseDTO(user.getEmail(), role.name(), user.getUserId());
     }
 
@@ -65,16 +63,11 @@ public class LoginAndLogoutService {
         }
     }
 
-
-
     /**
-     * Logs out the user by invalidating their session.
+     * Logs out the user by closing the VaadinSession.
      *
-     * @param session the HttpSession object to invalidate.
      */
-    public void logout(HttpSession session) {
-        if (session != null) {
-            session.invalidate();
-        }
+    public void logout() {
+        VaadinSession.getCurrent().close();
     }
 }
