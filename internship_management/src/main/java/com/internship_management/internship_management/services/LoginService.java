@@ -5,8 +5,9 @@ import com.internship_management.internship_management.dto.LoginResponseDTO;
 import com.internship_management.internship_management.entities.User;
 import com.internship_management.internship_management.enums.UserRole;
 import com.internship_management.internship_management.repositories.UserRepository;
-import com.vaadin.flow.server.VaadinSession;
 
+
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -22,22 +23,24 @@ public class LoginService {
         this.userRepository = userRepository;
     }
 
-    /**
+
+    /*
      * Handles user login.
      * Checks email and password, and saves session data.
      *
-     * @param loginRequestDTO contains the user's email, password an ID.
+     * @param loginRequestDTO contains the user's email and password.
+     * @param session the HttpSession object to store session data.
      * @return a LoginResponseDTO with user details.
      */
-    public LoginResponseDTO login(LoginRequestDTO loginRequestDTO) {
+    public LoginResponseDTO login(LoginRequestDTO loginRequestDTO, HttpSession session) {
         User user = authenticateUser(loginRequestDTO);
         UserRole role = user.getRole();
 
-        //Saving userId and e-mail in the VaadinSession
-        VaadinSession.getCurrent().setAttribute("userId", user.getUserId());
-        VaadinSession.getCurrent().setAttribute("role", user.getRole());
+        // Speichere die User-ID und E-Mail in der Session
+        session.setAttribute("userId", user.getUserId());
+        session.setAttribute("userEmail", user.getEmail());
 
-        //Return necessary data only
+        // Rückgabe nur der notwendigen Daten
         return new LoginResponseDTO(user.getEmail(), role.name(), user.getUserId());
     }
 
@@ -63,5 +66,7 @@ public class LoginService {
             throw new IllegalArgumentException("Benutzer existiert nicht.");
         }
     }
+
+
 
 }
