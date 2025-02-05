@@ -32,9 +32,9 @@ public class LoginController {
          * @return a LoginResponseDTO with user details or an error message if login fails.
          */
         @PostMapping("/login")
-        public ResponseEntity<?> loginUser(@RequestBody LoginRequestDTO loginRequestDTO) {
+        public ResponseEntity<?> loginUser(@RequestBody LoginRequestDTO loginRequestDTO, HttpSession httpSession) {
             try {
-                LoginResponseDTO loginResponse = loginService.login(loginRequestDTO);
+                LoginResponseDTO loginResponse = loginService.login(loginRequestDTO,httpSession);
 
                 VaadinSession vaadinSession = VaadinSession.getCurrent();
                 if(vaadinSession != null) {

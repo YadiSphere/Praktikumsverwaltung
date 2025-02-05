@@ -5,6 +5,7 @@ import com.internship_management.internship_management.dto.LoginResponseDTO;
 import com.internship_management.internship_management.entities.User;
 import com.internship_management.internship_management.enums.UserRole;
 import com.internship_management.internship_management.repositories.UserRepository;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -32,7 +33,7 @@ public class LoginService {
      * @param session the HttpSession object to store session data.
      * @return a LoginResponseDTO with user details.
      */
-    public LoginResponseDTO login(LoginRequestDTO loginRequestDTO) {
+    public LoginResponseDTO login(LoginRequestDTO loginRequestDTO, HttpSession session) {
         User user = authenticateUser(loginRequestDTO);
         UserRole role = user.getRole();
 
@@ -66,5 +67,6 @@ public class LoginService {
             throw new IllegalArgumentException("Benutzer existiert nicht.");
         }
     }
+
 
 }
