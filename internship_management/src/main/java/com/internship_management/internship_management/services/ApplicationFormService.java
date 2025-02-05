@@ -132,6 +132,7 @@ public class ApplicationFormService {
 
     public ApplicationFormDTO_Lightweight mapEntityToLightweightDTO(ApplicationForm applicationForm) {
         return new ApplicationFormDTO_Lightweight(
+                applicationForm.getApplicationId(),
                 applicationForm.getFirstName(),
                 applicationForm.getLastName(),
                 applicationForm.getMatriculationNumber(),
@@ -173,6 +174,9 @@ public class ApplicationFormService {
     Overview included: name, matriculation no., status of application, semester.*/
     public List<ApplicationFormDTO_Lightweight> getAllApplicationForms(){
         List<ApplicationForm> applicationForms = applicationFormRepository.findAll();
+        /*applicationForms.forEach(applicationForm -> {
+            System.out.println("Application ID: " + applicationForm.getApplicationId());
+        });*/
         return applicationForms.stream()
                 .map(this::mapEntityToLightweightDTO)
                 .collect(Collectors.toList());
