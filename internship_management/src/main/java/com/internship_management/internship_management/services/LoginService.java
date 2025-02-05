@@ -63,11 +63,4 @@ public class LoginService {
         }
     }
 
-    /**
-     * Logs out the user by closing the VaadinSession.
-     *
-     */
-    public void logout() {
-        VaadinSession.getCurrent().close();
-    }
 }

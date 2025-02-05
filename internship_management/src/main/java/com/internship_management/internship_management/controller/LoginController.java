@@ -17,11 +17,11 @@ import java.util.Map;
 @RequestMapping("/auth")
 public class LoginController {
 
-    private final LoginService loginAndLogoutService;
+    private final LoginService loginService;
 
         @Autowired
         public LoginController(LoginService loginAndLogoutService) {
-            this.loginAndLogoutService = loginAndLogoutService;
+            this.loginService = loginAndLogoutService;
         }
 
         /**
@@ -32,9 +32,9 @@ public class LoginController {
          * @return a LoginResponseDTO with user details or an error message if login fails.
          */
         @PostMapping("/login")
-        public ResponseEntity<?> loginUser(@RequestBody LoginRequestDTO loginRequestDTO) {
+        public ResponseEntity<?> loginUser(@RequestBody LoginRequestDTO loginRequestDTO, HttpSession session) {
             try {
-                LoginResponseDTO loginResponse = loginAndLogoutService.login(loginRequestDTO);
+                LoginResponseDTO loginResponse = loginService.login(loginRequestDTO);
 
                 VaadinSession vaadinSession = VaadinSession.getCurrent();
                 if(vaadinSession != null) {
@@ -47,52 +47,4 @@ public class LoginController {
             }
         }
 
-        /**
-         * Gets the details of the currently logged-in user.
-         *
-         * @param session the HttpSession containing user session data.
-         * @return the user's email if logged in.
-         */
-        @GetMapping("/currentUser")
-        public ResponseEntity<?> getCurrentUser(HttpSession session) {
-            String userEmail = (String) session.getAttribute("userEmail");
-
-            if (userEmail == null) {
-                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
-            }
-
-            Map<String, String> response = new HashMap<>();
-            response.put("email", userEmail);
-            return ResponseEntity.ok(response);
-        }
-
-        /**
-         * Gets the userId of the currently logged-in user.
-         *
-         * @param session the HttpSession containing user session data.
-         * @return the user's ID if logged in.
-         */
-        @GetMapping("/currentUserId")
-        public ResponseEntity<?> getCurrentUserId(HttpSession session) {
-            Long userId = (Long) session.getAttribute("userId");
-
-            if (userId == null) {
-                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
-            }
-
-            Map<String, Object> response = new HashMap<>();
-            response.put("userId", userId);
-            return ResponseEntity.ok(response);
-        }
-
-        /**
-         * Logs out the user by clearing their session data.
-         *
-         * @return a status confirming the logout.
-         */
-        @PostMapping("/logout")
-        public ResponseEntity<?> logoutUser() {
-            loginAndLogoutService.logout();
-            return ResponseEntity.ok().build();
-        }
     }
