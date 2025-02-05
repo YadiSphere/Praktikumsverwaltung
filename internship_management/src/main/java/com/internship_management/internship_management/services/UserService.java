@@ -65,7 +65,6 @@ public class UserService {
 
     /**
      * Assigns a role based on the user's email address.
-     *
      * - Emails with "student.htw-berlin" get the STUDENT role.
      * - Emails with "@htw-berlin" (but not "student") get the SUPERVISOR role.
      *

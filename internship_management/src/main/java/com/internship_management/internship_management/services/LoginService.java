@@ -5,6 +5,8 @@ import com.internship_management.internship_management.dto.LoginResponseDTO;
 import com.internship_management.internship_management.entities.User;
 import com.internship_management.internship_management.enums.UserRole;
 import com.internship_management.internship_management.repositories.UserRepository;
+
+
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -14,7 +16,6 @@ import java.util.Optional;
 /* This class represents the service layer of user management and handles the actual User entity objects. It is able to map a DTO to an entity and vice versa.
 It's wired into the data access layer because it needs to be able to store new users in the database via UserRepository.*/
 @Service
-
 public class LoginService {
 
     private final UserRepository userRepository;
@@ -67,6 +68,7 @@ public class LoginService {
             throw new IllegalArgumentException("Benutzer existiert nicht.");
         }
     }
+
 
 
 }
