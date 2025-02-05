@@ -41,51 +41,5 @@ public class LoginAndLogoutUserController {
         }
     }
 
-    /**
-     * Gets the details of the currently logged-in user.
-     *
-     * @param session the HttpSession containing user session data.
-     * @return the user's email  and Id if logged in.
-     */
-    @GetMapping("/currentUser")
-    public ResponseEntity<?> getCurrentUser(HttpSession session) {
-        String userEmail = (String) session.getAttribute("userEmail");
 
-        if (userEmail == null) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Kein Benutzer ist eingeloggt.");
-        }
-
-        Map<String, String> response = new HashMap<>();
-        response.put("email", userEmail);
-        return ResponseEntity.ok(response);
-    }
-
-
-    @GetMapping("/currentUserId")
-    public ResponseEntity<?> getCurrentUserId(HttpSession session) {
-        Long userId = (Long)session.getAttribute("userId");
-
-        if (userId == null) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Kein Benutzer ist eingeloggt.");
-        }
-
-
-        Map<String, Object> response = new HashMap<>();
-        response.put("userId", userId);
-
-        return ResponseEntity.ok(response);
-    }
-
-
-    /**
-     * Logs out the user by clearing their session data.
-     *
-     * @param session the HttpSession to invalidate.
-     * @return a status confirming the logout.
-     */
-    @PostMapping("/logout")
-    public ResponseEntity<?> logoutUser(HttpSession session) {
-        loginAndLogoutService.logout(session);
-        return ResponseEntity.ok().build(); // no body, Status only
-    }
 }
