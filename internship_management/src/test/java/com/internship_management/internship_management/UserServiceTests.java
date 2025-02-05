@@ -13,7 +13,12 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 public class UserServiceTests {
@@ -53,6 +58,17 @@ public class UserServiceTests {
         assertThat(dto).isNotNull();
         assertThat(dto.getEmail()).isEqualTo("sophia@student.htw-berlin.de");
         assertThat(dto.getUserRole()).isEqualTo(UserRole.STUDENT);
+    }
+
+    @Test
+    void testGetAllUsers() {
+        testUser.setRole(UserRole.STUDENT);
+        when(userRepository.findAll()).thenReturn(Stream.of(testUser).collect(Collectors.toList()));
+        List<UserDTO> users = userService.getAllUsers();
+
+        assertThat(users.size()).isEqualTo(1);
+        assertThat(users.get(0).getEmail()).isEqualTo("sophia@student.htw-berlin.de");
+        assertThat(users.get(0).getUserRole()).isEqualTo(UserRole.STUDENT);
     }
     }
 
