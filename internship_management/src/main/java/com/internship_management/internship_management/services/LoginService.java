@@ -12,12 +12,12 @@ import org.springframework.stereotype.Service;
 import java.util.Optional;
 
 @Service
-public class LoginAndLogoutService {
+public class LoginService {
 
     private final UserRepository userRepository;
 
     @Autowired
-    public LoginAndLogoutService(UserRepository userRepository) {
+    public LoginService(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
 

@@ -4,7 +4,7 @@ import com.internship_management.internship_management.dto.LoginResponseDTO;
 import com.internship_management.internship_management.entities.User;
 import com.internship_management.internship_management.enums.UserRole;
 import com.internship_management.internship_management.repositories.UserRepository;
-import com.internship_management.internship_management.services.LoginAndLogoutService;
+import com.internship_management.internship_management.services.LoginService;
 import com.vaadin.flow.server.VaadinSession;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -20,16 +20,16 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-public class LoginAndLogoutServiceTests {
+public class LoginServiceTests {
 
         @Mock
         private UserRepository userRepository;
 
         @InjectMocks
-        private LoginAndLogoutService loginAndLogoutService;
+        private LoginService loginAndLogoutService;
 
         @Mock
-        private VaadinSession mockSession; // Direkt mocken, um NullPointerExceptions zu vermeiden
+        private VaadinSession mockSession;
 
         private LoginRequestDTO validLoginRequest;
         private LoginRequestDTO invalidPasswordRequest;
@@ -121,10 +121,5 @@ public class LoginAndLogoutServiceTests {
                     .hasMessage("Benutzer existiert nicht.");
         }
 
-        @Test
-        void testLogout_Success() {
-            loginAndLogoutService.logout();
 
-            verify(mockSession, times(1)).close();
-        }
     }

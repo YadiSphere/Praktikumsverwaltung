@@ -2,7 +2,7 @@ package com.internship_management.internship_management.controller;
 
 import com.internship_management.internship_management.dto.LoginRequestDTO;
 import com.internship_management.internship_management.dto.LoginResponseDTO;
-import com.internship_management.internship_management.services.LoginAndLogoutService;
+import com.internship_management.internship_management.services.LoginService;
 import com.vaadin.flow.server.VaadinSession;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,12 +15,12 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/auth")
-public class LoginAndLogoutUserController {
+public class LoginController {
 
-    private final LoginAndLogoutService loginAndLogoutService;
+    private final LoginService loginAndLogoutService;
 
         @Autowired
-        public LoginAndLogoutUserController(LoginAndLogoutService loginAndLogoutService) {
+        public LoginController(LoginService loginAndLogoutService) {
             this.loginAndLogoutService = loginAndLogoutService;
         }
 
