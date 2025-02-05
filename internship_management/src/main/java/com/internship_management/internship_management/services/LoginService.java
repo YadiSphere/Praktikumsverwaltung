@@ -13,6 +13,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
+/* This class represents the service layer of user management and handles the actual User entity objects. It is able to map a DTO to an entity and vice versa.
+It's wired into the data access layer because it needs to be able to store new users in the database via UserRepository.*/
 @Service
 public class LoginService {
 
