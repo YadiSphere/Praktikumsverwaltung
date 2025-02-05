@@ -6,6 +6,7 @@ import com.internship_management.internship_management.entities.User;
 import com.internship_management.internship_management.enums.UserRole;
 import com.internship_management.internship_management.repositories.UserRepository;
 import com.vaadin.flow.server.VaadinSession;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

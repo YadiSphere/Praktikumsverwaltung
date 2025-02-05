@@ -10,8 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.HashMap;
-import java.util.Map;
+
 
 @RestController
 @RequestMapping("/auth")
@@ -32,7 +31,7 @@ public class LoginController {
          * @return a LoginResponseDTO with user details or an error message if login fails.
          */
         @PostMapping("/login")
-        public ResponseEntity<?> loginUser(@RequestBody LoginRequestDTO loginRequestDTO, HttpSession session) {
+        public ResponseEntity<?> loginUser(@RequestBody LoginRequestDTO loginRequestDTO, HttpSession httpSession) {
             try {
                 LoginResponseDTO loginResponse = loginService.login(loginRequestDTO);
 
