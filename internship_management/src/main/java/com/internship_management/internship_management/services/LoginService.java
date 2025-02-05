@@ -2,29 +2,24 @@ package com.internship_management.internship_management.services;
 
 import com.internship_management.internship_management.dto.LoginRequestDTO;
 import com.internship_management.internship_management.dto.LoginResponseDTO;
-import com.internship_management.internship_management.dto.UserDTO;
 import com.internship_management.internship_management.entities.User;
 import com.internship_management.internship_management.enums.UserRole;
 import com.internship_management.internship_management.repositories.UserRepository;
-import jakarta.servlet.http.HttpSession;
-import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 /* This class represents the service layer of user management and handles the actual User entity objects. It is able to map a DTO to an entity and vice versa.
 It's wired into the data access layer because it needs to be able to store new users in the database via UserRepository.*/
 @Service
 
-public class LoginAndLogoutService {
+public class LoginService {
 
     private final UserRepository userRepository;
 
     @Autowired
-    public LoginAndLogoutService(UserRepository userRepository) {
+    public LoginService(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
 
@@ -37,7 +32,7 @@ public class LoginAndLogoutService {
      * @param session the HttpSession object to store session data.
      * @return a LoginResponseDTO with user details.
      */
-    public LoginResponseDTO login(LoginRequestDTO loginRequestDTO, HttpSession session) {
+    public LoginResponseDTO login(LoginRequestDTO loginRequestDTO) {
         User user = authenticateUser(loginRequestDTO);
         UserRole role = user.getRole();
 
