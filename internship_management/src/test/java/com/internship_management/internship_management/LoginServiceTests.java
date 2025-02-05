@@ -99,7 +99,6 @@ public class LoginServiceTests {
 
     @Test
     void testAuthenticateUser_Success() {
-
         when(userRepository.findByEmail("sophia@student.htw-berlin.de")).thenReturn(Optional.of(testUser));
 
         User authenticatedUser = loginService.authenticateUser(validLoginRequest);
