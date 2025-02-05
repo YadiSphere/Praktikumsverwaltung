@@ -6,6 +6,7 @@ import com.internship_management.internship_management.entities.User;
 import com.internship_management.internship_management.enums.UserRole;
 import com.internship_management.internship_management.repositories.UserRepository;
 import com.internship_management.internship_management.services.UserService;
+import org.assertj.core.api.AbstractThrowableAssert;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -18,7 +19,9 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
-import static org.mockito.Mockito.when;
+import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 public class UserServiceTests {
@@ -70,10 +73,6 @@ public class UserServiceTests {
         assertThat(users.get(0).getEmail()).isEqualTo("sophia@student.htw-berlin.de");
         assertThat(users.get(0).getUserRole()).isEqualTo(UserRole.STUDENT);
     }
-    }
 
 
-
-
-
-
+}
