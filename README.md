@@ -1,93 +1,177 @@
-# Praktikumsverwaltung
+![Logo](https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/logo.png)
 
 
+# InternGo
 
-## Getting started
+InternGo is an innovative, centralized platform designed to efficiently manage mandatory internships for both students and internship coordinators. It streamlines the entire process, making it easier for all parties involved.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Unlike traditional manual methods, our solution simplifies the application process, status tracking, and communication, reducing administrative workload and enhancing interaction between students and internship coordinators.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
 
-## Add your files
+## 📹 Demo
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+Link to demo
 
+
+## 📸 Screenshots
+
+![Screenshot]()
+
+
+## 🤓 Features
+
+**User Management:**
+- User registration
+- User login
+- User logout
+
+**Application Management (Students):**
+- Submit an application for mandatory internships
+- Review all applications
+- Review a specific submitted application
+- Check the status of an application
+- Edit a submitted application
+- Delete a submitted application as a student
+
+**Application Management (Internship Coordinators):**
+- Accept or decline a submitted application as an internship coordinator
+- Comment on a submitted application
+
+
+## 🧑🏻‍🔧 Installation
+
+### Prerequisites  
+Before you begin, make sure the following programs are installed:  
+- [Git](https://git-scm.com/downloads)  
+- [Maven](https://maven.apache.org/download.cgi)  
+- [Java 17+](https://adoptium.net/)  
+
+### **Initialize Git Repository**  
+If you don't have a Git repository yet, initialize it by running:  
+
+```bash
+git init
 ```
-cd existing_repo
-git remote add origin https://gitlab.rz.htw-berlin.de/s0592899/praktikumsverwaltung.git
-git branch -M main
-git push -uf origin main
+
+**Clone Repositories**
+
+Clone both the backend and frontend repositories:
+
+```bash
+git clone https://gitlab.rz.htw-berlin.de/s0592899/praktikumsverwaltung.git
+
+git clone https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung.git
 ```
 
-## Integrate with your tools
+**Install and Starting Backend**
 
-- [ ] [Set up project integrations](https://gitlab.rz.htw-berlin.de/s0592899/praktikumsverwaltung/-/settings/integrations)
+Navigate to the backend directory and install the Maven dependencies:
 
-## Collaborate with your team
+```bash
+cd praktikumsverwaltung
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+mvn clean install
+```
 
-## Test and Deploy
+To start the backend:
 
-Use the built-in continuous integration in GitLab.
+```bash
+mvn spring-boot:run
+```
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+**Install and Starting Frontend**
 
-***
+Navigate to the frontend directory and install the Maven dependencies:
 
-# Editing this README
+```bash
+cd ../frontend-praktikumsverwaltung
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+mvn clean install
+```
 
-## Suggestions for a good README
+To start the frontend:
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+```bash
+mvn vaadin:run
+```
 
-## Name
-Choose a self-explaining name for your project.
+**Access the Application**
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+- **Frontend:** Open your browser and go to http://localhost:8080 to view the frontend.
+- **Backend API Documentation:** Access the API documentation on [SwaggerHub](https://app.swaggerhub.com/apis/YadigarCamci/internship-management_api/1.0.0#/).
+## 💻 Built with
+Technologies used in the project:
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+**Client (Frontend):** Vaadin (for building the user interface with a Java-based framework)
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+**Server (Backend):** Spring Boot (for building the backend with Java, providing RESTful APIs and handling business logic)
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+## 📄 Documentation
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+[Documentation](https://linktodocumentation)
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+## 🚦 Running Tests
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+To run tests, run the following command
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+```bash
+  mvn test
+```
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
 
-## License
-For open source projects, say how it is licensed.
+## Usage/Examples
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+**Accessing the User Interface**
+
+```plaintext
+http://localhost:8080
+```
+
+**User Login (Frontend – Vaadin)**
+
+```java
+@Route("")
+public class LoginView extends VerticalLayout {
+    
+    private TextField emailField;
+    private PasswordField passwordField;
+
+    public LoginView() {
+        add(new H1("Login"));
+
+        emailField = new TextField("Email");
+        passwordField = new PasswordField("Password");
+        Button loginButton = new Button("Login");
+
+        add(emailField, passwordField, loginButton);
+    }
+}
+```
+Creates a simple login page with an email field, password field, and login button.
+
+**Login DTO (Backend – Spring Boot)**
+
+```java
+@Getter
+@Setter
+public class LoginRequestDTO {
+    private String email;
+    private String password;
+
+    public LoginRequestDTO(String email, String password) {
+        this.email = email;
+        this.password = password;
+    }
+
+    @Override
+    public String toString() {
+        return "LoginRequestDTO{" +
+               "email='" + email + '\'' +
+               ", password='" + password + '\'' +
+               '}';
+    }
+}
+```
+The LoginRequestDTO is a Data Transfer Object (DTO) that carries user login credentials from the frontend to the backend via an HTTP request.
