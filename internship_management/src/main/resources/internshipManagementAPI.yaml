@@ -8,7 +8,7 @@ servers:
     description: Local development server
 
 paths:
-  /create-application/{userId}:
+  /application-forms/create-application/{userId}:
     post:
       summary: Create a new application form
       parameters:
@@ -32,36 +32,25 @@ paths:
                 $ref: '#/components/schemas/ApplicationFormDTO'
         "400":
           description: Bad request
-        "409":
-          description: Conflict, application already exists
 
-  /delete/{applicationId}:
+  /application-forms/delete/{applicationId}:
     patch:
-      summary: Delete an application form by id
+      summary: Delete an application form
       parameters:
         - name: applicationId
           in: path
           required: true
           schema:
             type: integer
-        - name: userId
-          in: query
-          required: true
-          schema:
-            type: integer
       responses:
-        "201":
+        "200":
           description: Application form deleted successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ApplicationFormDTO'
         "400":
           description: Bad request
 
   /application-forms/details/{applicationId}:
     get:
-      summary: Get application form for a specific user
+      summary: Get application form details
       parameters:
         - name: applicationId
           in: path
@@ -89,13 +78,51 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/ApplicationFormDTO'
+                  $ref: '#/components/schemas/ApplicationFormDTO_Lightweight'
         "204":
-          description: No content, no application forms available
+          description: No content
 
-  /application-forms/update/{applicationId}:
+  /application-forms/status/{applicationId}:
+    get:
+      summary: Get application status
+      parameters:
+        - name: applicationId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Application status retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationStatus'
+        "404":
+          description: Application not found
+
+  /application-forms/my-applications/{userId}:
+    get:
+      summary: Get all applications of a user
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: User applications retrieved
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ApplicationFormDTO_Lightweight'
+
+  /application-forms/flag/{applicationId}:
     put:
-      summary: Update a flagged application form
+      summary: Flag an application form
       parameters:
         - name: applicationId
           in: path
@@ -107,20 +134,32 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ApplicationFormDTO'
+              type: string
+              example: "Reason for flagging"
       responses:
-        "201":
-          description: Application form updated successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ApplicationFormDTO'
+        "200":
+          description: Application form flagged successfully
         "400":
           description: Bad request
 
-  /application-forms/flag/{applicationId}:
-    post:
-      summary: Flag an application form
+  /application-forms/reject/{applicationId}:
+    put:
+      summary: Reject an application
+      parameters:
+        - name: applicationId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Application rejected
+        "400":
+          description: Could not reject application
+
+  /application-forms/update/{applicationId}:
+    put:
+      summary: Update an application form
       parameters:
         - name: applicationId
           in: path
@@ -135,13 +174,24 @@ paths:
               $ref: '#/components/schemas/ApplicationFormDTO'
       responses:
         "200":
-          description: Application form flagged successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ApplicationFormDTO'
+          description: Application form updated
         "400":
           description: Bad request
+
+  /application-forms/accept/{applicationId}:
+    put:
+      summary: Accept an application form
+      parameters:
+        - name: applicationId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Application accepted
+        "400":
+          description: Could not accept application
 
   /auth/login:
     post:
@@ -157,39 +207,6 @@ paths:
           description: Login successful
         "400":
           description: Bad request
-
-  /auth/currentUser:
-    get:
-      summary: Get details of the currently logged-in user
-      responses:
-        "200":
-          description: Logged-in user details
-        "401":
-          description: Unauthorized, no user is logged in
-
-  /api/currentUserId:
-    get:
-      summary: "Get the current user ID"
-      description: "Returns the user ID of the currently logged-in user from the session."
-      responses:
-        "200":
-          description: "Successfully retrieved user ID"
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  userId:
-                    type: integer
-                    format: int64
-                    example: 12345
-        "401":
-          description: "User is not authenticated"
-          content:
-            application/json:
-              schema:
-                type: string
-                example: "Kein Benutzer ist eingeloggt."
 
   /auth/logout:
     post:
@@ -231,6 +248,20 @@ components:
         status:
           type: string
         details:
+          type: string
+
+    ApplicationFormDTO_Lightweight:
+      type: object
+      properties:
+        applicationId:
+          type: integer
+        status:
+          type: string
+
+    ApplicationStatus:
+      type: object
+      properties:
+        status:
           type: string
 
     LoginRequestDTO:
