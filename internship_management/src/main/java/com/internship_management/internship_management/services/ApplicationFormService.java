@@ -161,7 +161,11 @@ public class ApplicationFormService {
 
     @Transactional
     public void acceptApplication(ApplicationForm applicationForm) {
-        applicationForm.setStatus(ApplicationStatus.ACCEPTED);
+        if (applicationForm.getStatus() != ApplicationStatus.ACCEPTED || applicationForm.getStatus() != ApplicationStatus.DECLINED) {
+            applicationForm.setStatus(ApplicationStatus.ACCEPTED);
+        } else {
+            throw new IllegalArgumentException("Antrag ist bereit akzeptiert oder abgelehnt.");
+        }
     }
 
     @Transactional

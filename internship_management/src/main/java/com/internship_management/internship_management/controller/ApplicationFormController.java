@@ -71,7 +71,6 @@ public class ApplicationFormController {
     }
 
     @GetMapping("/details/{applicationId}")
-    // assuming that the User ID is handed down from the frontend
     public ResponseEntity<ApplicationFormDTO> getMyApplicationForm(@PathVariable Long applicationId) {
         ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByApplicationId(applicationId);
 
@@ -138,7 +137,7 @@ public class ApplicationFormController {
 
             if (applicationForm.getStatus() == ApplicationStatus.DECLINED){
                 // Return a success status
-                return ResponseEntity.status(HttpStatus.OK).body("Antrag abgelehnt.");
+                return ResponseEntity.ok(applicationFormService.mapEntityToDTO(applicationForm));
             } else {
                 return ResponseEntity.status(400).body("Antrag konnte nicht abgelehnt werden.");
             }
@@ -193,7 +192,7 @@ public class ApplicationFormController {
         } catch (IllegalStateException e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationForm);
         }
-        return ResponseEntity.status(200).body("Antrag angenommen.");
+        return ResponseEntity.ok(applicationForm);
     }
 }
 
