@@ -63,7 +63,7 @@ git clone https://gitlab.rz.htw-berlin.de/s0592899/praktikumsverwaltung.git
 git clone https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung.git
 ```
 
-**Install and Starting Backend**
+**Install and Start Backend**
 
 Navigate to the backend directory and install the Maven dependencies:
 
@@ -79,7 +79,7 @@ To start the backend:
 mvn spring-boot:run
 ```
 
-**Install and Starting Frontend**
+**Install and Start Frontend**
 
 Navigate to the frontend directory and install the Maven dependencies:
 
