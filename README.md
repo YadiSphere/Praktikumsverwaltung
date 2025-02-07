@@ -15,7 +15,11 @@ Link to demo
 
 ## 📸 Screenshots
 
-![Screenshot]()
+![Screenshot](https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/login.png)
+
+![Screenshot](https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/registration.png)
+
+![Screenshot](https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/application.png)
 
 
 ## 🤓 Features
