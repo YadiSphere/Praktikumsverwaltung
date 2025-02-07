@@ -253,17 +253,16 @@ public class ApplicationFormService {
      * Changes the application status to 'declined' after the supervisor clicked on the corresponding button in the frontend.
      *
      * @param applicationForm The object created in the controller method that calls this method.
-     * The updated application form after it has been rejected.
+     * The 'status' value in the database is set to 'REJECTED'.
      */
+    @Transactional
     public void rejectApplication(ApplicationForm applicationForm) {
-        try {
-            if (applicationForm.getStatus() == ApplicationStatus.RECEIVED) {
-                applicationForm.setStatus(ApplicationStatus.DECLINED);
-            } else {
-                throw new UnsupportedOperationException("Die Anfrage konnte nicht verarbeitet werden.");
-            }
-        } catch (Exception e) {
-            throw new IllegalArgumentException("Es ist ein Fehler aufgetreten.");
+        if (applicationForm.getStatus() == ApplicationStatus.RECEIVED) {
+            applicationForm.setStatus(ApplicationStatus.DECLINED);
+        } else if (applicationForm.getStatus() == ApplicationStatus.ACCEPTED) {
+            throw new UnsupportedOperationException("Der Antrag wurde bereits akzeptiert.");
+        } else {
+            throw new UnsupportedOperationException("Die Anfrage konnte nicht verarbeitet werden.");
         }
     }
 }
