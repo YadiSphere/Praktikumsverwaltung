@@ -199,23 +199,53 @@ public class ApplicationFormService {
     }
 
     // Allow student to edit form after it was flagged
+    @Transactional
     public void saveEditedApplicationForm(Long applicationId, ApplicationFormDTO applicationFormDTO) {
-        // Check whether application exists
-        if (applicationId == null) {
-            return;
+        Optional<ApplicationForm> existingApplicationOpt = applicationFormRepository.findById(applicationId);
+
+        if (existingApplicationOpt.isEmpty()) {
+            throw new IllegalArgumentException("Antrag wurde nicht gefunden.");
         }
 
-        ApplicationForm applicationForm = mapDTOToEntity(applicationFormDTO);
+        ApplicationForm existingApplication = existingApplicationOpt.get();
 
-        // Check whether application is flagged
-        if (applicationFormRepository.findStatusByApplicationId(applicationId) == ApplicationStatus.FLAGGED) {
-            // Status changes from 'FLAGGED'
-            applicationForm.setStatus(ApplicationStatus.RECEIVED);
-            // Updated form is saved
-            applicationFormRepository.save(applicationForm);
+        if (existingApplication.getStatus() == ApplicationStatus.FLAGGED) {
+            existingApplication.setStatus(ApplicationStatus.RECEIVED);
+
+            existingApplication.setFirstName(applicationFormDTO.getFirstName());
+            existingApplication.setLastName(applicationFormDTO.getLastName());
+            existingApplication.setMatriculationNumber(applicationFormDTO.getMatriculationNumber());
+            existingApplication.setBirthDate(applicationFormDTO.getBirthDate());
+            existingApplication.setAddressStudent(applicationFormDTO.getAddressStudent());
+            existingApplication.setPostalCodeAndCityStudent(applicationFormDTO.getPostalCodeAndCityStudent());
+            existingApplication.setPhoneNumberStudent(applicationFormDTO.getPhoneNumberStudent());
+            existingApplication.setEmailStudent(applicationFormDTO.getEmailStudent());
+            existingApplication.setSupervisor(applicationFormDTO.getSupervisor());
+            existingApplication.setSemester(applicationFormDTO.getSemester());
+            existingApplication.setTypeOfSemester(applicationFormDTO.getTypeOfSemester());
+            existingApplication.setTitleOfPracticalCourses(applicationFormDTO.getTitleOfPracticalCourses());
+            existingApplication.setDeclarationOfCompletePerformanceRecords(applicationFormDTO.getDeclarationOfCompletePerformanceRecords());
+            existingApplication.setMissingPerformanceRecords(applicationFormDTO.getMissingPerformanceRecords());
+            existingApplication.setApplicationForExceptionalApproval(applicationFormDTO.getApplicationForExceptionalApproval());
+            existingApplication.setInternshipCompany(applicationFormDTO.getInternshipCompany());
+            existingApplication.setAddressCompany(applicationFormDTO.getAddressCompany());
+            existingApplication.setPostalCodeAndCityCompany(applicationFormDTO.getPostalCodeAndCityCompany());
+            existingApplication.setPersonOfContact(applicationFormDTO.getPersonOfContact());
+            existingApplication.setPhoneNumberCompany(applicationFormDTO.getPhoneNumberCompany());
+            existingApplication.setEmailCompany(applicationFormDTO.getEmailCompany());
+            existingApplication.setBeginningOfInternshipDate(applicationFormDTO.getBeginningOfInternshipDate());
+            existingApplication.setEndOfInternshipDate(applicationFormDTO.getEndOfInternshipDate());
+            existingApplication.setEmploymentStructure(applicationFormDTO.getEmploymentStructure());
+            existingApplication.setHrsPerWeek(applicationFormDTO.getHrsPerWeek());
+            existingApplication.setFieldOfApplication(applicationFormDTO.getFieldOfApplication());
+            existingApplication.setScopeOfDuties(applicationFormDTO.getScopeOfDuties());
+            existingApplication.setComments("Der Antrag wurde von der Studentin erneut zur Überprüfung eingereicht.");
+
+        } else {
+            throw new IllegalArgumentException("Antrag kann nicht bearbeitet werden.");
         }
-        mapEntityToDTO(applicationForm);
     }
+
 
     /**
      * Flags an application form by setting its status to "FLAGGED" and adding comments from the supervisor.
