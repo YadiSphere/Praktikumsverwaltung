@@ -161,7 +161,8 @@ public class ApplicationFormService {
 
     @Transactional
     public void acceptApplication(ApplicationForm applicationForm) {
-        if (applicationForm.getStatus() != ApplicationStatus.ACCEPTED || applicationForm.getStatus() != ApplicationStatus.DECLINED) {
+        //Once a supervisor accepted or rejected a form, they can't change its status anymore.
+        if (applicationForm.getStatus() != ApplicationStatus.ACCEPTED || applicationForm.getStatus() != ApplicationStatus.REJECTED) {
             applicationForm.setStatus(ApplicationStatus.ACCEPTED);
         } else {
             throw new IllegalArgumentException("Antrag ist bereit akzeptiert oder abgelehnt.");
@@ -223,13 +224,11 @@ public class ApplicationFormService {
      *
      * @param applicationId The unique identifier of the application form to be flagged.
      * @param comments Contains the comments that explains why the application form is flagged.
-     * @return The updated application form after it has been flagged.
      * @throws IllegalArgumentException if the application form is not found or if the application is already accepted.
      */
-    public ApplicationForm flagApplicationForm(Long applicationId, String comments) {
-
+    @Transactional
+    public void flagApplicationForm(Long applicationId, String comments) {
         // Retrieve the application form from the repository using the provided ID.
-        // If the form is not found, throw an exception with an error message.
         ApplicationForm applicationForm = applicationFormRepository.findById(applicationId)
                 .orElseThrow(() -> new IllegalArgumentException("Antragsformular nicht gefunden."));
 
@@ -237,16 +236,13 @@ public class ApplicationFormService {
         // If so, throw an exception because accepted applications cannot be flagged.
         if(ApplicationStatus.ACCEPTED.equals(applicationForm.getStatus())
                 || ApplicationStatus.FLAGGED.equals(applicationForm.getStatus())
-                || ApplicationStatus.DECLINED.equals(applicationForm.getStatus())){
+                || ApplicationStatus.REJECTED.equals(applicationForm.getStatus())){
             throw new IllegalArgumentException("Der Antrag kann nicht bemängelt werden, weil er sich bereits in genehmigtem Zustand befindet.");
         }
         // Add the comments from the DTO to the application form to explain the flagging reason.
         applicationForm.setComments(comments);
         // Set the status of the application form to "FLAGGED".
         applicationForm.setStatus(ApplicationStatus.FLAGGED);
-
-        // Save the updated application form back to the repository and return it.
-        return applicationFormRepository.save(applicationForm);
     }
 
     /**
@@ -258,7 +254,7 @@ public class ApplicationFormService {
     @Transactional
     public void rejectApplication(ApplicationForm applicationForm) {
         if (applicationForm.getStatus() == ApplicationStatus.RECEIVED) {
-            applicationForm.setStatus(ApplicationStatus.DECLINED);
+            applicationForm.setStatus(ApplicationStatus.REJECTED);
         } else if (applicationForm.getStatus() == ApplicationStatus.ACCEPTED) {
             throw new UnsupportedOperationException("Der Antrag wurde bereits akzeptiert.");
         } else {

@@ -112,28 +112,20 @@ public class ApplicationFormServiceTests {
 
     @Test
     void testFlagApplicationForm_Success() {
-
         testApplicationForm.setStatus(ApplicationStatus.RECEIVED);
-
 
         when(applicationFormRepository.findById(2L)).thenReturn(Optional.of(testApplicationForm));
         when(applicationFormRepository.save(any(ApplicationForm.class))).thenReturn(testApplicationForm);
 
-
-        ApplicationForm result = applicationFormService.flagApplicationForm(2L, "Fehlende Unterlagen");
-
-
-        assertThat(result).isNotNull();
-        assertThat(result.getStatus()).isEqualTo(ApplicationStatus.FLAGGED);
-        assertThat(result.getComments()).isEqualTo("Fehlende Unterlagen");
+        assertThat(testApplicationForm).isNotNull();
+        assertThat(testApplicationForm.getStatus()).isEqualTo(ApplicationStatus.FLAGGED);
+        assertThat(testApplicationForm.getComments()).isEqualTo("Fehlende Unterlagen");
     }
 
 
     @Test
     void testFlagApplicationForm_AlreadyAccepted() {
-
         testApplicationForm.setStatus(ApplicationStatus.ACCEPTED);
-
 
         when(applicationFormRepository.findById(2L)).thenReturn(Optional.of(testApplicationForm));
 
@@ -141,6 +133,7 @@ public class ApplicationFormServiceTests {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("Der Antrag kann nicht bemängelt werden, weil er sich bereits in genehmigtem Zustand befindet.");
     }
+
     @Test
     void testFlagApplicationForm_NotFound() {
         when(applicationFormRepository.findById(2L)).thenReturn(Optional.empty());
@@ -150,15 +143,11 @@ public class ApplicationFormServiceTests {
                 .hasMessage("Antragsformular nicht gefunden.");
     }
 
-
-
-
     @Test
     void testRejectApplication_Success() {
         testApplicationForm.setStatus(ApplicationStatus.RECEIVED);
         applicationFormService.rejectApplication(testApplicationForm);
 
-        assertThat(testApplicationForm.getStatus()).isEqualTo(ApplicationStatus.DECLINED);
+        assertThat(testApplicationForm.getStatus()).isEqualTo(ApplicationStatus.REJECTED);
     }
-
-    }
+}

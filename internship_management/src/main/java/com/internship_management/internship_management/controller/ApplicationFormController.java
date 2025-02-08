@@ -117,10 +117,16 @@ public class ApplicationFormController {
 
     @PutMapping("/flag/{applicationId}")
     public ResponseEntity<?> flagApplicationForm(@PathVariable Long applicationId, @RequestBody String comments){
+        ApplicationForm applicationForm = applicationFormRepository.findById(applicationId)
+                .orElseThrow(() -> new IllegalStateException("Antrag mit der ID " + applicationId + " nicht gefunden."));
 
         try {
-            ApplicationForm applicationForm = applicationFormService.flagApplicationForm(applicationId, comments);
-            return ResponseEntity.ok(applicationFormService.mapEntityToDTO(applicationForm));
+            if(applicationForm != null) {
+                applicationFormService.flagApplicationForm(applicationId, comments);
+                return ResponseEntity.ok(applicationFormService.mapEntityToDTO(applicationForm));
+            } else {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+            }
         }
         catch (IllegalStateException  e){
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
@@ -135,7 +141,7 @@ public class ApplicationFormController {
             // Call on service method
             applicationFormService.rejectApplication(applicationForm);
 
-            if (applicationForm.getStatus() == ApplicationStatus.DECLINED){
+            if (applicationForm.getStatus() == ApplicationStatus.REJECTED){
                 // Return a success status
                 return ResponseEntity.ok(applicationFormService.mapEntityToDTO(applicationForm));
             } else {
@@ -165,7 +171,7 @@ public class ApplicationFormController {
                 return ResponseEntity.created(location).body(applicationFormDTO);
             } else {
                 // When application is not found, return 400 bad request
-                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(applicationFormDTO);
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(applicationFormDTO);
             }
         } catch (IllegalStateException e) {
             throw new IllegalArgumentException("Es ist ein Fehler aufgetreten");
