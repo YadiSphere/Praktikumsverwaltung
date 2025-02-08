@@ -162,7 +162,7 @@ public class ApplicationFormService {
     @Transactional
     public void acceptApplication(ApplicationForm applicationForm) {
         //Once a supervisor accepted or rejected a form, they can't change its status anymore.
-        if (applicationForm.getStatus() != ApplicationStatus.ACCEPTED || applicationForm.getStatus() != ApplicationStatus.REJECTED) {
+        if (applicationForm.getStatus() != ApplicationStatus.ACCEPTED || applicationForm.getStatus() != ApplicationStatus.DECLINED) {
             applicationForm.setStatus(ApplicationStatus.ACCEPTED);
         } else {
             throw new IllegalArgumentException("Antrag ist bereit akzeptiert oder abgelehnt.");
@@ -179,10 +179,8 @@ public class ApplicationFormService {
     Overview included: name, matriculation no., status of application, semester.*/
     public List<ApplicationFormDTO_Lightweight> getAllApplicationForms(){
         List<ApplicationForm> applicationForms = applicationFormRepository.findAll();
-        /*applicationForms.forEach(applicationForm -> {
-            System.out.println("Application ID: " + applicationForm.getApplicationId());
-        });*/
         return applicationForms.stream()
+                .filter(applicationForm -> !applicationForm.getStatus().equals(ApplicationStatus.DELETED))
                 .map(this::mapEntityToLightweightDTO)
                 .collect(Collectors.toList());
     }
@@ -236,7 +234,7 @@ public class ApplicationFormService {
         // If so, throw an exception because accepted applications cannot be flagged.
         if(ApplicationStatus.ACCEPTED.equals(applicationForm.getStatus())
                 || ApplicationStatus.FLAGGED.equals(applicationForm.getStatus())
-                || ApplicationStatus.REJECTED.equals(applicationForm.getStatus())){
+                || ApplicationStatus.DECLINED.equals(applicationForm.getStatus())){
             throw new IllegalArgumentException("Der Antrag kann nicht bemängelt werden, weil er sich bereits in genehmigtem Zustand befindet.");
         }
         // Add the comments from the DTO to the application form to explain the flagging reason.
@@ -254,7 +252,7 @@ public class ApplicationFormService {
     @Transactional
     public void rejectApplication(ApplicationForm applicationForm) {
         if (applicationForm.getStatus() == ApplicationStatus.RECEIVED) {
-            applicationForm.setStatus(ApplicationStatus.REJECTED);
+            applicationForm.setStatus(ApplicationStatus.DECLINED);
         } else if (applicationForm.getStatus() == ApplicationStatus.ACCEPTED) {
             throw new UnsupportedOperationException("Der Antrag wurde bereits akzeptiert.");
         } else {

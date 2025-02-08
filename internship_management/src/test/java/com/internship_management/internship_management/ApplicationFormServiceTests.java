@@ -148,6 +148,6 @@ public class ApplicationFormServiceTests {
         testApplicationForm.setStatus(ApplicationStatus.RECEIVED);
         applicationFormService.rejectApplication(testApplicationForm);
 
-        assertThat(testApplicationForm.getStatus()).isEqualTo(ApplicationStatus.REJECTED);
+        assertThat(testApplicationForm.getStatus()).isEqualTo(ApplicationStatus.DECLINED);
     }
 }

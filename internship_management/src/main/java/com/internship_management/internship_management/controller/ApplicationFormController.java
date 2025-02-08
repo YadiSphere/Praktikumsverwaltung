@@ -141,7 +141,7 @@ public class ApplicationFormController {
             // Call on service method
             applicationFormService.rejectApplication(applicationForm);
 
-            if (applicationForm.getStatus() == ApplicationStatus.REJECTED){
+            if (applicationForm.getStatus() == ApplicationStatus.DECLINED){
                 // Return a success status
                 return ResponseEntity.ok(applicationFormService.mapEntityToDTO(applicationForm));
             } else {

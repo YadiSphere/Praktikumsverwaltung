@@ -4,7 +4,7 @@ public enum ApplicationStatus {
     RECEIVED,       //eingegangen
     IN_PROGRESS,    //in Bearbeitung
     ACCEPTED,       //angenommen
-    REJECTED,       //abgelehnt
+    DECLINED,       //abgelehnt
     FLAGGED,        //bemängelt
     DELETED         //gelöscht
 }
