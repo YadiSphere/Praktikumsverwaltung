@@ -46,7 +46,7 @@ public class ApplicationFormController {
         }
     }
 
-    @PatchMapping("/delete/{applicationId}")
+    @PutMapping("/delete/{applicationId}")
     public ResponseEntity<ApplicationFormDTO> deleteApplicationForm(@PathVariable Long applicationId) {
         //ApplicationFormDTO applicationFormDTO = applicationFormService.getApplicationFormByApplicationId(applicationId);
         ApplicationForm updatedApplicationForm = applicationFormRepository.findByApplicationId(applicationId);

@@ -1,9 +1,9 @@
-![Logo](https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/logo.png)
+![Logo](https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/newLogo.png)
 
 
-# InternGo
+# *Go*Intern.
 
-InternGo is an innovative, centralized platform designed to efficiently manage mandatory internships for both students and internship coordinators. It streamlines the entire process, making it easier for all parties involved.
+*Go*Intern. is an innovative, centralized platform designed to efficiently manage mandatory internships for both students and internship coordinators. It streamlines the entire process, making it easier for all parties involved.
 
 Unlike traditional manual methods, our solution simplifies the application process, status tracking, and communication, reducing administrative workload and enhancing interaction between students and internship coordinators.
 
@@ -15,7 +15,11 @@ Link to demo
 
 ## 📸 Screenshots
 
-![Screenshot]()
+![Screenshot](https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/login.png)
+
+![Screenshot](https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/registration.png)
+
+![Screenshot](https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/application.png)
 
 
 ## 🤓 Features
