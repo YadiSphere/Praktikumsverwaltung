@@ -1,4 +1,4 @@
-![Logo](https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/newLogo.png)
+![Logo](https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/gointernLogo.png)
 
 
 # *Go*Intern.
@@ -15,11 +15,11 @@ Link to demo
 
 ## 📸 Screenshots
 
-![Screenshot](https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/login.png)
+<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/login.png" width=250 height=200>
 
-![Screenshot](https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/registration.png)
+<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/registration.png" width=250 height=200> 
 
-![Screenshot](https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/application.png)
+<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/application.png" width=250 height=200>
 
 
 ## 🤓 Features
