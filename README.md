@@ -15,21 +15,21 @@ Unlike traditional manual methods, our solution simplifies the application proce
 
 ## 📸 Screenshots
 
-<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/home.png" width=800 height=500>
+<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/home.png" width=700 height=400>
 
-<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/homeStudent.png" width=800 height=500>
+<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/homeStudent.png" width=700 height=400>
 
-<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/homeSupervisor.png" width=800 height=500>
+<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/homeSupervisor.png" width=700 height=400>
 
-<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/login.png" width=800 height=500>
+<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/login.png" width=700 height=400>
 
-<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/registration.png" width=800 height=500> 
+<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/registration.png" width=700 height=400> 
 
-<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/application.png" width=800 height=500>
+<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/application.png" width=700 height=400>
 
-<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/applicationDetails.png" width=800 height=500>
+<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/applicationDetails.png" width=700 height=400>
 
-<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/applicationOverview.png" width=800 height=500>
+<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/applicationOverview.png" width=700 height=400>
 
 
 
