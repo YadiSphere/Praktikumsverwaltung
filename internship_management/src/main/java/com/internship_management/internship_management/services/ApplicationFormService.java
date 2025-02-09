@@ -15,18 +15,38 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+/**
+ * Service class for handling application forms.
+ * <p>
+ * This class is responsible for processing, storing, and retrieving application forms
+ * and their statuses. It interacts with the database via {@link ApplicationFormRepository}
+ * and manages user-related application data via {@link UserRepository}.
+ * </p>
+ */
 @Service
 public class ApplicationFormService {
 
     private final ApplicationFormRepository applicationFormRepository;
     private final UserRepository userRepository;
-
+    /**
+     * Constructs an {@code ApplicationFormService} with the required repositories.
+     *
+     * @param applicationFormRepository Repository for application form data.
+     * @param userRepository Repository for user data.
+     */
     @Autowired
     public ApplicationFormService(ApplicationFormRepository applicationFormRepository, UserRepository userRepository) {
         this.applicationFormRepository = applicationFormRepository;
         this.userRepository = userRepository;
     }
-
+    /**
+     * Saves an application form for a given user.
+     *
+     * @param applicationFormDTO The DTO containing application details.
+     * @param user_id The ID of the user submitting the application.
+     * @return The saved application form as a DTO.
+     * @throws IllegalArgumentException If the user is not found or has an active application.
+     */
     @Transactional
     public ApplicationFormDTO saveApplicationForm(ApplicationFormDTO applicationFormDTO, Long user_id){
         Optional<User> optionalUser = userRepository.findById(user_id);
@@ -48,7 +68,12 @@ public class ApplicationFormService {
         ApplicationForm savedApplicationForm = applicationFormRepository.save(applicationForm);
         return mapEntityToDTO(savedApplicationForm);
     }
-
+    /**
+     * Checks if a user already has an active application.
+     *
+     * @param user_id The ID of the user.
+     * @return {@code true} if the user has an active application, otherwise {@code false}.
+     */
     public boolean userHasActiveApplication(Long user_id) {
         Optional<User> optionalUser = userRepository.findById(user_id);
         if(optionalUser.isEmpty()) {
@@ -64,7 +89,12 @@ public class ApplicationFormService {
         return applicationForm.getStatus() == ApplicationStatus.RECEIVED;
 
     }
-
+    /**
+     * Maps an {@link ApplicationFormDTO} to an {@link ApplicationForm} entity.
+     *
+     * @param applicationFormDTO The DTO containing application data.
+     * @return The corresponding application entity.
+     */
     public ApplicationForm mapDTOToEntity(ApplicationFormDTO applicationFormDTO) {
         return new ApplicationForm(
                 applicationFormDTO.getFirstName(),
@@ -140,7 +170,12 @@ public class ApplicationFormService {
                 applicationForm.getStatus()
         );
     }
-
+    /**
+     * Retrieves an application form by its ID.
+     *
+     * @param application_id The application ID.
+     * @return The corresponding application DTO, or {@code null} if not found.
+     */
     @Transactional
     public ApplicationFormDTO getApplicationFormByApplicationId(Long application_id){
         Optional<ApplicationForm> applicationForm = applicationFormRepository.findById(application_id);
@@ -149,7 +184,12 @@ public class ApplicationFormService {
         }
         return mapEntityToDTO(applicationForm.orElse(null));
     }
-
+    /**
+     * Retrieves the status of an application by its ID.
+     *
+     * @param application_id The ID of the application.
+     * @return The status of the application, or {@code null} if not found.
+     */
     @Transactional
     public ApplicationStatus getApplicationStatusByApplicationId(Long application_id){
         ApplicationFormDTO applicationFormDTO = getApplicationFormByApplicationId(application_id);
@@ -158,7 +198,12 @@ public class ApplicationFormService {
         }
         return applicationFormDTO.getStatus();
     }
-
+    /**
+     * Accepts an application if it has not already been accepted or declined.
+     *
+     * @param applicationForm The application to accept.
+     * @throws IllegalArgumentException If the application is already accepted or declined.
+     */
     @Transactional
     public void acceptApplication(ApplicationForm applicationForm) {
         //Once a supervisor accepted or rejected a form, they can't change its status anymore.
@@ -168,15 +213,26 @@ public class ApplicationFormService {
             throw new IllegalArgumentException("Antrag ist bereit akzeptiert oder abgelehnt.");
         }
     }
+    /**
+     /**
+     * Deletes an application form by marking it as "DELETED".
+     *
+     * @param updatedApplicationForm The application form to delete.
+     */
 
     @Transactional
     public void deleteApplicationForm(ApplicationForm updatedApplicationForm) {
         updatedApplicationForm.setStatus(ApplicationStatus.DELETED);
     }
 
-    /*Method allows supervisor to see all relevant applications.
-    Relevant applications have either one of these statuses: received, flagged, declined.
-    Overview included: name, matriculation no., status of application, semester.*/
+    /**
+     * Retrieves a list of all relevant applications.
+     * <p>
+     * Applications with statuses "RECEIVED", "FLAGGED", or "DECLINED" are included.
+     * </p>
+     *
+     * @return A list of lightweight application DTOs.
+     */
     public List<ApplicationFormDTO_Lightweight> getAllApplicationForms(){
         List<ApplicationForm> applicationForms = applicationFormRepository.findAll();
         return applicationForms.stream()
@@ -185,9 +241,14 @@ public class ApplicationFormService {
                 .collect(Collectors.toList());
     }
 
-    //Method that fetches a student's applications for their own overview
+    /**
+     * Retrieves a student's applications for their own overview.
+     *
+     * @param user_id The ID of the student.
+     * @return A list of lightweight application DTOs.
+     */
     public List<ApplicationFormDTO_Lightweight> getMyApplicationForms(Long user_id){
-       // logger.debug("Abrufen der Application Forms für user_id: {}", user_id);
+        // logger.debug("Abrufen der Application Forms für user_id: {}", user_id);
 
         List<ApplicationForm> applicationForms = applicationFormRepository.findByUser_UserId(user_id);
 

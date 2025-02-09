@@ -65,6 +65,8 @@
 			<scope>test</scope>
 		</dependency>
 
+
+
 		<dependency>
 			<groupId>jakarta.validation</groupId>
 			<artifactId>jakarta.validation-api</artifactId>
@@ -106,16 +108,25 @@
 			<version>24.2.0</version>
 		</dependency>
 
+		<dependency>
+		<groupId>org.apache.maven.plugins</groupId>
+		<artifactId>maven-site-plugin</artifactId>
+		<version>3.12.1</version>
+		</dependency>
 
 
 	</dependencies>
 
+
 	<build>
 		<plugins>
 			<plugin>
+
+
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 				<configuration>
+
 					<excludes>
 						<exclude>
 							<groupId>org.projectlombok</groupId>
@@ -127,9 +138,11 @@
 							<argLine>-Xshare:off</argLine>
 						</configuration>
 					</excludes>
-
 				</configuration>
+
+
 			</plugin>
+
 		</plugins>
 	</build>
 

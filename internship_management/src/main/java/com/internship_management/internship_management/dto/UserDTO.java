@@ -13,21 +13,49 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+/**
+ * DTO for user data transfer.
+ * <p>
+ * Represents basic user details used for authentication and role management.
+ * </p>
+ *
+ * <h2>Usage:</h2>
+ * <pre>
+ * UserDTO user = new UserDTO("lisa.simpson@example.com", "securePassword123");
+ * </pre>
+ */
 public class UserDTO {
-    Long userId;
 
+    /**
+     * The unique identifier of the user.
+     */
+    private Long userId;
+
+    /**
+     * The user's email address (must be valid).
+     */
     @Email
     private String email;
 
+    /**
+     * The user's password.
+     */
     private String password;
 
+    /**
+     * The user's role (e.g.STUDENT, SUPERVISOR).
+     */
     @Enumerated(EnumType.STRING)
     private UserRole userRole;
 
-    public UserDTO(String email, String password){
+    /**
+     * Constructs a new UserDTO with email and password.
+     *
+     * @param email    The user's email.
+     * @param password The user's password.
+     */
+    public UserDTO(String email, String password) {
         this.email = email;
         this.password = password;
     }
-
 }
-

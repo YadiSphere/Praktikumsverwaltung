@@ -8,6 +8,13 @@ import lombok.*;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
+/**
+ * Entity representing an internship application.
+ * <p>
+ * Stores student details, internship information, and application status.
+ * Mapped to the "applications" table in the database.
+ * </p>
+ */
 @Setter
 @Getter
 @NoArgsConstructor
@@ -15,11 +22,13 @@ import java.time.temporal.ChronoUnit;
 @Table(name = "applications")
 public class ApplicationForm {
 
+    /** Unique ID of the application. */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "application_id")
     private Long applicationId;
 
+    /** The user who submitted the application. */
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
@@ -35,8 +44,9 @@ public class ApplicationForm {
     private String supervisor;
     private Integer semester;
 
+    /** Semester type (SUMMER or WINTER). */
     @Enumerated(EnumType.STRING)
-    private SemesterType typeOfSemester; //Enum: SUMMER or WINTER
+    private SemesterType typeOfSemester;
 
     private String titleOfPracticalCourses;
     private Boolean declarationOfCompletePerformanceRecords;
@@ -50,45 +60,37 @@ public class ApplicationForm {
     private String emailCompany;
     private LocalDate beginningOfInternshipDate;
     private LocalDate endOfInternshipDate;
+
+    /** Number of internship weeks, calculated dynamically. */
     @Transient
     private Long weeks = getWeeks();
-    @Enumerated
+
+    /** Type of employment (e.g., FULL_TIME, PART_TIME). */
+    @Enumerated(EnumType.STRING)
     private EmploymentStructure employmentStructure;
+
     private Double hrsPerWeek;
     private String fieldOfApplication;
     private String scopeOfDuties;
 
+    /** Application status (e.g., RECEIVED, APPROVED, REJECTED). */
     @Enumerated(EnumType.STRING)
     private ApplicationStatus status;
 
     private String comments;
 
-    public ApplicationForm(String firstName,
-                           String lastName,
-                           String matriculationNumber,
-                           LocalDate birthDate,
-                           String addressStudent,
-                           String postalCodeAndCityStudent,
-                           String phoneNumberStudent,
-                           String emailStudent,
-                           String supervisor,
-                           Integer semester,
-                           SemesterType typeOfSemester,
-                           String titleOfPracticalCourses,
-                           Boolean declarationOfCompletePerformanceRecords,
-                           String missingPerformanceRecords,
-                           Boolean applicationForExceptionalApproval,
-                           String internshipCompany,
-                           String addressCompany,
-                           String postalCodeAndCityCompany,
-                           String personOfContact,
-                           String phoneNumberCompany,
-                           String emailCompany,
-                           LocalDate beginningOfInternshipDate,
-                           LocalDate endOfInternshipDate,
-                           EmploymentStructure employmentStructure,
-                           Double hrsPerWeek,
-                           String fieldOfApplication,
+    /**
+     * Creates an application form.
+     */
+    public ApplicationForm(String firstName, String lastName, String matriculationNumber, LocalDate birthDate,
+                           String addressStudent, String postalCodeAndCityStudent, String phoneNumberStudent,
+                           String emailStudent, String supervisor, Integer semester, SemesterType typeOfSemester,
+                           String titleOfPracticalCourses, Boolean declarationOfCompletePerformanceRecords,
+                           String missingPerformanceRecords, Boolean applicationForExceptionalApproval,
+                           String internshipCompany, String addressCompany, String postalCodeAndCityCompany,
+                           String personOfContact, String phoneNumberCompany, String emailCompany,
+                           LocalDate beginningOfInternshipDate, LocalDate endOfInternshipDate,
+                           EmploymentStructure employmentStructure, Double hrsPerWeek, String fieldOfApplication,
                            String scopeOfDuties) {
 
         this.firstName = firstName;
@@ -121,20 +123,16 @@ public class ApplicationForm {
         this.scopeOfDuties = scopeOfDuties;
     }
 
-
+    /**
+     * Calculates the internship duration in weeks.
+     *
+     * @return The number of weeks between start and end date.
+     */
     public long getWeeks() {
         if (beginningOfInternshipDate != null && endOfInternshipDate != null) {
             long weeks = ChronoUnit.WEEKS.between(beginningOfInternshipDate, endOfInternshipDate);
-
-            long daysRemainder = ChronoUnit.DAYS.between(beginningOfInternshipDate, endOfInternshipDate) % 7;
-            if (daysRemainder > 0) {
-                weeks++;
-            }
-            return weeks;
-        } else {
-            return 0;
+            return ChronoUnit.DAYS.between(beginningOfInternshipDate, endOfInternshipDate) % 7 > 0 ? weeks + 1 : weeks;
         }
+        return 0;
     }
-
-
 }

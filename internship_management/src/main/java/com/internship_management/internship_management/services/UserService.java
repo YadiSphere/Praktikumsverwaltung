@@ -1,61 +1,93 @@
 package com.internship_management.internship_management.services;
 
-import com.internship_management.internship_management.dto.LoginRequestDTO;
-import com.internship_management.internship_management.dto.LoginResponseDTO;
+
 import com.internship_management.internship_management.entities.User;
 
 import com.internship_management.internship_management.dto.UserDTO;
 import com.internship_management.internship_management.enums.UserRole;
 import com.internship_management.internship_management.repositories.UserRepository;
-import jakarta.servlet.http.HttpSession;
-import jakarta.transaction.Transactional;
+
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
+
 import java.util.stream.Collectors;
 
-/* This class represents the service layer of user management and handles the actual User entity objects. It is able to map a DTO to an entity and vice versa.
-It's wired into the data access layer because it needs to be able to store new users in the database via UserRepository.*/
-
+/**
+ * Service layer for user management.
+ * <p>
+ * Handles user entity operations such as mapping between DTOs and entities,
+ * saving new users, and assigning user roles based on email addresses.
+ * </p>
+ * <p>
+ * This service interacts with the data access layer to persist users via {@link UserRepository}.
+ * </p>
+ */
 @Service
-
 public class UserService {
 
     private final UserRepository userRepository;
 
+    /**
+     * Constructs the {@code UserService} with a {@code UserRepository}.
+     *
+     * @param userRepository Repository for user data access.
+     */
     @Autowired
     public UserService(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
 
-    // Convert User to User DTO.
-    public UserDTO mapUserToDTO(User user){
+    /**
+     * Converts a {@link User} entity to a {@link UserDTO}.
+     *
+     * @param user The entity containing user data.
+     * @return A DTO representation of the user.
+     */
+    public UserDTO mapUserToDTO(User user) {
         UserDTO userDTO = new UserDTO(user.getEmail(), user.getPassword());
         userDTO.setUserId(user.getUserId());
         userDTO.setUserRole(user.getRole());
         return userDTO;
     }
 
-    // Convert User DTO to User.
-    private User mapDtoToEntity(UserDTO userDTO){
+    /**
+     * Converts a {@link UserDTO} to a {@link User} entity.
+     *
+     * @param userDTO The DTO containing user data.
+     * @return A mapped User entity.
+     */
+    private User mapDtoToEntity(UserDTO userDTO) {
         return new User(userDTO.getEmail(), userDTO.getPassword(), userDTO.getUserRole());
     }
 
+    /**
+     * Retrieves all users and returns them as a list of {@link UserDTO}.
+     *
+     * @return A list of user DTOs.
+     */
     public List<UserDTO> getAllUsers() {
         return userRepository.findAll().stream()
                 .map(this::mapUserToDTO)
                 .collect(Collectors.toList());
-    };
+    }
 
-    // Method saves a user object to the database and returns a DTO object to the controller layer.
-    // If the user's email already exists, the user can't be saved to the database again.
+    /**
+     * Saves a new user to the database and returns a DTO.
+     * <p>
+     * - If the user's email already exists, they cannot be saved again. <br>
+     * - The user's role is determined based on their email address.
+     * </p>
+     *
+     * @param userDTO The user data to be saved.
+     * @return The saved user as a DTO.
+     */
     public UserDTO saveUser(@Valid UserDTO userDTO) {
         UserRole userRole = determineUserRole(userDTO.getEmail());
 
-        // Map DTO to entity User
+        // Map DTO to entity
         User user = mapDtoToEntity(userDTO);
         user.setRole(userRole);
 
@@ -65,12 +97,14 @@ public class UserService {
 
     /**
      * Assigns a role based on the user's email address.
-     * - Emails with "student.htw-berlin" get the STUDENT role.
-     * - Emails with "@htw-berlin" (but not "student") get the SUPERVISOR role.
+     * <p>
+     * - Emails containing "student.htw-berlin" are assigned the STUDENT role. <br>
+     * - Emails with "@htw-berlin" (excluding "student") are assigned the SUPERVISOR role.
+     * </p>
      *
-     * @param email the user's email address.
-     * @return the assigned UserRole.
-     * @throws IllegalArgumentException if the email does not match the expected pattern.
+     * @param email The user's email address.
+     * @return The assigned {@link UserRole}.
+     * @throws IllegalArgumentException If the email does not match the expected pattern.
      */
     private UserRole determineUserRole(String email) {
         if (email.contains("student.htw-berlin")) {
@@ -81,7 +115,5 @@ public class UserService {
             throw new IllegalArgumentException("Bitte gib eine gültige HTW-Mailadresse an.");
         }
     }
-
-
-
 }
+

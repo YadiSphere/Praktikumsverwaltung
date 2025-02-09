@@ -11,8 +11,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-/* After new users complete the signup part in the frontend, the HTTP request as well as their information (email, password)
-come into the backend through this controller layer for the user management.*/
+/**
+ * REST Controller for user management.
+ * <p>
+ * Handles user registration and checks for existing accounts.
+ * </p>
+ */
 @RestController
 @RequestMapping("/users")
 public class UserController {
@@ -26,28 +30,30 @@ public class UserController {
         this.userRepository = userRepository;
     }
 
-    /* This method is the endpoint for user registration. To save new users, POST request for path /registration is called on.
-    The request's content gets automatically tranformed into a UserDTO object. This object is handed over to the JpaRepository and saved to the database table
-    where we store the users.*/
+    /**
+     * Registers a new user.
+     *
+     * @param userDTO The user details.
+     * @return ResponseEntity with created user or error message.
+     */
     @PostMapping("/registration")
     public ResponseEntity<?> createUser(@RequestBody UserDTO userDTO) {
-        // Check whether user is already registered.
         if (userAlreadyExists(userDTO.getEmail())) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body("E-Mail existiert bereits.");
         }
 
         UserDTO createdUserDTO = userService.saveUser(userDTO);
-
-        // Ensure successful user creation
-        if (createdUserDTO == null) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error");
-        } else {
-            // If the new user is added to the database, the backend informs the frontend by sending a CREATED HTTP response.
-            return ResponseEntity.status(HttpStatus.CREATED).body(createdUserDTO);
-        }
+        return createdUserDTO != null
+                ? ResponseEntity.status(HttpStatus.CREATED).body(createdUserDTO)
+                : ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error");
     }
 
-    // Check, whether the user already exists in the database by checking for duplicate email addresses before saving new user to the database.
+    /**
+     * Checks if a user with the given email already exists.
+     *
+     * @param email The user's email address.
+     * @return {@code true} if user exists, otherwise {@code false}.
+     */
     public boolean userAlreadyExists(String email) {
         return userRepository.findByEmail(email).isPresent();
     }
