@@ -10,7 +10,7 @@ Unlike traditional manual methods, our solution simplifies the application proce
 
 ## 📹 Demo
 
-<img src="internship_management/src/main/resources/demo/application.gif" width=800 height=500>
+![Demo](internship_management/src/main/resources/demo/application.gif)
 
 
 ## 📸 Screenshots
