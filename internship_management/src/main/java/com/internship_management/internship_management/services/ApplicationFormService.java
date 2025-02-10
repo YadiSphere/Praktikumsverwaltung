@@ -28,36 +28,38 @@ public class ApplicationFormService {
 
     private final ApplicationFormRepository applicationFormRepository;
     private final UserRepository userRepository;
+
     /**
      * Constructs an {@code ApplicationFormService} with the required repositories.
      *
      * @param applicationFormRepository Repository for application form data.
-     * @param userRepository Repository for user data.
+     * @param userRepository            Repository for user data.
      */
     @Autowired
     public ApplicationFormService(ApplicationFormRepository applicationFormRepository, UserRepository userRepository) {
         this.applicationFormRepository = applicationFormRepository;
         this.userRepository = userRepository;
     }
+
     /**
      * Saves an application form for a given user.
      *
      * @param applicationFormDTO The DTO containing application details.
-     * @param user_id The ID of the user submitting the application.
+     * @param user_id            The ID of the user submitting the application.
      * @return The saved application form as a DTO.
      * @throws IllegalArgumentException If the user is not found or has an active application.
      */
     @Transactional
-    public ApplicationFormDTO saveApplicationForm(ApplicationFormDTO applicationFormDTO, Long user_id){
+    public ApplicationFormDTO saveApplicationForm(ApplicationFormDTO applicationFormDTO, Long user_id) {
         Optional<User> optionalUser = userRepository.findById(user_id);
 
-        if(optionalUser.isEmpty()) {
+        if (optionalUser.isEmpty()) {
             throw new IllegalArgumentException("User nicht gefunden.");
         }
 
         User user = optionalUser.get();
 
-        if(userHasActiveApplication(user_id)) {
+        if (userHasActiveApplication(user_id)) {
             throw new IllegalArgumentException("User hat bereits aktiven Antrag.");
         }
 
@@ -68,6 +70,7 @@ public class ApplicationFormService {
         ApplicationForm savedApplicationForm = applicationFormRepository.save(applicationForm);
         return mapEntityToDTO(savedApplicationForm);
     }
+
     /**
      * Checks if a user already has an active application.
      *
@@ -76,12 +79,12 @@ public class ApplicationFormService {
      */
     public boolean userHasActiveApplication(Long user_id) {
         Optional<User> optionalUser = userRepository.findById(user_id);
-        if(optionalUser.isEmpty()) {
+        if (optionalUser.isEmpty()) {
             return false;
         }
 
         Optional<ApplicationForm> optionalApplicationForm = applicationFormRepository.findById(user_id);
-        if(optionalApplicationForm.isEmpty()) {
+        if (optionalApplicationForm.isEmpty()) {
             return false;
         }
 
@@ -89,6 +92,7 @@ public class ApplicationFormService {
         return applicationForm.getStatus() == ApplicationStatus.RECEIVED;
 
     }
+
     /**
      * Maps an {@link ApplicationFormDTO} to an {@link ApplicationForm} entity.
      *
@@ -170,6 +174,7 @@ public class ApplicationFormService {
                 applicationForm.getStatus()
         );
     }
+
     /**
      * Retrieves an application form by its ID.
      *
@@ -177,13 +182,14 @@ public class ApplicationFormService {
      * @return The corresponding application DTO, or {@code null} if not found.
      */
     @Transactional
-    public ApplicationFormDTO getApplicationFormByApplicationId(Long application_id){
+    public ApplicationFormDTO getApplicationFormByApplicationId(Long application_id) {
         Optional<ApplicationForm> applicationForm = applicationFormRepository.findById(application_id);
         if (applicationForm.isEmpty()) {
             return null;
         }
         return mapEntityToDTO(applicationForm.orElse(null));
     }
+
     /**
      * Retrieves the status of an application by its ID.
      *
@@ -191,13 +197,15 @@ public class ApplicationFormService {
      * @return The status of the application, or {@code null} if not found.
      */
     @Transactional
-    public ApplicationStatus getApplicationStatusByApplicationId(Long application_id){
+    public ApplicationStatus getApplicationStatusByApplicationId(Long application_id) {
         ApplicationFormDTO applicationFormDTO = getApplicationFormByApplicationId(application_id);
         if (applicationFormDTO == null) {
             return null;
         }
         return applicationFormDTO.getStatus();
     }
+
+
     /**
      * Accepts an application if it has not already been accepted or declined.
      *
@@ -213,8 +221,10 @@ public class ApplicationFormService {
             throw new IllegalArgumentException("Antrag ist bereit akzeptiert oder abgelehnt.");
         }
     }
+
+
     /**
-     /**
+     * /**
      * Deletes an application form by marking it as "DELETED".
      *
      * @param updatedApplicationForm The application form to delete.
@@ -233,7 +243,7 @@ public class ApplicationFormService {
      *
      * @return A list of lightweight application DTOs.
      */
-    public List<ApplicationFormDTO_Lightweight> getAllApplicationForms(){
+    public List<ApplicationFormDTO_Lightweight> getAllApplicationForms() {
         List<ApplicationForm> applicationForms = applicationFormRepository.findAll();
         return applicationForms.stream()
                 .filter(applicationForm -> !applicationForm.getStatus().equals(ApplicationStatus.DELETED))
@@ -241,13 +251,14 @@ public class ApplicationFormService {
                 .collect(Collectors.toList());
     }
 
+
     /**
      * Retrieves a student's applications for their own overview.
      *
      * @param user_id The ID of the student.
      * @return A list of lightweight application DTOs.
      */
-    public List<ApplicationFormDTO_Lightweight> getMyApplicationForms(Long user_id){
+    public List<ApplicationFormDTO_Lightweight> getMyApplicationForms(Long user_id) {
         // logger.debug("Abrufen der Application Forms für user_id: {}", user_id);
 
         List<ApplicationForm> applicationForms = applicationFormRepository.findByUser_UserId(user_id);
@@ -258,6 +269,7 @@ public class ApplicationFormService {
                 .map(this::mapEntityToLightweightDTO)
                 .collect(Collectors.toList());
     }
+
 
     // Allow student to edit form after it was flagged
     @Transactional
@@ -312,7 +324,7 @@ public class ApplicationFormService {
      * Flags an application form by setting its status to "FLAGGED" and adding comments from the supervisor.
      *
      * @param applicationId The unique identifier of the application form to be flagged.
-     * @param comments Contains the comments that explains why the application form is flagged.
+     * @param comments      Contains the comments that explains why the application form is flagged.
      * @throws IllegalArgumentException if the application form is not found or if the application is already accepted.
      */
     @Transactional
@@ -323,9 +335,9 @@ public class ApplicationFormService {
 
         // Check if the application form has already been accepted.
         // If so, throw an exception because accepted applications cannot be flagged.
-        if(ApplicationStatus.ACCEPTED.equals(applicationForm.getStatus())
+        if (ApplicationStatus.ACCEPTED.equals(applicationForm.getStatus())
                 || ApplicationStatus.FLAGGED.equals(applicationForm.getStatus())
-                || ApplicationStatus.DECLINED.equals(applicationForm.getStatus())){
+                || ApplicationStatus.DECLINED.equals(applicationForm.getStatus())) {
             throw new IllegalArgumentException("Der Antrag kann nicht bemängelt werden, weil er sich bereits in genehmigtem Zustand befindet.");
         }
         // Add the comments from the DTO to the application form to explain the flagging reason.
@@ -338,7 +350,7 @@ public class ApplicationFormService {
      * Changes the application status to 'declined' after the supervisor clicked on the corresponding button in the frontend.
      *
      * @param applicationForm The object created in the controller method that calls this method.
-     * The 'status' value in the database is set to 'REJECTED'.
+     *                        The 'status' value in the database is set to 'REJECTED'.
      */
     @Transactional
     public void rejectApplication(ApplicationForm applicationForm) {
@@ -350,4 +362,5 @@ public class ApplicationFormService {
             throw new UnsupportedOperationException("Die Anfrage konnte nicht verarbeitet werden.");
         }
     }
+
 }

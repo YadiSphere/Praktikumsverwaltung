@@ -16,19 +16,6 @@ import java.util.Optional;
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
 
-    /**
-     * Finds a user by email.
-     *
-     * @param email The email address.
-     * @return An {@link Optional} containing the user if found.
-     */
-    Optional<User> findByEmail(String email);
-
-    /**
-     * Finds a user by ID.
-     *
-     * @param userId The user's ID.
-     * @return An {@link Optional} containing the user if found.
-     */
-    Optional<User> findById(Long userId);
+    Optional<User>findByEmail(String email);
+    Optional<User>findById(Long userId);
 }

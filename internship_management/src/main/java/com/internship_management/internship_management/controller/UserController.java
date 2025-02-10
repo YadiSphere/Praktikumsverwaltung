@@ -38,14 +38,20 @@ public class UserController {
      */
     @PostMapping("/registration")
     public ResponseEntity<?> createUser(@RequestBody UserDTO userDTO) {
+        // Check whether user is already registered.
         if (userAlreadyExists(userDTO.getEmail())) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body("E-Mail existiert bereits.");
         }
 
         UserDTO createdUserDTO = userService.saveUser(userDTO);
-        return createdUserDTO != null
-                ? ResponseEntity.status(HttpStatus.CREATED).body(createdUserDTO)
-                : ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error");
+
+        // Ensure successful user creation
+        if (createdUserDTO == null) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error");
+        } else {
+            // If the new user is added to the database, the backend informs the frontend by sending a CREATED HTTP response.
+            return ResponseEntity.status(HttpStatus.CREATED).body(createdUserDTO);
+        }
     }
 
     /**

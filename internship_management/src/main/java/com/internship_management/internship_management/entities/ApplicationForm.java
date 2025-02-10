@@ -66,7 +66,7 @@ public class ApplicationForm {
     private Long weeks = getWeeks();
 
     /** Type of employment (e.g., FULL_TIME, PART_TIME). */
-    @Enumerated(EnumType.STRING)
+    @Enumerated
     private EmploymentStructure employmentStructure;
 
     private Double hrsPerWeek;
@@ -82,15 +82,32 @@ public class ApplicationForm {
     /**
      * Creates an application form.
      */
-    public ApplicationForm(String firstName, String lastName, String matriculationNumber, LocalDate birthDate,
-                           String addressStudent, String postalCodeAndCityStudent, String phoneNumberStudent,
-                           String emailStudent, String supervisor, Integer semester, SemesterType typeOfSemester,
-                           String titleOfPracticalCourses, Boolean declarationOfCompletePerformanceRecords,
-                           String missingPerformanceRecords, Boolean applicationForExceptionalApproval,
-                           String internshipCompany, String addressCompany, String postalCodeAndCityCompany,
-                           String personOfContact, String phoneNumberCompany, String emailCompany,
-                           LocalDate beginningOfInternshipDate, LocalDate endOfInternshipDate,
-                           EmploymentStructure employmentStructure, Double hrsPerWeek, String fieldOfApplication,
+    public ApplicationForm(String firstName,
+                           String lastName,
+                           String matriculationNumber,
+                           LocalDate birthDate,
+                           String addressStudent,
+                           String postalCodeAndCityStudent,
+                           String phoneNumberStudent,
+                           String emailStudent,
+                           String supervisor,
+                           Integer semester,
+                           SemesterType typeOfSemester,
+                           String titleOfPracticalCourses,
+                           Boolean declarationOfCompletePerformanceRecords,
+                           String missingPerformanceRecords,
+                           Boolean applicationForExceptionalApproval,
+                           String internshipCompany,
+                           String addressCompany,
+                           String postalCodeAndCityCompany,
+                           String personOfContact,
+                           String phoneNumberCompany,
+                           String emailCompany,
+                           LocalDate beginningOfInternshipDate,
+                           LocalDate endOfInternshipDate,
+                           EmploymentStructure employmentStructure,
+                           Double hrsPerWeek,
+                           String fieldOfApplication,
                            String scopeOfDuties) {
 
         this.firstName = firstName;
@@ -131,8 +148,15 @@ public class ApplicationForm {
     public long getWeeks() {
         if (beginningOfInternshipDate != null && endOfInternshipDate != null) {
             long weeks = ChronoUnit.WEEKS.between(beginningOfInternshipDate, endOfInternshipDate);
-            return ChronoUnit.DAYS.between(beginningOfInternshipDate, endOfInternshipDate) % 7 > 0 ? weeks + 1 : weeks;
+
+            long daysRemainder = ChronoUnit.DAYS.between(beginningOfInternshipDate, endOfInternshipDate) % 7;
+            if (daysRemainder > 0) {
+                weeks++;
+            }
+            return weeks;
+        } else {
+            return 0;
         }
-        return 0;
     }
+
 }
