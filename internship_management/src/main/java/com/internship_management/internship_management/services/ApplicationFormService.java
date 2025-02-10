@@ -51,18 +51,22 @@ public class ApplicationFormService {
 
     public boolean userHasActiveApplication(Long user_id) {
         Optional<User> optionalUser = userRepository.findById(user_id);
-        if(optionalUser.isEmpty()) {
+        if (optionalUser.isEmpty()) {
             return false;
         }
 
         Optional<ApplicationForm> optionalApplicationForm = applicationFormRepository.findById(user_id);
-        if(optionalApplicationForm.isEmpty()) {
+        if (optionalApplicationForm.isEmpty()) {
             return false;
         }
 
         ApplicationForm applicationForm = optionalApplicationForm.get();
-        return applicationForm.getStatus() == ApplicationStatus.RECEIVED;
-
+        if (applicationForm.getStatus() == ApplicationStatus.RECEIVED
+                || applicationForm.getStatus() == ApplicationStatus.FLAGGED
+                || applicationForm.getStatus() == ApplicationStatus.ACCEPTED) {
+            return true;
+        }
+        return false;
     }
 
     public ApplicationForm mapDTOToEntity(ApplicationFormDTO applicationFormDTO) {
