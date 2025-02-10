@@ -89,8 +89,12 @@ public class ApplicationFormService {
         }
 
         ApplicationForm applicationForm = optionalApplicationForm.get();
-        return applicationForm.getStatus() == ApplicationStatus.RECEIVED;
-
+        if (applicationForm.getStatus() == ApplicationStatus.RECEIVED
+                || applicationForm.getStatus() == ApplicationStatus.FLAGGED
+                || applicationForm.getStatus() == ApplicationStatus.ACCEPTED) {
+            return true;
+        }
+        return false;
     }
 
     /**
