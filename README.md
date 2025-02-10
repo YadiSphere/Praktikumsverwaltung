@@ -10,16 +10,27 @@ Unlike traditional manual methods, our solution simplifies the application proce
 
 ## 📹 Demo
 
-Link to demo
+![Demo](internship_management/src/main/resources/demo/application.gif)
 
 
 ## 📸 Screenshots
 
-<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/login.png" width=250 height=200>
+<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/home.png" width=700 height=400>
 
-<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/registration.png" width=250 height=200> 
+<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/homeStudent.png" width=700 height=400>
 
-<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/application.png" width=250 height=200>
+<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/homeSupervisor.png" width=700 height=400>
+
+<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/login.png" width=700 height=400>
+
+<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/registration.png" width=700 height=400> 
+
+<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/application.png" width=700 height=400>
+
+<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/applicationDetails.png" width=700 height=400>
+
+<img src="https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/src/main/resources/static/images/screenshots/applicationOverview.png" width=700 height=400>
+
 
 
 ## 🤓 Features
@@ -103,6 +114,7 @@ mvn vaadin:run
 
 - **Frontend:** Open your browser and go to http://localhost:8080 to view the frontend.
 - **Backend API Documentation:** Access the API documentation on [SwaggerHub](https://app.swaggerhub.com/apis/YadigarCamci/internship-management_api/1.0.0#/).
+
 ## 💻 Built with
 Technologies used in the project:
 
@@ -113,7 +125,9 @@ Technologies used in the project:
 
 ## 📄 Documentation
 
-[Documentation](https://linktodocumentation)
+The complete frontend documentation provides an overview of the available classes, methods, and packages. It was generated using Javadoc and serves as a useful reference for development.
+
+👉 [View Frontend Documentation](https://gitlab.rz.htw-berlin.de/s0549057/frontend-praktikumsverwaltung/-/raw/All/praktikumsverwaltung/docs/index-all.html)
 
 
 ## 🚦 Running Tests
